@@ -1,0 +1,77 @@
+name: Rechtstreekse boeking toevoegen of verwijderen
+
+# Een formulier voor de gastheer: Actions > deze workflow > "Run workflow".
+# Vul alleen het appartement en de data in. Zet hier nooit namen of gegevens van gasten: deze repo is openbaar.
+
+on:
+  workflow_dispatch:
+    inputs:
+      actie:
+        description: "Wat wil je doen?"
+        type: choice
+        options: [toevoegen, verwijderen]
+        default: toevoegen
+        required: true
+      appartement:
+        description: "Welk appartement?"
+        type: choice
+        options: ["207", "301", "303"]
+        required: true
+      aankomst:
+        description: "Dag van aankomst (dag-maand-jaar, bv. 12-07-2027)"
+        type: string
+        required: true
+      vertrek:
+        description: "Dag van vertrek (dag-maand-jaar, bv. 15-07-2027)"
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-calendars
+  cancel-in-progress: false
+
+jobs:
+  boeking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Eerst de agenda van Airbnb ophalen
+        env:
+          AIRBNB_ICAL_207: ${{ secrets.AIRBNB_ICAL_207 }}
+          AIRBNB_ICAL_301: ${{ secrets.AIRBNB_ICAL_301 }}
+          AIRBNB_ICAL_303: ${{ secrets.AIRBNB_ICAL_303 }}
+        run: node scripts/sync-calendars.mjs
+      - name: Boeking verwerken
+        env:
+          ACTIE: ${{ inputs.actie }}
+          APPARTEMENT: ${{ inputs.appartement }}
+          AANKOMST: ${{ inputs.aankomst }}
+          VERTREK: ${{ inputs.vertrek }}
+        run: node scripts/direct-booking.mjs "$ACTIE" "$APPARTEMENT" "$AANKOMST" "$VERTREK"
+      - name: Agenda's voor de website en voor Airbnb bijwerken
+        env:
+          AIRBNB_ICAL_207: ${{ secrets.AIRBNB_ICAL_207 }}
+          AIRBNB_ICAL_301: ${{ secrets.AIRBNB_ICAL_301 }}
+          AIRBNB_ICAL_303: ${{ secrets.AIRBNB_ICAL_303 }}
+        run: node scripts/sync-calendars.mjs
+      - name: Wijzigingen bewaren
+        env:
+          ACTIE: ${{ inputs.actie }}
+          APPARTEMENT: ${{ inputs.appartement }}
+        run: |
+          git config user.name "seafox-bot"
+          git config user.email "seafox-bot@users.noreply.github.com"
+          git add data/direct-bookings.json data/availability.json ical/
+          if git diff --cached --quiet; then
+            echo "Niets gewijzigd."
+          else
+            git commit -m "Rechtstreekse boeking: $ACTIE ($APPARTEMENT)"
+            git pull --rebase
+            git push
+          fi
