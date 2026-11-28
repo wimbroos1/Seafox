@@ -135,6 +135,14 @@
    "tag": "Natuur"
   },
   {
+   "title": "File:Belgium Pier in Blankenberge, 2020.jpg",
+   "season": "summer",
+   "label": "De Belgium Pier",
+   "tag": "Pier en haven",
+   "hero": true,
+   "strip": true
+  },
+  {
    "title": "File:Petit Rouge on the Zeedijk, Blankenberge, 2019.jpg",
    "season": "summer",
    "label": "Een zomerdag op het strand",
@@ -142,14 +150,6 @@
    "hero": true,
    "strip": true,
    "name": "strand"
-  },
-  {
-   "title": "File:Belgium Pier in Blankenberge, 2020.jpg",
-   "season": "summer",
-   "label": "De Belgium Pier",
-   "tag": "Pier en haven",
-   "hero": true,
-   "strip": true
   },
   {
    "title": "File:Pier-blankenberge.jpg",
@@ -272,13 +272,12 @@
    "tag": "Pier en haven"
   },
   {
-   "title": "File:2023-10-22 - Promenade à Blankenberge (B) 05.jpg",
+   "title": "File:De Pier Blankenberge.jpg",
    "season": "autumn",
-   "label": "Laag licht boven de dijk",
-   "tag": "Strand",
+   "label": "De pier vanuit de duinen",
+   "tag": "Pier en haven",
    "hero": true,
-   "strip": true,
-   "name": "licht"
+   "strip": true
   },
   {
    "title": "File:Blankenberge Westerstaketsel 02.jpg",
@@ -290,20 +289,20 @@
    "name": "staketsel"
   },
   {
-   "title": "File:De Pier Blankenberge.jpg",
-   "season": "autumn",
-   "label": "De pier vanuit de duinen",
-   "tag": "Pier en haven",
-   "hero": true,
-   "strip": true
-  },
-  {
    "title": "File:Plage Blankenberge 2.jpg",
    "season": "autumn",
    "label": "Vliegeren op een leeg strand",
    "tag": "Strand",
    "strip": true,
    "name": "vliegeren"
+  },
+  {
+   "title": "File:2023-10-22 - Promenade à Blankenberge (B) 05.jpg",
+   "season": "autumn",
+   "label": "Laag licht boven de dijk",
+   "tag": "Strand",
+   "strip": true,
+   "name": "licht"
   },
   {
    "title": "File:Blankenberge Oosterstaketsel 02.jpg",
@@ -322,7 +321,8 @@
    "title": "File:Plage Blankenberge.jpg",
    "season": "autumn",
    "label": "Strand, zee en staketsel",
-   "tag": "Strand"
+   "tag": "Strand",
+   "hero": true
   },
   {
    "title": "File:2023-10-22 - Promenade à Blankenberge (B) 02.jpg",
