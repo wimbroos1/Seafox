@@ -1,0 +1,518 @@
+{
+ "note": "De sfeerbeelden per seizoen, van Wikimedia Commons (vrije licenties). Wijzig deze lijst en de workflow 'Sfeerbeelden ophalen' haalt de foto's op naar assets/photos/sfeer/ en maakt assets/photos/sfeer.json met de bronvermelding.",
+ "width": 1280,
+ "smallWidth": 500,
+ "photos": [
+  {
+   "title": "File:Blankenberge cabine plage.jpg",
+   "season": "spring",
+   "label": "Strandcabines op wielen",
+   "text": "Gestreepte cabines in het zand: een vertrouwd beeld op het strand van Blankenberge.",
+   "tag": "Strand",
+   "hero": true,
+   "strip": true
+  },
+  {
+   "title": "File:Pier Blankenberge R04.jpg",
+   "season": "spring",
+   "label": "De Belgium Pier in de lentezon",
+   "text": "De pier steekt 350 meter de zee in.",
+   "tag": "Pier en haven",
+   "hero": true,
+   "strip": true,
+   "name": "pier"
+  },
+  {
+   "title": "File:Blankenberge (2629568247).jpg",
+   "season": "spring",
+   "label": "Strand en pier bij laag water",
+   "tag": "Strand",
+   "hero": true,
+   "name": "strand"
+  },
+  {
+   "title": "File:Vanellus vanellus (profile).jpg",
+   "season": "spring",
+   "label": "Kievit in de Uitkerkse Polder",
+   "text": "In het voorjaar broeden hier weidevogels.",
+   "tag": "Natuur",
+   "strip": true,
+   "name": "vogels"
+  },
+  {
+   "title": "File:Blankenberge beach2.jpg",
+   "season": "spring",
+   "label": "De cabines staan er weer",
+   "tag": "Strand",
+   "strip": true
+  },
+  {
+   "title": "File:Blankenberge Beach R02.jpg",
+   "season": "spring",
+   "label": "Het strand in mei",
+   "tag": "Strand"
+  },
+  {
+   "title": "File:Jachthaven Blankenberge.jpg",
+   "season": "spring",
+   "label": "De jachthaven",
+   "tag": "Pier en haven",
+   "name": "haven"
+  },
+  {
+   "title": "File:Meadow Pipit (Anthus pratensis), Uitkerkse Polders, Belgium (13973122859).jpg",
+   "season": "spring",
+   "label": "Graspieper op de draad",
+   "text": "Uitkerkse Polder.",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Blankenberge Leopoldpark R14.jpg",
+   "season": "spring",
+   "label": "Het Leopoldpark",
+   "text": "Een groene plek midden in de stad.",
+   "tag": "Stad en uitstappen",
+   "name": "park"
+  },
+  {
+   "title": "File:Blankenberge Westerstaketsel R08.jpg",
+   "season": "spring",
+   "label": "Uitvaren langs het Westerstaketsel",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Lepus europaeus (hiding).jpg",
+   "season": "spring",
+   "label": "Een haas houdt zich schuil",
+   "text": "Uitkerkse Polder.",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Blankenberge Lighthouse R02.jpg",
+   "season": "spring",
+   "label": "De vuurtoren",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Blankenberge Paravent R03.jpg",
+   "season": "spring",
+   "label": "De Paravang",
+   "text": "Een windscherm met zitbanken uit 1908.",
+   "tag": "Stad en uitstappen"
+  },
+  {
+   "title": "File:Kleinklauwotter Sea Life Blankenberge 6-04-2022 13-53-46.jpg",
+   "season": "spring",
+   "label": "Otters in Sea Life",
+   "text": "Een uitstap voor als het even regent.",
+   "tag": "Stad en uitstappen",
+   "name": "sealife"
+  },
+  {
+   "title": "File:Bezoekerscentrum Uitkerkse Polder.jpg",
+   "season": "spring",
+   "label": "Bezoekerscentrum Uitkerkse Polder",
+   "text": "Het vertrekpunt voor een wandeling of fietstocht in de polder.",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Pier Blankenberge R05.jpg",
+   "season": "spring",
+   "label": "De pier vanaf de golfbreker",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Tringa totanus.jpg",
+   "season": "spring",
+   "label": "Tureluur in ondiep water",
+   "text": "Uitkerkse Polder.",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Blankenbergse Vaart (Uitkerke).jpg",
+   "season": "spring",
+   "label": "De Blankenbergse Vaart",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Petit Rouge on the Zeedijk, Blankenberge, 2019.jpg",
+   "season": "summer",
+   "label": "Een zomerdag op het strand",
+   "tag": "Strand",
+   "hero": true,
+   "strip": true,
+   "name": "strand"
+  },
+  {
+   "title": "File:Belgium Pier in Blankenberge, 2020.jpg",
+   "season": "summer",
+   "label": "De Belgium Pier",
+   "tag": "Pier en haven",
+   "hero": true,
+   "strip": true
+  },
+  {
+   "title": "File:Pier-blankenberge.jpg",
+   "season": "summer",
+   "label": "De pier bij valavond",
+   "tag": "Pier en haven",
+   "hero": true,
+   "name": "pier"
+  },
+  {
+   "title": "File:Blankenberge Lighthouse R03.jpg",
+   "season": "summer",
+   "label": "Zeilboot bij de vuurtoren",
+   "tag": "Pier en haven",
+   "strip": true,
+   "name": "haven"
+  },
+  {
+   "title": "File:Blankenberge Beach.jpg",
+   "season": "summer",
+   "label": "Een breed strand bij laag water",
+   "tag": "Strand",
+   "strip": true
+  },
+  {
+   "title": "File:Blankenberge strandcabine 29-07-2024 9-56-42.jpg",
+   "season": "summer",
+   "label": "Strandcabine van de stad",
+   "tag": "Strand"
+  },
+  {
+   "title": "File:Blankenberge Leopoldpark Minigolf.JPG",
+   "season": "summer",
+   "label": "Minigolf in het Leopoldpark",
+   "tag": "Stad en uitstappen",
+   "name": "minigolf"
+  },
+  {
+   "title": "File:De Fonteintjes 01.jpg",
+   "season": "summer",
+   "label": "Duinpad in De Fonteintjes",
+   "text": "Natuurgebied tussen Blankenberge en Zeebrugge.",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Blankenberge Amfibie 03.JPG",
+   "season": "summer",
+   "label": "De amfibieboot",
+   "text": "De boot rijdt van het strand zo de zee in. Foto uit 2013.",
+   "tag": "Strand"
+  },
+  {
+   "title": "File:Blankenberge Jachthaven spuikom.JPG",
+   "season": "summer",
+   "label": "De jachthaven",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Blankenberge R02.jpg",
+   "season": "summer",
+   "label": "Vuurtoren en jachthaven van boven",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Blankenberge-Zeebrugge Cycling Trail R03.jpg",
+   "season": "summer",
+   "label": "Fietspad richting Zeebrugge",
+   "tag": "Natuur",
+   "name": "fietsen"
+  },
+  {
+   "title": "File:Humboldtpinguinn.jpg",
+   "season": "summer",
+   "label": "Pinguïn in Sea Life",
+   "tag": "Stad en uitstappen",
+   "name": "sealife"
+  },
+  {
+   "title": "File:Blankenberge Lighthouse R06.jpg",
+   "season": "summer",
+   "label": "De vuurtoren",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Uitkerkse Polders 03.jpg",
+   "season": "summer",
+   "label": "Vlonderpad in de Uitkerkse Polder",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Blankenberge Havengeul R07.jpg",
+   "season": "summer",
+   "label": "De havengeul",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Blankenberge Paravang Leopoldpark.JPG",
+   "season": "summer",
+   "label": "De Paravang aan het Leopoldpark",
+   "text": "Een windscherm met zitbanken uit 1908.",
+   "tag": "Stad en uitstappen"
+  },
+  {
+   "title": "File:SNCB EMU171 R01.jpg",
+   "season": "summer",
+   "label": "Met de trein tot aan de deur",
+   "text": "Het station ligt beneden in het gebouw van Seafox.",
+   "tag": "Stad en uitstappen"
+  },
+  {
+   "title": "File:Uitkerke Sint-Jobskapel R10.jpg",
+   "season": "summer",
+   "label": "De Sint-Jobskapel in Uitkerke",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Blankenberge-DePier.JPG",
+   "season": "summer",
+   "label": "De pier bij laag water",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:2023-10-22 - Promenade à Blankenberge (B) 05.jpg",
+   "season": "autumn",
+   "label": "Laag licht boven de dijk",
+   "tag": "Strand",
+   "hero": true,
+   "strip": true,
+   "name": "licht"
+  },
+  {
+   "title": "File:Blankenberge Westerstaketsel 02.jpg",
+   "season": "autumn",
+   "label": "Ruwe zee aan het Westerstaketsel",
+   "tag": "Pier en haven",
+   "hero": true,
+   "strip": true,
+   "name": "staketsel"
+  },
+  {
+   "title": "File:De Pier Blankenberge.jpg",
+   "season": "autumn",
+   "label": "De pier vanuit de duinen",
+   "tag": "Pier en haven",
+   "hero": true,
+   "strip": true
+  },
+  {
+   "title": "File:Plage Blankenberge 2.jpg",
+   "season": "autumn",
+   "label": "Vliegeren op een leeg strand",
+   "tag": "Strand",
+   "strip": true,
+   "name": "vliegeren"
+  },
+  {
+   "title": "File:Blankenberge Oosterstaketsel 02.jpg",
+   "season": "autumn",
+   "label": "Wind rond het havenlicht",
+   "text": "Het Oosterstaketsel.",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Herring Gull (45401013311).jpg",
+   "season": "autumn",
+   "label": "Meeuwen aan de waterlijn",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Plage Blankenberge.jpg",
+   "season": "autumn",
+   "label": "Strand, zee en staketsel",
+   "tag": "Strand"
+  },
+  {
+   "title": "File:2023-10-22 - Promenade à Blankenberge (B) 02.jpg",
+   "season": "autumn",
+   "label": "Herfstwandeling richting pier",
+   "tag": "Strand",
+   "name": "wandelen"
+  },
+  {
+   "title": "File:On the Lookout (36445476784).jpg",
+   "season": "autumn",
+   "label": "Op de uitkijk",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Belgium Pier in Blankenberge (Belgien), 09-2020 - bei Flut.jpg",
+   "season": "autumn",
+   "label": "Hoogwater onder de pier",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Zuienkerke Vaartstraat R01.jpg",
+   "season": "autumn",
+   "label": "Langs de Blankenbergse Vaart",
+   "tag": "Natuur",
+   "name": "vaart"
+  },
+  {
+   "title": "File:Paravent.jpg",
+   "season": "autumn",
+   "label": "Onder het dak van de Paravang",
+   "text": "Een windscherm met zitbanken uit 1908.",
+   "tag": "Stad en uitstappen"
+  },
+  {
+   "title": "File:Blankenberge Zeedijk De Pier.jpg",
+   "season": "autumn",
+   "label": "De Belgium Pier in september",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Blankenberge Havengeul R06.jpg",
+   "season": "autumn",
+   "label": "De havengeul tussen de staketsels",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Belgian Loc 2743 R01.jpg",
+   "season": "autumn",
+   "label": "Met de trein naar zee",
+   "text": "Het station ligt beneden in het gebouw van Seafox.",
+   "tag": "Stad en uitstappen",
+   "name": "trein"
+  },
+  {
+   "title": "File:Blankenberge Marina R08.jpg",
+   "season": "autumn",
+   "label": "De jachthaven",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Uitkerkse Polder 01.JPG",
+   "season": "autumn",
+   "label": "De Uitkerkse Polder",
+   "text": "In het najaar strijken hier trekvogels neer.",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Blankenberge Leopoldpark R06.jpg",
+   "season": "autumn",
+   "label": "Minigolf in het Leopoldpark",
+   "tag": "Stad en uitstappen"
+  },
+  {
+   "title": "File:2023-10-22 - Promenade à Blankenberge (B) 04.jpg",
+   "season": "autumn",
+   "label": "Het strand in oktober",
+   "tag": "Strand"
+  },
+  {
+   "title": "File:Blankenberge beach.jpg",
+   "season": "winter",
+   "label": "Winterzon op het strand",
+   "tag": "Strand",
+   "hero": true,
+   "strip": true,
+   "name": "strand"
+  },
+  {
+   "title": "File:Het Westerstaketsel te Blankenberghe.jpg",
+   "season": "winter",
+   "label": "Het Westerstaketsel in tegenlicht",
+   "tag": "Pier en haven",
+   "hero": true,
+   "strip": true
+  },
+  {
+   "title": "File:Westerstaketsel met vuurtoren te Blankenberge.jpg",
+   "season": "winter",
+   "label": "Avondlucht boven de havengeul",
+   "tag": "Pier en haven",
+   "hero": true
+  },
+  {
+   "title": "File:Blankenberge - Pier 1.jpg",
+   "season": "winter",
+   "label": "Wandelaars bij de Belgium Pier",
+   "tag": "Strand",
+   "strip": true
+  },
+  {
+   "title": "File:Uitkerkse Polder 0100 03.jpg",
+   "season": "winter",
+   "label": "Rietkragen in de Uitkerkse Polder",
+   "tag": "Natuur",
+   "strip": true,
+   "name": "polder"
+  },
+  {
+   "title": "File:Blankenberge East Mole R01.jpg",
+   "season": "winter",
+   "label": "Het havenlicht op het Oosterstaketsel",
+   "tag": "Pier en haven",
+   "name": "haven"
+  },
+  {
+   "title": "File:Dandelion in the snow.jpg",
+   "season": "winter",
+   "label": "Sneeuw in de Uitkerkse Polder",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Belgium Pier.jpg",
+   "season": "winter",
+   "label": "De Belgium Pier in de mist",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Blankenberge West Mole R01.jpg",
+   "season": "winter",
+   "label": "Uitwaaien op het Westerstaketsel",
+   "tag": "Pier en haven",
+   "name": "staketsel"
+  },
+  {
+   "title": "File:Blankenberge Vuurtoren 01.jpg",
+   "season": "winter",
+   "label": "De vuurtoren",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Uitkerkse Polder 0100 06.jpg",
+   "season": "winter",
+   "label": "Ganzen boven de polder",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Clownfish.Blankenberge.jpg",
+   "season": "winter",
+   "label": "Sea Life",
+   "text": "Een uitstap voor als het buiten guur is.",
+   "tag": "Stad en uitstappen",
+   "name": "sealife"
+  },
+  {
+   "title": "File:Uitkerkse Polder 0100 04.jpg",
+   "season": "winter",
+   "label": "Winterlicht over de polder",
+   "tag": "Natuur"
+  },
+  {
+   "title": "File:Blankenberge Carnaval 2012 Waterpolo.JPG",
+   "season": "winter",
+   "label": "Carnaval in Blankenberge",
+   "text": "De carnavalsstoet in februari 2012.",
+   "tag": "Stad en uitstappen",
+   "name": "carnaval"
+  },
+  {
+   "title": "File:Blankenberge Westerstaketsel R04.jpg",
+   "season": "winter",
+   "label": "Een meeuw bij het staketsel",
+   "tag": "Pier en haven"
+  },
+  {
+   "title": "File:Stationsplein in 2019 in Blankenberge.jpg",
+   "season": "winter",
+   "label": "Het stationsplein",
+   "text": "Het plein bij het station, vlak bij Seafox.",
+   "tag": "Stad en uitstappen"
+  }
+ ]
+}

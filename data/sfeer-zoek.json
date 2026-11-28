@@ -1,9 +1,0 @@
-{
-  "note": "Tijdelijk: waar we op Wikimedia Commons naar sfeerbeelden zoeken. De keuze zelf staat in data/sfeer-sources.json.",
-  "roots": ["Blankenberge", "Uitkerkse Polder", "Belgium Pier", "Beaches of Blankenberge", "Blankenberge beach", "Winterpret Blankenberge", "Bloemencorso Blankenberge", "Paravang", "Port of Blankenberge", "Lighthouse of Blankenberge", "Sea Life Blankenberge", "Zeedijk (Blankenberge)", "Kusttram"],
-  "skip": "erfgoed|heritage|history|maps|people|coats of arms|church|cemeter|streets|railway|station|tram|bus|sport|football|postcard|old |painting|plaque|war|monument|grave|interior|politic|school|detail|logo|document|book|newspaper|1[0-9]{3}|art nouveau|house|villa|buildings|hotel|town hall|casino kursaal|museum|sculpt|statue|cycling|race|ronde|wielren|voetbal|rally|car |cars|aircraft|ship |ships",
-  "depth": 3,
-  "maxFiles": 6000,
-  "perSeason": 80,
-  "perCategory": 14
-}

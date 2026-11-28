@@ -119,7 +119,7 @@ async function haal() {
     await mkdir(`assets/photos/sfeer/${d.p.season}`, { recursive: true });
     await writeFile(`assets/photos/sfeer/${d.name}.jpg`, d.large);
     await writeFile(`assets/photos/sfeer/${d.name}-s.jpg`, d.sm);
-    (out[d.p.season] ??= []).push({ src: `assets/photos/sfeer/${d.name}.jpg`, label: d.p.label, text: d.p.text ?? "", tag: d.p.tag ?? "", shape: d.m.height > d.m.width ? "tall" : d.m.width > d.m.height * 1.7 ? "wide" : "", ...(d.p.name ? { name: d.p.name } : {}), credit: { artist: d.m.artist, license: d.m.license, licenseUrl: d.m.licenseUrl, source: d.m.page, date: d.m.date } });
+    (out[d.p.season] ??= []).push({ src: `assets/photos/sfeer/${d.name}.jpg`, label: d.p.label, text: d.p.text ?? "", tag: d.p.tag ?? "", ratio: +(d.m.width / d.m.height).toFixed(3), shape: d.m.height > d.m.width ? "tall" : d.m.width > d.m.height * 1.7 ? "wide" : "", ...(d.p.name ? { name: d.p.name } : {}), ...(d.p.hero ? { hero: true } : {}), ...(d.p.strip ? { strip: true } : {}), credit: { artist: d.m.artist, license: d.m.license, licenseUrl: d.m.licenseUrl, source: d.m.page, date: d.m.date } });
     console.log(`  ${d.name}.jpg (${Math.round(d.large.length / 1024)} kB): ${d.p.label}`);
   }
   await writeFile("assets/photos/sfeer.json", JSON.stringify(out, null, 1) + "\n");
