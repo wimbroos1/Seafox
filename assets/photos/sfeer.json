@@ -27,6 +27,7 @@
    "name": "pier",
    "hero": true,
    "strip": true,
+   "place": "pier",
    "credit": {
     "artist": "Marc Ryckaert ( MJJR )",
     "license": "CC BY 3.0",
@@ -44,6 +45,7 @@
    "shape": "",
    "name": "strand",
    "hero": true,
+   "place": "strand",
    "credit": {
     "artist": "Wolfgang Staudt from Saarbruecken, Germany",
     "license": "CC BY 2.0",
@@ -61,6 +63,7 @@
    "shape": "",
    "name": "vogels",
    "strip": true,
+   "place": "polder",
    "credit": {
     "artist": "Hans Hillewaert",
     "license": "CC BY-SA 3.0",
@@ -108,6 +111,7 @@
    "ratio": 1.333,
    "shape": "",
    "name": "haven",
+   "place": "haven",
    "credit": {
     "artist": "Gestebier",
     "license": "CC BY-SA 4.0",
@@ -139,6 +143,7 @@
    "ratio": 1.528,
    "shape": "",
    "name": "park",
+   "place": "park",
    "credit": {
     "artist": "Marc Ryckaert",
     "license": "CC BY-SA 4.0",
@@ -215,6 +220,7 @@
    "ratio": 1.778,
    "shape": "wide",
    "name": "sealife",
+   "place": "sealife",
    "credit": {
     "artist": "Paul Hermans",
     "license": "CC BY-SA 4.0",
@@ -294,6 +300,7 @@
    "shape": "",
    "hero": true,
    "strip": true,
+   "place": "pier",
    "credit": {
     "artist": "Gordito1869",
     "license": "CC BY-SA 4.0",
@@ -312,6 +319,7 @@
    "name": "strand",
    "hero": true,
    "strip": true,
+   "place": "strand",
    "credit": {
     "artist": "DimiTalen",
     "license": "CC0",
@@ -393,6 +401,7 @@
    "ratio": 1.333,
    "shape": "",
    "name": "minigolf",
+   "place": "park",
    "credit": {
     "artist": "Zeisterre",
     "license": "CC BY-SA 3.0",
@@ -438,6 +447,7 @@
    "tag": "Pier en haven",
    "ratio": 1.333,
    "shape": "",
+   "place": "haven",
    "credit": {
     "artist": "Zeisterre",
     "license": "CC BY-SA 3.0",
@@ -485,6 +495,7 @@
    "ratio": 1.127,
    "shape": "",
    "name": "sealife",
+   "place": "sealife",
    "credit": {
     "artist": "Spermalieheimat",
     "license": "CC BY-SA 4.0",
@@ -515,6 +526,7 @@
    "tag": "Natuur",
    "ratio": 1.333,
    "shape": "",
+   "place": "polder",
    "credit": {
     "artist": "Donarreiskoffer",
     "license": "CC BY-SA 4.0",
@@ -609,6 +621,7 @@
    "shape": "",
    "hero": true,
    "strip": true,
+   "place": "pier",
    "credit": {
     "artist": "Luna Moonshine",
     "license": "CC BY-SA 4.0",
@@ -707,6 +720,7 @@
    "ratio": 1.778,
    "shape": "wide",
    "hero": true,
+   "place": "strand",
    "credit": {
     "artist": "Pierre Goiffon",
     "license": "CC BY-SA 4.0",
@@ -845,6 +859,7 @@
    "tag": "Pier en haven",
    "ratio": 1.448,
    "shape": "",
+   "place": "haven",
    "credit": {
     "artist": "Marc Ryckaert",
     "license": "CC BY-SA 4.0",
@@ -860,6 +875,7 @@
    "tag": "Natuur",
    "ratio": 1.333,
    "shape": "",
+   "place": "polder",
    "credit": {
     "artist": "Zeisterre",
     "license": "CC BY-SA 3.0",
@@ -875,6 +891,7 @@
    "tag": "Stad en uitstappen",
    "ratio": 1.519,
    "shape": "",
+   "place": "park",
    "credit": {
     "artist": "Marc Ryckaert",
     "license": "CC BY-SA 4.0",
@@ -910,6 +927,7 @@
    "name": "strand",
    "hero": true,
    "strip": true,
+   "place": "strand",
    "credit": {
     "artist": "KrisRF",
     "license": "CC BY-SA 4.0",
@@ -959,6 +977,7 @@
    "ratio": 1.333,
    "shape": "",
    "strip": true,
+   "place": "pier",
    "credit": {
     "artist": "User:LimoWreck",
     "license": "CC BY-SA 3.0",
@@ -976,6 +995,7 @@
    "shape": "",
    "name": "polder",
    "strip": true,
+   "place": "polder",
    "credit": {
     "artist": "FrDr",
     "license": "CC BY-SA 4.0",
@@ -1053,6 +1073,7 @@
    "tag": "Pier en haven",
    "ratio": 0.652,
    "shape": "tall",
+   "place": "haven",
    "credit": {
     "artist": "Marc Ryckaert ( MJJR )",
     "license": "CC BY-SA 3.0",
@@ -1084,6 +1105,7 @@
    "ratio": 1.333,
    "shape": "",
    "name": "sealife",
+   "place": "sealife",
    "credit": {
     "artist": "Bobby-John de Bot",
     "license": "CC BY-SA 4.0",
