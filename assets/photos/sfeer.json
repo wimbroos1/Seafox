@@ -1,0 +1,1157 @@
+{
+ "spring": [
+  {
+   "src": "assets/photos/sfeer/spring/01.jpg",
+   "label": "Strandcabines op wielen",
+   "text": "Gestreepte cabines in het zand: een vertrouwd beeld op het strand van Blankenberge.",
+   "tag": "Strand",
+   "ratio": 1.504,
+   "shape": "",
+   "hero": true,
+   "strip": true,
+   "credit": {
+    "artist": "jp hamon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_cabine_plage.jpg",
+    "date": "2009-05-11"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/02.jpg",
+   "label": "De Belgium Pier in de lentezon",
+   "text": "De pier steekt 350 meter de zee in.",
+   "tag": "Pier en haven",
+   "ratio": 1.654,
+   "shape": "",
+   "name": "pier",
+   "hero": true,
+   "strip": true,
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pier_Blankenberge_R04.jpg",
+    "date": "2013-03-05"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/03.jpg",
+   "label": "Strand en pier bij laag water",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.56,
+   "shape": "",
+   "name": "strand",
+   "hero": true,
+   "credit": {
+    "artist": "Wolfgang Staudt from Saarbruecken, Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_(2629568247).jpg",
+    "date": "2008-05-24"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/04.jpg",
+   "label": "Kievit in de Uitkerkse Polder",
+   "text": "In het voorjaar broeden hier weidevogels.",
+   "tag": "Natuur",
+   "ratio": 1.333,
+   "shape": "",
+   "name": "vogels",
+   "strip": true,
+   "credit": {
+    "artist": "Hans Hillewaert",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vanellus_vanellus_(profile).jpg",
+    "date": "2010-05-30"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/05.jpg",
+   "label": "De cabines staan er weer",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.506,
+   "shape": "",
+   "strip": true,
+   "credit": {
+    "artist": "Wolfgang Staudt from Saarbruecken, Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_beach2.jpg",
+    "date": "2008-05-24"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/06.jpg",
+   "label": "Het strand in mei",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 2.303,
+   "shape": "wide",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Beach_R02.jpg",
+    "date": "2023-05-24"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/07.jpg",
+   "label": "De jachthaven",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.333,
+   "shape": "",
+   "name": "haven",
+   "credit": {
+    "artist": "Gestebier",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jachthaven_Blankenberge.jpg",
+    "date": "2016-05-03"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/08.jpg",
+   "label": "Graspieper op de draad",
+   "text": "Uitkerkse Polder.",
+   "tag": "Natuur",
+   "ratio": 1.334,
+   "shape": "",
+   "credit": {
+    "artist": "Frank Vassen from Brussels, Belgium",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Meadow_Pipit_(Anthus_pratensis),_Uitkerkse_Polders,_Belgium_(13973122859).jpg",
+    "date": "2014-05-09"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/09.jpg",
+   "label": "Het Leopoldpark",
+   "text": "Een groene plek midden in de stad.",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.528,
+   "shape": "",
+   "name": "park",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Leopoldpark_R14.jpg",
+    "date": "2019-04-29"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/10.jpg",
+   "label": "Uitvaren langs het Westerstaketsel",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.67,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Westerstaketsel_R08.jpg",
+    "date": "2014-05-17"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/11.jpg",
+   "label": "Een haas houdt zich schuil",
+   "text": "Uitkerkse Polder.",
+   "tag": "Natuur",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Hans Hillewaert",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lepus_europaeus_(hiding).jpg",
+    "date": "2010-05-30"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/12.jpg",
+   "label": "De vuurtoren",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 0.535,
+   "shape": "tall",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Lighthouse_R02.jpg",
+    "date": "2011-04-01"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/13.jpg",
+   "label": "De Paravang",
+   "text": "Een windscherm met zitbanken uit 1908.",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.493,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Paravent_R03.jpg",
+    "date": "2019-04-29"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/14.jpg",
+   "label": "Otters in Sea Life",
+   "text": "Een uitstap voor als het even regent.",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.778,
+   "shape": "wide",
+   "name": "sealife",
+   "credit": {
+    "artist": "Paul Hermans",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kleinklauwotter_Sea_Life_Blankenberge_6-04-2022_13-53-46.jpg",
+    "date": "2022-04-06"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/15.jpg",
+   "label": "Bezoekerscentrum Uitkerkse Polder",
+   "text": "Het vertrekpunt voor een wandeling of fietstocht in de polder.",
+   "tag": "Natuur",
+   "ratio": 1.332,
+   "shape": "",
+   "credit": {
+    "artist": "L'imaginaire",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Bezoekerscentrum_Uitkerkse_Polder.jpg",
+    "date": "2022-05-07"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/16.jpg",
+   "label": "De pier vanaf de golfbreker",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.502,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pier_Blankenberge_R05.jpg",
+    "date": "2013-03-05"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/17.jpg",
+   "label": "Tureluur in ondiep water",
+   "text": "Uitkerkse Polder.",
+   "tag": "Natuur",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Hans Hillewaert",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tringa_totanus.jpg",
+    "date": "2010-05-30"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/spring/18.jpg",
+   "label": "De Blankenbergse Vaart",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 2.971,
+   "shape": "wide",
+   "credit": {
+    "artist": "Hans Hillewaert",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenbergse_Vaart_(Uitkerke).jpg",
+    "date": "2008-04-11"
+   }
+  }
+ ],
+ "summer": [
+  {
+   "src": "assets/photos/sfeer/summer/01.jpg",
+   "label": "Een zomerdag op het strand",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.504,
+   "shape": "",
+   "name": "strand",
+   "hero": true,
+   "strip": true,
+   "credit": {
+    "artist": "DimiTalen",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Petit_Rouge_on_the_Zeedijk,_Blankenberge,_2019.jpg",
+    "date": "2019-08-11"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/02.jpg",
+   "label": "De Belgium Pier",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.333,
+   "shape": "",
+   "hero": true,
+   "strip": true,
+   "credit": {
+    "artist": "Gordito1869",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Belgium_Pier_in_Blankenberge,_2020.jpg",
+    "date": "2020-07-12"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/03.jpg",
+   "label": "De pier bij valavond",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.554,
+   "shape": "",
+   "name": "pier",
+   "hero": true,
+   "credit": {
+    "artist": "bruno truyts",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pier-blankenberge.jpg",
+    "date": "2007-08-10"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/04.jpg",
+   "label": "Zeilboot bij de vuurtoren",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.391,
+   "shape": "",
+   "name": "haven",
+   "strip": true,
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Lighthouse_R03.jpg",
+    "date": "2012-08-09"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/05.jpg",
+   "label": "Een breed strand bij laag water",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.51,
+   "shape": "",
+   "strip": true,
+   "credit": {
+    "artist": "Gologmine",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Beach.jpg",
+    "date": "2019-08-24"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/06.jpg",
+   "label": "Strandcabine van de stad",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 0.753,
+   "shape": "tall",
+   "credit": {
+    "artist": "Paul Hermans",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_strandcabine_29-07-2024_9-56-42.jpg",
+    "date": "2024-07-29"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/07.jpg",
+   "label": "Minigolf in het Leopoldpark",
+   "text": "",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.333,
+   "shape": "",
+   "name": "minigolf",
+   "credit": {
+    "artist": "Zeisterre",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Leopoldpark_Minigolf.JPG",
+    "date": "2012-06-20"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/08.jpg",
+   "label": "Duinpad in De Fonteintjes",
+   "text": "Natuurgebied tussen Blankenberge en Zeebrugge.",
+   "tag": "Natuur",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Ø11",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:De_Fonteintjes_01.jpg",
+    "date": "2025-08-02"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/09.jpg",
+   "label": "De amfibieboot",
+   "text": "De boot rijdt van het strand zo de zee in. Foto uit 2013.",
+   "tag": "Strand",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Zeisterre",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Amfibie_03.JPG",
+    "date": "2013-07-17"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/10.jpg",
+   "label": "De jachthaven",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Zeisterre",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Jachthaven_spuikom.JPG",
+    "date": "2012-06-20"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/11.jpg",
+   "label": "Vuurtoren en jachthaven van boven",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 0.75,
+   "shape": "tall",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_R02.jpg",
+    "date": "2007-06-13"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/12.jpg",
+   "label": "Fietspad richting Zeebrugge",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 1.5,
+   "shape": "",
+   "name": "fietsen",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge-Zeebrugge_Cycling_Trail_R03.jpg",
+    "date": "2015-07-10"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/13.jpg",
+   "label": "Pinguïn in Sea Life",
+   "text": "",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.127,
+   "shape": "",
+   "name": "sealife",
+   "credit": {
+    "artist": "Spermalieheimat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Humboldtpinguinn.jpg",
+    "date": "2016-08-15"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/14.jpg",
+   "label": "De vuurtoren",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.45,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Lighthouse_R06.jpg",
+    "date": "2024-06-26"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/15.jpg",
+   "label": "Vlonderpad in de Uitkerkse Polder",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Donarreiskoffer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uitkerkse_Polders_03.jpg",
+    "date": "2019-08-22"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/16.jpg",
+   "label": "De havengeul",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Havengeul_R07.jpg",
+    "date": "2008-07-15"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/17.jpg",
+   "label": "De Paravang aan het Leopoldpark",
+   "text": "Een windscherm met zitbanken uit 1908.",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.385,
+   "shape": "",
+   "credit": {
+    "artist": "Zeisterre",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Paravang_Leopoldpark.JPG",
+    "date": "2012-06-20"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/18.jpg",
+   "label": "Met de trein tot aan de deur",
+   "text": "Het station ligt beneden in het gebouw van Seafox.",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.513,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SNCB_EMU171_R01.jpg",
+    "date": "2012-08-16"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/19.jpg",
+   "label": "De Sint-Jobskapel in Uitkerke",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 1.459,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uitkerke_Sint-Jobskapel_R10.jpg",
+    "date": "2013-08-04"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/summer/20.jpg",
+   "label": "De pier bij laag water",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Philippe SAMPONT",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge-DePier.JPG",
+    "date": "2006-07-08"
+   }
+  }
+ ],
+ "autumn": [
+  {
+   "src": "assets/photos/sfeer/autumn/01.jpg",
+   "label": "Laag licht boven de dijk",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.333,
+   "shape": "",
+   "name": "licht",
+   "hero": true,
+   "strip": true,
+   "credit": {
+    "artist": "Paul.schrepfer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2023-10-22_-_Promenade_%C3%A0_Blankenberge_(B)_05.jpg",
+    "date": "2023-10-22"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/02.jpg",
+   "label": "Ruwe zee aan het Westerstaketsel",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.333,
+   "shape": "",
+   "name": "staketsel",
+   "hero": true,
+   "strip": true,
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Westerstaketsel_02.jpg",
+    "date": "2007-11-11"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/03.jpg",
+   "label": "De pier vanuit de duinen",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.5,
+   "shape": "",
+   "hero": true,
+   "strip": true,
+   "credit": {
+    "artist": "Luna Moonshine",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:De_Pier_Blankenberge.jpg",
+    "date": "2025-09-19"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/04.jpg",
+   "label": "Vliegeren op een leeg strand",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.5,
+   "shape": "",
+   "name": "vliegeren",
+   "strip": true,
+   "credit": {
+    "artist": "Pierre Goiffon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plage_Blankenberge_2.jpg",
+    "date": "2017-09-01"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/05.jpg",
+   "label": "Wind rond het havenlicht",
+   "text": "Het Oosterstaketsel.",
+   "tag": "Pier en haven",
+   "ratio": 1.4,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Oosterstaketsel_02.jpg",
+    "date": "2007-11-11"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/06.jpg",
+   "label": "Meeuwen aan de waterlijn",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 1,
+   "shape": "",
+   "credit": {
+    "artist": "Johan Neven from Borgloon-Gotem, Belgium",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Herring_Gull_(45401013311).jpg",
+    "date": "2018-10-16"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/07.jpg",
+   "label": "Strand, zee en staketsel",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.778,
+   "shape": "wide",
+   "credit": {
+    "artist": "Pierre Goiffon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plage_Blankenberge.jpg",
+    "date": "2017-09-01"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/08.jpg",
+   "label": "Herfstwandeling richting pier",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.333,
+   "shape": "",
+   "name": "wandelen",
+   "credit": {
+    "artist": "Paul.schrepfer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2023-10-22_-_Promenade_%C3%A0_Blankenberge_(B)_02.jpg",
+    "date": "2023-10-22"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/09.jpg",
+   "label": "Op de uitkijk",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.708,
+   "shape": "wide",
+   "credit": {
+    "artist": "Michael Staats from Duisburg, Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:On_the_Lookout_(36445476784).jpg",
+    "date": "2017-09-05"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/10.jpg",
+   "label": "Hoogwater onder de pier",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.488,
+   "shape": "",
+   "credit": {
+    "artist": "Gordito1869",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Belgium_Pier_in_Blankenberge_(Belgien),_09-2020_-_bei_Flut.jpg",
+    "date": "2020-09-16"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/11.jpg",
+   "label": "Langs de Blankenbergse Vaart",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 1.542,
+   "shape": "",
+   "name": "vaart",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zuienkerke_Vaartstraat_R01.jpg",
+    "date": "2011-09-24"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/12.jpg",
+   "label": "Onder het dak van de Paravang",
+   "text": "Een windscherm met zitbanken uit 1908.",
+   "tag": "Stad en uitstappen",
+   "ratio": 0.607,
+   "shape": "tall",
+   "credit": {
+    "artist": "Marivancauteren",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paravent.jpg",
+    "date": "2012-09-27"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/13.jpg",
+   "label": "De Belgium Pier in september",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.5,
+   "shape": "",
+   "credit": {
+    "artist": "Luna Moonshine",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Zeedijk_De_Pier.jpg",
+    "date": "2025-09-19"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/14.jpg",
+   "label": "De havengeul tussen de staketsels",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.504,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Havengeul_R06.jpg",
+    "date": "2014-09-25"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/15.jpg",
+   "label": "Met de trein naar zee",
+   "text": "Het station ligt beneden in het gebouw van Seafox.",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.465,
+   "shape": "",
+   "name": "trein",
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Belgian_Loc_2743_R01.jpg",
+    "date": "2011-09-24"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/16.jpg",
+   "label": "De jachthaven",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.448,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Marina_R08.jpg",
+    "date": "2015-09-11"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/17.jpg",
+   "label": "De Uitkerkse Polder",
+   "text": "In het najaar strijken hier trekvogels neer.",
+   "tag": "Natuur",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Zeisterre",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uitkerkse_Polder_01.JPG",
+    "date": "2012-09-04"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/18.jpg",
+   "label": "Minigolf in het Leopoldpark",
+   "text": "",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.519,
+   "shape": "",
+   "credit": {
+    "artist": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Leopoldpark_R06.jpg",
+    "date": "2015-09-11"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/autumn/19.jpg",
+   "label": "Het strand in oktober",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.333,
+   "shape": "",
+   "credit": {
+    "artist": "Paul.schrepfer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2023-10-22_-_Promenade_%C3%A0_Blankenberge_(B)_04.jpg",
+    "date": "2023-10-22"
+   }
+  }
+ ],
+ "winter": [
+  {
+   "src": "assets/photos/sfeer/winter/01.jpg",
+   "label": "Winterzon op het strand",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.5,
+   "shape": "",
+   "name": "strand",
+   "hero": true,
+   "strip": true,
+   "credit": {
+    "artist": "KrisRF",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_beach.jpg",
+    "date": "2022-02-05"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/02.jpg",
+   "label": "Het Westerstaketsel in tegenlicht",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.5,
+   "shape": "",
+   "hero": true,
+   "strip": true,
+   "credit": {
+    "artist": "KrisRF",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Het_Westerstaketsel_te_Blankenberghe.jpg",
+    "date": "2022-02-05"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/03.jpg",
+   "label": "Avondlucht boven de havengeul",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.5,
+   "shape": "",
+   "hero": true,
+   "credit": {
+    "artist": "KrisRF",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Westerstaketsel_met_vuurtoren_te_Blankenberge.jpg",
+    "date": "2022-02-05"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/04.jpg",
+   "label": "Wandelaars bij de Belgium Pier",
+   "text": "",
+   "tag": "Strand",
+   "ratio": 1.333,
+   "shape": "",
+   "strip": true,
+   "credit": {
+    "artist": "User:LimoWreck",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_-_Pier_1.jpg",
+    "date": "2008-02-24"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/05.jpg",
+   "label": "Rietkragen in de Uitkerkse Polder",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 1.5,
+   "shape": "",
+   "name": "polder",
+   "strip": true,
+   "credit": {
+    "artist": "FrDr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uitkerkse_Polder_0100_03.jpg",
+    "date": "2014-12-31"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/06.jpg",
+   "label": "Het havenlicht op het Oosterstaketsel",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.44,
+   "shape": "",
+   "name": "haven",
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_East_Mole_R01.jpg",
+    "date": "2015-01-23"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/07.jpg",
+   "label": "Sneeuw in de Uitkerkse Polder",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 1.778,
+   "shape": "wide",
+   "credit": {
+    "artist": "M!dgard",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dandelion_in_the_snow.jpg",
+    "date": "2019-01-23"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/08.jpg",
+   "label": "De Belgium Pier in de mist",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.876,
+   "shape": "wide",
+   "credit": {
+    "artist": "M!dgard",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Belgium_Pier.jpg",
+    "date": "2019-02-02"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/09.jpg",
+   "label": "Uitwaaien op het Westerstaketsel",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 1.5,
+   "shape": "",
+   "name": "staketsel",
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_West_Mole_R01.jpg",
+    "date": "2015-01-23"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/10.jpg",
+   "label": "De vuurtoren",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 0.652,
+   "shape": "tall",
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Vuurtoren_01.jpg",
+    "date": "2008-02-17"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/11.jpg",
+   "label": "Ganzen boven de polder",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 1.5,
+   "shape": "",
+   "credit": {
+    "artist": "FrDr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uitkerkse_Polder_0100_06.jpg",
+    "date": "2014-12-31"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/12.jpg",
+   "label": "Sea Life",
+   "text": "Een uitstap voor als het buiten guur is.",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.333,
+   "shape": "",
+   "name": "sealife",
+   "credit": {
+    "artist": "Bobby-John de Bot",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Clownfish.Blankenberge.jpg",
+    "date": "2019-01-03"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/13.jpg",
+   "label": "Winterlicht over de polder",
+   "text": "",
+   "tag": "Natuur",
+   "ratio": 1.5,
+   "shape": "",
+   "credit": {
+    "artist": "FrDr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uitkerkse_Polder_0100_04.jpg",
+    "date": "2014-12-31"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/14.jpg",
+   "label": "Carnaval in Blankenberge",
+   "text": "De carnavalsstoet in februari 2012.",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.333,
+   "shape": "",
+   "name": "carnaval",
+   "credit": {
+    "artist": "Zeisterre",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Carnaval_2012_Waterpolo.JPG",
+    "date": "2012-02-19"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/15.jpg",
+   "label": "Een meeuw bij het staketsel",
+   "text": "",
+   "tag": "Pier en haven",
+   "ratio": 0.789,
+   "shape": "tall",
+   "credit": {
+    "artist": "Marc Ryckaert ( MJJR )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blankenberge_Westerstaketsel_R04.jpg",
+    "date": "2011-02-17"
+   }
+  },
+  {
+   "src": "assets/photos/sfeer/winter/16.jpg",
+   "label": "Het stationsplein",
+   "text": "Het plein bij het station, vlak bij Seafox.",
+   "tag": "Stad en uitstappen",
+   "ratio": 1.718,
+   "shape": "wide",
+   "credit": {
+    "artist": "Spotter2",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stationsplein_in_2019_in_Blankenberge.jpg",
+    "date": "2019-02-19"
+   }
+  }
+ ]
+}
