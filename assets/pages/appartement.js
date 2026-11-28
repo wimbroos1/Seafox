@@ -1,10 +1,12 @@
 // Pagina van één appartement: foto's, kenmerken, kalender en aanvraagformulier.
-import { icon, featureIcon, cover, small, asset, initSite, longDate, AVAILABILITY_URL } from "../site.js";
+import { icon, featureIcon, cover, small, asset, initSite, longDate, stripHTML, cardsHTML, AVAILABILITY_URL } from "../site.js";
 
 const MONTHS_SHOWN = 2;
 
-const PAGE = `
+// Ook hier blijft het gekozen seizoen zichtbaar: het kustbeeld achter de titel en verderop de sfeer van dat seizoen.
+const PAGE = (ctx) => `
   <section class="apt-top" data-lights>
+    <div class="apt-scene ${ctx.S.flip ? "flip" : ""}"><img src="${asset("assets/illustrations/" + ctx.S.scene)}" alt=""></div>
     <div class="wrap">
       <a class="crumb" href="./#appartementen"><span data-icon="arrow"></span>Alle appartementen</a>
       <div class="apt-title">
@@ -86,6 +88,22 @@ const PAGE = `
     </div>
   </main>
 
+  <section class="apt-season">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow ${ctx.S.key === "summer" ? "" : "gold"}">${ctx.S.nl} bij Seafox</span>
+          <h2>${ctx.t("section").h2 ?? ctx.S.page.h1}</h2>
+        </div>
+        <div class="chips" style="gap:12px">
+          <a class="btn ghost" href="sfeer.html">${ctx.t("nav").sfeer} <span data-icon="arrow"></span></a>
+          <a class="btn ghost" href="seizoen.html">${ctx.t("nav").seizoen} <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+      ${stripHTML(ctx, 4) || `<div class="cards">${cardsHTML(ctx.t("section").cards ?? ctx.S.page.cards, true)}</div>`}
+    </div>
+  </section>
+
   <section class="others">
     <div class="wrap">
       <div class="section-head">
@@ -110,7 +128,7 @@ const PAGE = `
 
 const params = new URLSearchParams(location.search);
 const [{ site, apartments, S, pret }, availability] = await Promise.all([
-  initSite("appartement", () => PAGE),
+  initSite("appartement", PAGE),
   fetch(AVAILABILITY_URL).then((r) => (r.ok ? r.json() : { apartments: {} })).catch(() => ({ apartments: {} })),
 ]);
 const apt = apartments.find((a) => a.id === params.get("id")) ?? apartments[0];

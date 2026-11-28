@@ -13,6 +13,7 @@ const seasons = {
 const pages = {
   "index.html": ["home", (s) => `Seafox ${s.edition} | ${s.line}`],
   "appartement.html": ["appartement", (s) => `Appartement | Seafox ${s.edition}`],
+  "sfeer.html": ["sfeer", (s) => `${s.nl}beelden uit Blankenberge | Seafox ${s.edition}`],
   "omgeving.html": ["omgeving", (s) => `Omgeving | Seafox ${s.edition}`],
   "seizoen.html": ["seizoen", (s) => `${s.nl} in Blankenberge | Seafox ${s.edition}`],
   "praktisch.html": ["praktisch", (s) => `Praktische info | Seafox ${s.edition}`],
@@ -46,4 +47,4 @@ for (const [key, s] of Object.entries(seasons)) {
     await writeFile(new URL(`../${key}/${file}`, import.meta.url), html);
   }
 }
-console.log("Klaar: 4 seizoenen, 5 pagina's elk.");
+console.log("Klaar: 4 seizoenen, 6 pagina's elk.");

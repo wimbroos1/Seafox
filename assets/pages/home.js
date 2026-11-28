@@ -1,10 +1,11 @@
 // Startpagina van een seizoenseditie (spring, summer, autumn of winter).
-import { icon, ic, cover, small, asset, initSite, isoDate, longDate, renderFreeNights, seasonWindow, cardsHTML, FINDER, wireFinder } from "../site.js";
+import { icon, ic, cover, small, asset, initSite, isoDate, longDate, renderFreeNights, seasonWindow, cardsHTML, stripHTML, FINDER, wireFinder } from "../site.js";
 import { MAP } from "../map.js";
 
 const chips = (list) => list.map(([ico, label]) => `<span class="chip">${ic(ico)}${label}</span>`).join("");
 
-const { site, apartments, season, S, pret, t } = await initSite("home", ({ site, S, pret, t }) => {
+const { site, apartments, season, S, pret, t } = await initSite("home", (ctx) => {
+  const { site, S, pret, t } = ctx;
   const hero = t("hero"), sec = t("section"), apts = t("apts"), cta = t("cta");
 
   // Opening: in de zomer de fotocollage, in de andere seizoenen een groot sfeerbeeld.
@@ -50,6 +51,22 @@ const { site, apartments, season, S, pret, t } = await initSite("home", ({ site,
     </div>
   </section>` : "";
 
+  // Een voorsmaakje van de fotopagina van dit seizoen.
+  const stripPics = stripHTML(ctx);
+  const strip = stripPics ? `
+  <section id="sfeer" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow ${S.key === "summer" ? "" : "gold"}">Blankenberge ${S.inThe}</span>
+          <h2>${S.sfeer.h1}</h2>
+        </div>
+        <a class="btn ghost" href="sfeer.html">${t("nav").sfeer} ${ic("arrow")}</a>
+      </div>
+      ${stripPics}
+    </div>
+  </section>` : "";
+
   const pool = `
   <section class="pool" id="zwembad">
     <div class="wrap">
@@ -89,6 +106,7 @@ const { site, apartments, season, S, pret, t } = await initSite("home", ({ site,
       <div class="rooms" id="rooms"></div>
     </div>
   </section>
+  ${strip}
   ${S.pool.last ? "" : pool}
 
   <section id="ligging" style="padding-top:0">

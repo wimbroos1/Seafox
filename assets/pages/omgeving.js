@@ -2,7 +2,12 @@
 import { ic, asset, initSite } from "../site.js";
 import { MAP } from "../map.js";
 
-const { general } = await initSite("omgeving", ({ S, pret }) => {
+const { general } = await initSite("omgeving", ({ S, pret, place }) => {
+  // Kaart van een plek. Is er een sfeerbeeld van, dan staat dat bovenaan (liefst een van dit seizoen).
+  const card = (i, ico, tag, title, text, where) => {
+    const p = where && place(where);
+    return `        <div class="card ${p ? "has-pic" : ""} reveal ${i % 3 ? "d" + (i % 3) : ""}">${p ? `<img class="card-pic" src="${p.small}" alt="${p.label}" loading="lazy">` : `<i data-icon="${ico}"></i>`}<span class="tag">${tag}</span><h3>${title}</h3><p>${text}</p></div>`;
+  };
   // Een extra kaart die naar de pagina van het seizoen verwijst.
   const [ico, title, text] = pret
     ? ["skate", "Winterpret op het plein", "Een overdekte schaatsbaan en een kerstmarkt op het plein voor de deur."]
@@ -27,25 +32,30 @@ const { general } = await initSite("omgeving", ({ S, pret }) => {
 
   <section class="tight">
     <div class="wrap">
-      <div class="group-title reveal"><h2>Te voet vanuit Seafox</h2><span>Zee, dijk en stad</span></div>
+      <div class="group-title reveal"><h2>Niet te missen</h2><span>Te voet of met de fiets</span></div>
       <div class="cards">
-        <div class="card reveal"><i data-icon="beach"></i><span class="tag">Te voet</span><h3>Strand en zeedijk</h3><p>Een breed zandstrand met strandcabines en strandbars, en een lange dijk om te flaneren, te fietsen of een go-cart te huren.</p></div>
-        <div class="card reveal d1"><i data-icon="wave"></i><span class="tag">Te voet</span><h3>Belgium Pier</h3><p>De pier van Blankenberge loopt 350 meter de zee in. Het art-decogebouw uit 1933 is een mooi eindpunt voor een strandwandeling.</p></div>
-        <div class="card reveal d2"><i data-icon="fish"></i><span class="tag">Te voet</span><h3>Sea Life</h3><p>Meer dan vijftig aquaria, pinguïns, otters en zeeleeuwen, en een opvangcentrum voor zeehonden. Ideaal bij minder weer.</p></div>
-        <div class="card reveal"><i data-icon="ticket"></i><span class="tag">Te voet</span><h3>Leopoldpark</h3><p>Een stadspark met minigolf, tennis, kidkarting en een speelzone voor de kleinsten. Een vaste waarde voor gezinnen.</p></div>
-        <div class="card reveal d1"><i data-icon="star"></i><span class="tag">Te voet</span><h3>Belle Epoque Centrum</h3><p>Drie gerestaureerde villa's vertellen met affiches, foto's en film het verhaal van Blankenberge rond 1900.</p></div>
-        <div class="card reveal d2"><i data-icon="bike"></i><span class="tag">Te voet</span><h3>Lustige Velodroom</h3><p>Een houten piste met de gekste fietsen. Al generaties lang een klassieker op de dijk.</p></div>
-        <div class="card reveal"><i data-icon="sun"></i><span class="tag">Te voet</span><h3>Jachthaven en Paravang</h3><p>Slenter langs de boten in de jachthaven tot aan de Paravang, het belle-epoquewindscherm waar je uit de wind op een bankje zit.</p></div>
-        <div class="card reveal d1"><i data-icon="shop"></i><span class="tag">Te voet</span><h3>Winkelen en eten</h3><p>De winkelstraten, terrassen en restaurants van het centrum beginnen aan het plein. Het casino ligt op de dijk.</p></div>
-${seasonCard}
+${[
+  ["beach", "Te voet", "Strand en zeedijk", "Een breed zandstrand met strandcabines en strandbars, en een lange dijk om te flaneren, te fietsen of een go-cart te huren.", "strand"],
+  ["wave", "Te voet", "Belgium Pier", "De pier van Blankenberge loopt 350 meter de zee in. Het art-decogebouw uit 1933 is een mooi eindpunt voor een strandwandeling.", "pier"],
+  ["fish", "Te voet", "Sea Life", "Meer dan vijftig aquaria, pinguïns, otters en zeeleeuwen, en een opvangcentrum voor zeehonden. Ideaal bij minder weer.", "sealife"],
+  ["ticket", "Te voet", "Leopoldpark", "Een stadspark met minigolf, tennis, kidkarting en een speelzone voor de kleinsten. Een vaste waarde voor gezinnen.", "park"],
+  ["sun", "Te voet", "Jachthaven en Paravang", "Slenter langs de boten in de jachthaven tot aan de Paravang, het belle-epoquewindscherm waar je uit de wind op een bankje zit.", "haven"],
+  ["bird", "Fiets", "Uitkerkse Polder", "Een weids natuurgebied vol weide- en trekvogels, net buiten de stad. Start bij het bezoekerscentrum en wandel of fiets door de polders.", "polder"],
+].map((c, i) => card(i, ...c)).join("\n")}
       </div>
 
-      <div class="group-title reveal"><h2>Iets verder weg</h2><span>Met fiets, trein of tram</span></div>
+      <div class="group-title reveal"><h2>Ook dichtbij</h2><span>Te voet, met trein of tram</span></div>
       <div class="cards">
-        <div class="card reveal"><i data-icon="bird"></i><span class="tag">Fiets</span><h3>Uitkerkse Polder</h3><p>Een weids natuurgebied vol weide- en trekvogels, net buiten de stad. Start bij het bezoekerscentrum en wandel of fiets door de polders.</p></div>
-        <div class="card reveal d1"><i data-icon="train"></i><span class="tag">Trein</span><h3>Brugge</h3><p>De trein naar Brugge vertrekt beneden in het gebouw. Je staat in een mum van tijd tussen de reien, het Belfort en de chocoladewinkels.</p></div>
-        <div class="card reveal d2"><i data-icon="pin"></i><span class="tag">Tram</span><h3>De kust met de kusttram</h3><p>De kusttram rijdt langs de hele Belgische kust. Stap op aan het plein en bezoek De Haan, Oostende of Knokke-Heist.</p></div>
+${[
+  ["star", "Te voet", "Belle Epoque Centrum", "Drie gerestaureerde villa's vertellen met affiches, foto's en film het verhaal van Blankenberge rond 1900."],
+  ["bike", "Te voet", "Lustige Velodroom", "Een houten piste met de gekste fietsen. Al generaties lang een klassieker op de dijk."],
+  ["shop", "Te voet", "Winkelen en eten", "De winkelstraten, terrassen en restaurants van het centrum beginnen aan het plein. Het casino ligt op de dijk."],
+  ["train", "Trein", "Brugge", "De trein naar Brugge vertrekt beneden in het gebouw. Je staat in een mum van tijd tussen de reien, het Belfort en de chocoladewinkels."],
+  ["pin", "Tram", "De kust met de kusttram", "De kusttram rijdt langs de hele Belgische kust. Stap op aan het plein en bezoek De Haan, Oostende of Knokke-Heist."],
+].map((c, i) => card(i, ...c)).join("\n")}
+${seasonCard}
       </div>
+      <p class="more-link reveal"><a class="btn ghost" href="sfeer.html">${S.nav.sfeer}: Blankenberge ${S.inThe} <span data-icon="arrow"></span></a></p>
     </div>
   </section>
 
