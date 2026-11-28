@@ -12,13 +12,16 @@ const UA = "CoastGalleryFetcher/1.0 (GitHub Actions; static site photo sync)";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url, binary = false) {
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const res = await fetch(url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(40000) }).catch((e) => ({ ok: false, status: 0, e }));
+  let last = "";
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const res = await fetch(url, { headers: { "user-agent": UA, accept: binary ? "image/jpeg,image/*" : "application/json" }, signal: AbortSignal.timeout(40000) }).catch((e) => ({ ok: false, status: 0, error: String(e.cause ?? e) }));
     if (res.ok) return binary ? Buffer.from(await res.arrayBuffer()) : res.json();
-    if (res.status === 429 || res.status >= 500 || res.status === 0) { await sleep(2000 * (attempt + 1)); continue; }
-    throw new Error(`HTTP ${res.status}`);
+    last = `HTTP ${res.status} ${res.error ?? (await res.text().catch(() => "")).slice(0, 200)}`;
+    console.log(`  poging ${attempt + 1}: ${last}`);
+    if (res.status === 429 || res.status >= 500 || res.status === 0) { await sleep(Math.min(60000, (+res.headers?.get?.("retry-after") || 4 * (attempt + 1)) * 1000)); continue; }
+    break;
   }
-  throw new Error("te vaak mislukt");
+  throw new Error(last || "mislukt");
 }
 const api = (params) => get(`${API}?${new URLSearchParams({ format: "json", formatversion: "2", ...params })}`);
 

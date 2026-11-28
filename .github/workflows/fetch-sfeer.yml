@@ -6,6 +6,7 @@ on:
     paths:
       - data/sfeer-zoek.json
       - data/sfeer-sources.json
+      - scripts/fetch-sfeer.mjs
 
 permissions:
   contents: write
