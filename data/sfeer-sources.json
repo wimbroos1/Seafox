@@ -20,7 +20,8 @@
    "tag": "Pier en haven",
    "hero": true,
    "strip": true,
-   "name": "pier"
+   "name": "pier",
+   "place": "pier"
   },
   {
    "title": "File:Blankenberge (2629568247).jpg",
@@ -28,7 +29,8 @@
    "label": "Strand en pier bij laag water",
    "tag": "Strand",
    "hero": true,
-   "name": "strand"
+   "name": "strand",
+   "place": "strand"
   },
   {
    "title": "File:Vanellus vanellus (profile).jpg",
@@ -37,7 +39,8 @@
    "text": "In het voorjaar broeden hier weidevogels.",
    "tag": "Natuur",
    "strip": true,
-   "name": "vogels"
+   "name": "vogels",
+   "place": "polder"
   },
   {
    "title": "File:Blankenberge beach2.jpg",
@@ -57,7 +60,8 @@
    "season": "spring",
    "label": "De jachthaven",
    "tag": "Pier en haven",
-   "name": "haven"
+   "name": "haven",
+   "place": "haven"
   },
   {
    "title": "File:Meadow Pipit (Anthus pratensis), Uitkerkse Polders, Belgium (13973122859).jpg",
@@ -72,7 +76,8 @@
    "label": "Het Leopoldpark",
    "text": "Een groene plek midden in de stad.",
    "tag": "Stad en uitstappen",
-   "name": "park"
+   "name": "park",
+   "place": "park"
   },
   {
    "title": "File:Blankenberge Westerstaketsel R08.jpg",
@@ -106,7 +111,8 @@
    "label": "Otters in Sea Life",
    "text": "Een uitstap voor als het even regent.",
    "tag": "Stad en uitstappen",
-   "name": "sealife"
+   "name": "sealife",
+   "place": "sealife"
   },
   {
    "title": "File:Bezoekerscentrum Uitkerkse Polder.jpg",
@@ -140,7 +146,8 @@
    "label": "De Belgium Pier",
    "tag": "Pier en haven",
    "hero": true,
-   "strip": true
+   "strip": true,
+   "place": "pier"
   },
   {
    "title": "File:Petit Rouge on the Zeedijk, Blankenberge, 2019.jpg",
@@ -149,7 +156,8 @@
    "tag": "Strand",
    "hero": true,
    "strip": true,
-   "name": "strand"
+   "name": "strand",
+   "place": "strand"
   },
   {
    "title": "File:Pier-blankenberge.jpg",
@@ -185,7 +193,8 @@
    "season": "summer",
    "label": "Minigolf in het Leopoldpark",
    "tag": "Stad en uitstappen",
-   "name": "minigolf"
+   "name": "minigolf",
+   "place": "park"
   },
   {
    "title": "File:De Fonteintjes 01.jpg",
@@ -205,7 +214,8 @@
    "title": "File:Blankenberge Jachthaven spuikom.JPG",
    "season": "summer",
    "label": "De jachthaven",
-   "tag": "Pier en haven"
+   "tag": "Pier en haven",
+   "place": "haven"
   },
   {
    "title": "File:Blankenberge R02.jpg",
@@ -225,7 +235,8 @@
    "season": "summer",
    "label": "Pinguïn in Sea Life",
    "tag": "Stad en uitstappen",
-   "name": "sealife"
+   "name": "sealife",
+   "place": "sealife"
   },
   {
    "title": "File:Blankenberge Lighthouse R06.jpg",
@@ -237,7 +248,8 @@
    "title": "File:Uitkerkse Polders 03.jpg",
    "season": "summer",
    "label": "Vlonderpad in de Uitkerkse Polder",
-   "tag": "Natuur"
+   "tag": "Natuur",
+   "place": "polder"
   },
   {
    "title": "File:Blankenberge Havengeul R07.jpg",
@@ -277,7 +289,8 @@
    "label": "De pier vanuit de duinen",
    "tag": "Pier en haven",
    "hero": true,
-   "strip": true
+   "strip": true,
+   "place": "pier"
   },
   {
    "title": "File:Blankenberge Westerstaketsel 02.jpg",
@@ -322,7 +335,8 @@
    "season": "autumn",
    "label": "Strand, zee en staketsel",
    "tag": "Strand",
-   "hero": true
+   "hero": true,
+   "place": "strand"
   },
   {
    "title": "File:2023-10-22 - Promenade à Blankenberge (B) 02.jpg",
@@ -381,20 +395,23 @@
    "title": "File:Blankenberge Marina R08.jpg",
    "season": "autumn",
    "label": "De jachthaven",
-   "tag": "Pier en haven"
+   "tag": "Pier en haven",
+   "place": "haven"
   },
   {
    "title": "File:Uitkerkse Polder 01.JPG",
    "season": "autumn",
    "label": "De Uitkerkse Polder",
    "text": "In het najaar strijken hier trekvogels neer.",
-   "tag": "Natuur"
+   "tag": "Natuur",
+   "place": "polder"
   },
   {
    "title": "File:Blankenberge Leopoldpark R06.jpg",
    "season": "autumn",
    "label": "Minigolf in het Leopoldpark",
-   "tag": "Stad en uitstappen"
+   "tag": "Stad en uitstappen",
+   "place": "park"
   },
   {
    "title": "File:2023-10-22 - Promenade à Blankenberge (B) 04.jpg",
@@ -409,7 +426,8 @@
    "tag": "Strand",
    "hero": true,
    "strip": true,
-   "name": "strand"
+   "name": "strand",
+   "place": "strand"
   },
   {
    "title": "File:Het Westerstaketsel te Blankenberghe.jpg",
@@ -431,7 +449,8 @@
    "season": "winter",
    "label": "Wandelaars bij de Belgium Pier",
    "tag": "Strand",
-   "strip": true
+   "strip": true,
+   "place": "pier"
   },
   {
    "title": "File:Uitkerkse Polder 0100 03.jpg",
@@ -439,7 +458,8 @@
    "label": "Rietkragen in de Uitkerkse Polder",
    "tag": "Natuur",
    "strip": true,
-   "name": "polder"
+   "name": "polder",
+   "place": "polder"
   },
   {
    "title": "File:Blankenberge East Mole R01.jpg",
@@ -471,7 +491,8 @@
    "title": "File:Blankenberge Vuurtoren 01.jpg",
    "season": "winter",
    "label": "De vuurtoren",
-   "tag": "Pier en haven"
+   "tag": "Pier en haven",
+   "place": "haven"
   },
   {
    "title": "File:Uitkerkse Polder 0100 06.jpg",
@@ -485,7 +506,8 @@
    "label": "Sea Life",
    "text": "Een uitstap voor als het buiten guur is.",
    "tag": "Stad en uitstappen",
-   "name": "sealife"
+   "name": "sealife",
+   "place": "sealife"
   },
   {
    "title": "File:Uitkerkse Polder 0100 04.jpg",
