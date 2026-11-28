@@ -160,6 +160,17 @@ export const ic = (name) => `<span data-icon="${name}"></span>`;
 export const cardsHTML = (list, accent = false) => list.map(([ico, title, text], i) =>
   `<div class="card ${accent ? "gold" : ""} reveal ${i % 3 ? "d" + (i % 3) : ""}"><i>${icon(ico)}</i><h3>${title}</h3><p>${text}</p></div>`).join("");
 
+// Een strook met vier sfeerbeelden van het seizoen; de laatste leidt naar de fotopagina.
+// Met "skip" begint de strook verderop in de reeks, zodat niet elke pagina dezelfde beelden toont.
+export function stripHTML({ sfeer, t }, skip = 0) {
+  const wide = [...sfeer.filter((p) => p.strip), ...sfeer.filter((p) => !p.strip && p.shape !== "tall")];
+  if (wide.length < skip + 4) return "";
+  const pick = wide.slice(skip, skip + 4);
+  return `<div class="strip reveal">${pick.map((p, i) => i < 3
+    ? `<a href="sfeer.html"><img src="${i ? p.small : p.src}" alt="${p.label}" loading="lazy"><b>${p.label}</b></a>`
+    : `<a class="more" href="sfeer.html"><img src="${p.small}" alt="" loading="lazy"><span>Alle ${sfeer.length} ${t("nav").sfeer.toLowerCase()} ${icon("arrow")}</span></a>`).join("")}</div>`;
+}
+
 // Zoekbalk bovenaan: stuurt door naar het gekozen appartement met de datums al ingevuld.
 export const FINDER = `
   <form class="finder">
@@ -193,10 +204,12 @@ export function wireFinder(apartments) {
 // ---------- Kop en voet (op elke pagina hetzelfde) ----------
 function renderChrome({ site, apartments, season, S, pret, t }, page) {
   const fox = FOXES[season];
+  // De links horen bij het gekozen seizoen: eigen sfeerbeelden en een eigen pagina met wat er dan te doen is.
   const links = [
-    ["./#appartementen", "Appartementen", "home"],
+    [page === "home" ? "#appartementen" : "./#appartementen", "Appartementen", "home"],
+    ["sfeer.html", t("nav").sfeer, "sfeer"],
+    ["seizoen.html", t("nav").seizoen, "seizoen"],
     ["omgeving.html", "Omgeving", "omgeving"],
-    ["seizoen.html", S.nl, "seizoen"],
     ["praktisch.html", "Praktisch", "praktisch"],
   ];
   const brand = `<div class="brand"><a class="logo" href="./" aria-label="Seafox ${S.edition}, startpagina">${fox}<span>Seafox</span></a><a class="edition" href="../" title="Kies een ander seizoen" aria-label="${S.edition}: kies een ander seizoen">${S.edition}${icon("chevD")}</a></div>`;
@@ -206,7 +219,7 @@ function renderChrome({ site, apartments, season, S, pret, t }, page) {
     <div class="wrap">
       ${brand}
       <nav class="nav" id="nav">
-        ${links.map(([href, label, key]) => `<a href="${href}" ${key === page ? 'aria-current="page"' : ""}>${label}${key === "seizoen" && season !== "summer" ? '<i class="dot"></i>' : ""}</a>`).join("")}
+        ${links.map(([href, label, key]) => `<a href="${href}" ${key === page || (key === "home" && page === "appartement") ? 'aria-current="page"' : ""}>${label}${key === "seizoen" && pret ? '<i class="dot"></i>' : ""}</a>`).join("")}
         <a class="btn sm" href="./#appartementen">Boek rechtstreeks</a>
       </nav>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -244,7 +257,8 @@ function renderChrome({ site, apartments, season, S, pret, t }, page) {
           <h4>Ontdek</h4>
           <ul>
             <li><a href="omgeving.html">Omgeving</a></li>
-            <li><a href="seizoen.html">${S.nl} aan zee</a></li>
+            <li><a href="sfeer.html">${t("nav").sfeer}</a></li>
+            <li><a href="seizoen.html">${t("nav").seizoen}</a></li>
             <li><a href="praktisch.html">Praktische info</a></li>
             <li><a href="./#zwembad">Dakzwembad</a></li>
           </ul>
@@ -403,10 +417,11 @@ export function fillIcons(root = document) {
 // Start een pagina van een seizoenseditie: laadt de gegevens, bouwt de inhoud (build), en zet kop, voet en sfeer erbij.
 // Geeft alles terug wat de pagina verder nodig heeft.
 export async function initSite(page, build) {
-  const [site, apartments, photos] = await Promise.all([
+  const [site, apartments, photos, sfeerAll] = await Promise.all([
     loadSite(),
     fetch(asset("data/apartments.json")).then((r) => r.json()),
     fetch(asset("assets/photos/manifest.json")).then((r) => r.json()).catch(() => ({})),
+    fetch(asset("assets/photos/sfeer.json")).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
   ]);
   // De foto's komen uit de lijst die de foto-workflow bijhoudt.
   const withPath = (list) => (list ?? []).map((p) => ({ ...p, src: asset(p.src) }));
@@ -418,7 +433,12 @@ export async function initSite(page, build) {
   root.classList.add(season);
   root.classList.toggle("pret", pret);
   root.classList.toggle("garland", !!S.garland);
-  const ctx = { site, apartments, season, S, pret, general: withPath(photos.algemeen), t: (key) => pick(S, key, pret) };
+  // Sfeerbeelden van Blankenberge in dit seizoen (echte foto's, met bronvermelding).
+  const sfeer = (sfeerAll[season] ?? []).map((p) => ({ ...p, src: asset(p.src), small: small(asset(p.src)) }));
+  // Foto van een plek (strand, pier, polder ...): die van dit seizoen, anders die van een ander seizoen.
+  const place = (name) => sfeer.find((p) => p.place === name)
+    ?? Object.values(sfeerAll).flat().filter((p) => p.place === name).map((p) => ({ ...p, src: asset(p.src), small: small(asset(p.src)) }))[0];
+  const ctx = { site, apartments, season, S, pret, sfeer, place, general: withPath(photos.algemeen), t: (key) => pick(S, key, pret) };
   if (build) document.getElementById("site-header").insertAdjacentHTML("afterend", build(ctx));
   renderChrome(ctx, page);
   fillIcons();

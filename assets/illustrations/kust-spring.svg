@@ -9,6 +9,9 @@
 <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></linearGradient>
 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
 <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1dc" stop-opacity="0"/><stop offset="1" stop-color="#fff1dc" stop-opacity="0.5"/></linearGradient>
+<linearGradient id="haze2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1dc" stop-opacity="0.32"/><stop offset="1" stop-color="#fff1dc" stop-opacity="0"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".46" r=".78"><stop offset=".55" stop-color="#03101a" stop-opacity="0"/><stop offset="1" stop-color="#03101a" stop-opacity=".42"/></radialGradient>
 </defs>
 <rect width="1600" height="544" fill="url(#sky)"/>
 <circle cx="330" cy="500" r="300" fill="url(#glow)"/>
@@ -31,6 +34,7 @@
 <path d="M193.6 504L194.8 484h20.4L216.4 504z" fill="#e2543f"/>
 <rect x="193" y="442" width="24" height="6" rx="2" fill="#e2543f"/><rect x="198" y="428" width="14" height="14" fill="#bfe3ea"/><path d="M196 428L205 418L214 428z" fill="#e2543f"/>
 <rect x="145" y="529" width="150" height="6" rx="3" fill="#4f8f9a"/>
+<rect y="430" width="1600" height="112" fill="url(#haze)"/>
 <rect y="540" width="1600" height="460" fill="url(#sand)"/>
 <polygon points="0,540 1600,540 1600,681 1580,683 1560,684 1540,684 1520,684 1500,684 1480,683 1460,682 1440,680 1420,679 1400,678 1380,676 1360,675 1340,675 1320,674 1300,674 1280,675 1260,675 1240,676 1220,677 1200,678 1180,679 1160,679 1140,680 1120,679 1100,679 1080,678 1060,676 1040,674 1020,672 1000,670 980,667 960,665 940,662 920,660 900,658 880,657 860,656 840,656 820,656 800,657 780,659 760,661 740,663 720,666 700,668 680,671 660,673 640,675 620,677 600,679 580,680 560,681 540,681 520,681 500,681 480,681 460,681 440,681 420,682 400,683 380,684 360,685 340,687 320,689 300,692 280,695 260,698 240,701 220,704 200,706 180,709 160,710 140,712 120,712 100,712 80,712 60,711 40,709 20,707 0,705" fill="url(#sea)"/>
 <rect x="322" y="543" width="12" height="1.6" rx="1" fill="#fff0cf" opacity="0.81"/>
@@ -195,6 +199,7 @@
 <path d="M601 656q11 -5 23 0t23 0" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.32"/>
 <path d="M256 656q9 -5 18 0t18 0" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.32"/>
 <path d="M1010 656q14 -5 27 0t27 0" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="0.32"/>
+<rect y="540" width="1600" height="46" fill="url(#haze2)"/>
 <g><path d="M547 572h26l-4 6h-18z" fill="#fff"/><path d="M560 570V537L574 569z" fill="#ff8fb1"/><path d="M558 570V543L548 570z" fill="#fff" opacity=".92"/><path d="M550 580h19" stroke="#fff" stroke-width="1.3" opacity=".45" stroke-linecap="round"/></g>
 <g><path d="M921 562h18l-3 4h-12z" fill="#fff"/><path d="M930 561V538L939 560z" fill="#fff"/><path d="M928 560V542L922 560z" fill="#fff" opacity=".92"/><path d="M923 568h13" stroke="#fff" stroke-width="0.9" opacity=".45" stroke-linecap="round"/></g>
 <g><path d="M744 584h32l-5 7h-22z" fill="#fff"/><path d="M760 582V540L777 580z" fill="#fff"/><path d="M757 581V548L745 581z" fill="#fff" opacity=".92"/><path d="M748 594h24" stroke="#fff" stroke-width="1.6" opacity=".45" stroke-linecap="round"/></g>
@@ -376,5 +381,6 @@
 <circle cx="1382" cy="994" r="4.8" fill="#ffffff"/>
 <circle cx="1457" cy="941" r="5.8" fill="#ffffff"/>
 <circle cx="1496" cy="991" r="4.2" fill="#ff8fb1"/>
+<rect width="1600" height="1000" fill="url(#vig)"/>
 <rect width="1600" height="1000" filter="url(#grain)" opacity=".8"/>
 </svg>
