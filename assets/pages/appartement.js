@@ -1,23 +1,129 @@
-import { icon, featureIcon, cover, small, initSite, longDate, AVAILABILITY_URL } from "./site.js";
+// Pagina van één appartement: foto's, kenmerken, kalender en aanvraagformulier.
+import { icon, featureIcon, cover, small, asset, initSite, longDate, AVAILABILITY_URL } from "../site.js";
 
 const MONTHS_SHOWN = 2;
 
+const PAGE = `
+  <section class="apt-top" data-lights>
+    <div class="wrap">
+      <a class="crumb" href="./#appartementen"><span data-icon="arrow"></span>Alle appartementen</a>
+      <div class="apt-title">
+        <h1><small id="title">Seafox</small><span id="subtitle"></span></h1>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="mosaic" id="mosaic"></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="apt-layout">
+      <div>
+        <div class="block">
+          <p class="lead" id="summary"></p>
+          <ul class="specs-big" id="specs"></ul>
+        </div>
+
+        <div class="block">
+          <span class="eyebrow">In het appartement</span>
+          <h2>Wat je er vindt</h2>
+          <ul class="features" id="features"></ul>
+        </div>
+
+        <div class="block">
+          <span class="eyebrow">In het gebouw</span>
+          <h2>Zwembad, strand en station</h2>
+          <ul class="features">
+            <li data-icon="pool">Verwarmd dakzwembad (april tot oktober)</li>
+            <li data-icon="key">Self check-in met digitale sleutel</li>
+            <li data-icon="train">Station en kusttram aan de deur</li>
+            <li data-icon="beach">Strand op wandelafstand</li>
+            <li data-icon="dog">Honden welkom (niet op zetels of bedden)</li>
+            <li data-icon="nosmoke">Volledig rookvrij</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <span class="eyebrow">Wanneer kom je?</span>
+          <div class="cal-head">
+            <h2>Beschikbaarheid</h2>
+            <div class="cal-nav">
+              <button id="prev" aria-label="Vorige maand"></button>
+              <button id="next" aria-label="Volgende maand"></button>
+            </div>
+          </div>
+          <div class="cal-months" id="months"></div>
+          <div class="legend">
+            <span><i class="free-i"></i>Vrij</span>
+            <span><i class="busy-i"></i>Bezet</span>
+            <span><i class="sel-i"></i>Jouw keuze</span>
+          </div>
+          <p class="cal-note" id="updated">Klik op je aankomstdag en daarna op je vertrekdag.</p>
+        </div>
+      </div>
+
+      <aside class="book" id="boeken">
+        <h3>Verblijf aanvragen</h3>
+        <p class="hint">Je betaalt nu niets. We bevestigen je aanvraag persoonlijk.</p>
+        <form id="form" novalidate>
+          <div class="dates">
+            <label>Aankomst<input type="date" id="arr" required></label>
+            <label>Vertrek<input type="date" id="dep" required></label>
+          </div>
+          <div class="guests">
+            <label>Volw.<input type="number" id="adults" min="1" value="2"></label>
+            <label>Kind.<input type="number" id="kids" min="0" value="0"></label>
+            <label>Hond<select id="dog"><option>Nee</option><option>Ja</option></select></label>
+          </div>
+          <div class="nights" id="nights"></div>
+          <label for="name">Naam</label><input id="name" autocomplete="name" required>
+          <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
+          <label for="phone">Telefoon</label><input id="phone" type="tel" autocomplete="tel">
+          <label for="msg">Bericht (optioneel)</label><textarea id="msg"></textarea>
+          <button class="btn" type="submit">Aanvraag versturen <span data-icon="arrow"></span></button>
+          <p class="form-msg" id="formMsg"></p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <section class="others">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Ook in hetzelfde gebouw</span>
+          <h2>De andere <em>appartementen</em>.</h2>
+        </div>
+      </div>
+      <div class="rooms" id="others"></div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lb-img" alt="">
+    <div class="lb-cap" id="lb-cap"></div>
+    <button class="x" id="lb-x" aria-label="Sluiten"></button>
+    <button class="prev" id="lb-prev" aria-label="Vorige foto"></button>
+    <button class="next" id="lb-next" aria-label="Volgende foto"></button>
+  </div>
+
+  `;
+
 const params = new URLSearchParams(location.search);
-const [{ site, apartments, winter }, availability] = await Promise.all([
-  initSite("appartement"),
+const [{ site, apartments, S, pret }, availability] = await Promise.all([
+  initSite("appartement", () => PAGE),
   fetch(AVAILABILITY_URL).then((r) => (r.ok ? r.json() : { apartments: {} })).catch(() => ({ apartments: {} })),
 ]);
 const apt = apartments.find((a) => a.id === params.get("id")) ?? apartments[0];
 const CONTACT_EMAIL = site.email ?? "info@seafox.be";
 
 // ---------- Inhoud ----------
-document.title = `${apt.name} · ${apt.subtitle} | Seafox Blankenberge`;
+document.title = `${apt.name} · ${apt.subtitle} | Seafox ${S.edition}`;
 document.getElementById("title").textContent = `${apt.name} · ${apt.floor}`;
 document.getElementById("subtitle").textContent = apt.subtitle;
 document.getElementById("summary").textContent = apt.summary;
 document.getElementById("chips").innerHTML = `
   <span class="chip star">${icon("star")}${apt.rating} op Airbnb</span>
-  ${winter ? `<a class="chip gold" href="winter.html">${icon("skate")}Schaatsbaan voor de deur tot ${longDate(site.winter.until)}</a>` : ""}
+  ${pret ? `<a class="chip gold" href="seizoen.html">${icon("skate")}Schaatsbaan voor de deur tot ${longDate(site.winter.until)}</a>` : S.chip ? `<a class="chip gold" href="seizoen.html">${icon(S.chip[0])}${S.chip[1]}</a>` : ""}
   <a class="btn sm" href="#boeken">Bekijk beschikbaarheid ${icon("arrow")}</a>`;
 document.getElementById("specs").innerHTML = [
   ["users", `${apt.guests} gasten`, "maximaal"],
@@ -43,7 +149,7 @@ const photos = apt.photos;
 const mosaic = document.getElementById("mosaic");
 if (!photos.length) {
   mosaic.classList.add("single");
-  mosaic.innerHTML = `<button type="button" style="cursor:default"><img src="assets/illustrations/${apt.id}.svg" alt="${apt.name}"></button>`;
+  mosaic.innerHTML = `<button type="button" style="cursor:default"><img src="${asset(`assets/illustrations/${apt.id}.svg`)}" alt="${apt.name}"></button>`;
 } else {
   mosaic.innerHTML = photos.map((p, i) => `<button type="button" data-i="${i}" ${i > 4 ? "hidden" : ""} aria-label="Foto ${i + 1}: ${p.label}"><img src="${i === 0 ? p.src : small(p.src)}" alt="${p.label}" ${i ? 'loading="lazy"' : ""}></button>`).join("") +
     `<button type="button" class="all" data-i="0">${icon("grid")}Alle ${photos.length} foto's</button>`;

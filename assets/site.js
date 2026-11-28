@@ -1,4 +1,5 @@
-// Gedeelde stukjes voor alle pagina's: iconen, kop en voet, foto's, seizoensthema (winter) en animaties.
+// Gedeelde stukjes voor alle pagina's: iconen, kop en voet, foto's, de vier seizoenen en animaties.
+import { ORDER, SEASONS, pick } from "./seasons.js";
 
 const P = {
   pool: '<path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 22c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8M8 13h8"/>',
@@ -51,6 +52,7 @@ const P = {
   lift: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18M8.5 10l-1.5 2h3zM15.5 14l1.5-2h-3z"/>',
   washer: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6h2M12 6h.5"/>',
   card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  chevD: '<path d="M6 9l6 6 6-6"/>',
   grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
 };
 
@@ -72,9 +74,15 @@ export function featureIcon(text) {
 }
 
 
+// ---------- Paden ----------
+// Elke seizoenseditie staat in een eigen map (spring, summer, autumn, winter).
+// Alles wat gedeeld is (assets, data) staat een niveau hoger, bij de centrale pagina.
+export const ROOT = new URL("../", import.meta.url).href;
+export const asset = (path) => ROOT + path;
+
 // ---------- Foto's ----------
 // Eigen illustratie per appartement; wordt getoond als een foto ontbreekt.
-export const illustration = (apt) => `assets/illustrations/${apt.id}.svg`;
+export const illustration = (apt) => asset(`assets/illustrations/${apt.id}.svg`);
 
 // Kleine versie van een foto (voor kaarten en miniaturen).
 export const small = (src) => src.replace(/\.jpg$/, "-s.jpg");
@@ -88,16 +96,42 @@ export function cover(apt, eager = false) {
 
 // ---------- Instellingen en seizoen ----------
 // Waar de agenda met bezette nachten staat.
-export const AVAILABILITY_URL = "data/availability.json";
+export const AVAILABILITY_URL = asset("data/availability.json");
 
 const pad = (n) => String(n).padStart(2, "0");
 export const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const noon = (s) => new Date(s + "T12:00:00");
+export const addDays = (s, n) => { const x = noon(s); x.setDate(x.getDate() + n); return isoDate(x); };
+export const longDate = (s, year = false) => noon(s).toLocaleDateString("nl-BE", { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
+const shortDate = (s) => noon(s).toLocaleDateString("nl-BE", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
 
 let sitePromise;
-export const loadSite = () => (sitePromise ??= fetch("data/site.json").then((r) => r.json()).catch(() => ({})));
+export const loadSite = () => (sitePromise ??= fetch(asset("data/site.json")).then((r) => r.json()).catch(() => ({})));
 
-// Het winterthema staat aan als data/site.json dat zegt ("aan"), of vanzelf ("auto") tussen de twee datums.
-export function winterActive(site) {
+// De dag (maand-dag) waarop elk seizoen begint. Aan te passen in data/site.json onder "seasons".
+const starts = (site) => ({ spring: "03-01", summer: "06-01", autumn: "09-01", winter: "11-20", ...(site.seasons ?? {}) });
+
+// Het seizoen van vandaag.
+export function seasonNow(site, today = isoDate(new Date())) {
+  const st = starts(site), md = today.slice(5);
+  let now = "winter";
+  for (const key of ORDER) if (md >= st[key]) now = key;
+  return now;
+}
+
+// De periode [eerste dag, laatste dag] van een seizoen: het lopende, of anders het eerstvolgende.
+export function seasonWindow(key, site, today = isoDate(new Date())) {
+  const st = starts(site), next = ORDER[(ORDER.indexOf(key) + 1) % 4], y = +today.slice(0, 4);
+  for (const yy of [y - 1, y, y + 1]) {
+    const from = `${yy}-${st[key]}`;
+    const until = addDays(`${key === "winter" ? yy + 1 : yy}-${st[next]}`, -1);
+    if (until >= today) return [from > today ? from : today, until];
+  }
+  return [today, today];
+}
+
+// Winterpret staat op het plein: volgens data/site.json ("aan"), of vanzelf ("auto") tussen de twee datums.
+export function pretActive(site) {
   const w = site.winter;
   if (!w || w.show === "uit") return false;
   if (w.show === "aan") return true;
@@ -105,25 +139,74 @@ export function winterActive(site) {
   return today >= w.showFrom && today <= w.until;
 }
 
+// Het seizoen van deze pagina staat in de html-tag (data-season); de centrale pagina heeft er geen.
+export const SEASON = document.documentElement.dataset.season || null;
+
+// ---------- De vos ----------
 const FOX = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 5l9 9h10l9-9-2 17-12 12L8 22z" fill="#ff6a3d"/><path d="M8 22h7l5 6 5-6h7L20 34z" fill="#ffd9b0"/><circle cx="15" cy="19" r="1.4" fill="#0a2230"/><circle cx="25" cy="19" r="1.4" fill="#0a2230"/><circle cx="20" cy="31.4" r="1.5" fill="#0a2230"/></svg>';
-// In de wintereditie draagt de vos een muts.
-const FOX_WINTER = FOX.replace("</svg>", '<path d="M21 13.5c2-7 8-11.5 15-9.5-3 1.5-3.5 5-2.5 9.5z" fill="#e63b2e"/><rect x="19.5" y="11.5" width="16" height="4.6" rx="2.3" fill="#fff"/><circle cx="36.5" cy="4" r="2.9" fill="#fff"/></svg>');
+const dress = (extra) => FOX.replace("</svg>", extra + "</svg>");
+// In elk seizoen draagt de vos iets anders: een bloem, niets, een herfstblad of een muts.
+export const FOXES = {
+  plain: FOX,
+  spring: dress('<g fill="#ff9fbe"><circle cx="32" cy="3.6" r="2.7"/><circle cx="36" cy="6.6" r="2.7"/><circle cx="34.5" cy="11.2" r="2.7"/><circle cx="29.5" cy="11.2" r="2.7"/><circle cx="28" cy="6.6" r="2.7"/></g><circle cx="32" cy="7.8" r="2.3" fill="#ffd34d"/>'),
+  summer: FOX,
+  autumn: dress('<path d="M25.5 13c-1-7 4-11.5 12-11 .5 7.5-4 12-12 11z" fill="#ffab57"/><path d="M26.5 12L36 3.5M30 8.5l1-3.5M30 8.5l4 .5" fill="none" stroke="#b5562f" stroke-width="1.1" stroke-linecap="round"/>'),
+  winter: dress('<path d="M21 13.5c2-7 8-11.5 15-9.5-3 1.5-3.5 5-2.5 9.5z" fill="#e63b2e"/><rect x="19.5" y="11.5" width="16" height="4.6" rx="2.3" fill="#fff"/><circle cx="36.5" cy="4" r="2.9" fill="#fff"/>'),
+};
+
+// ---------- Kleine bouwstenen ----------
+// Plaatshouder voor een icoon; fillIcons zet het icoon erin zodra de pagina is opgebouwd.
+export const ic = (name) => `<span data-icon="${name}"></span>`;
+export const cardsHTML = (list, accent = false) => list.map(([ico, title, text], i) =>
+  `<div class="card ${accent ? "gold" : ""} reveal ${i % 3 ? "d" + (i % 3) : ""}"><i>${icon(ico)}</i><h3>${title}</h3><p>${text}</p></div>`).join("");
+
+// Zoekbalk bovenaan: stuurt door naar het gekozen appartement met de datums al ingevuld.
+export const FINDER = `
+  <form class="finder">
+    <label>Appartement <select name="apt"></select></label>
+    <label>Aankomst <input type="date" name="arr"></label>
+    <label>Vertrek <input type="date" name="dep"></label>
+    <button class="btn" type="submit">Bekijk <span data-icon="arrow"></span></button>
+  </form>
+  <div class="trust">
+    <span><span class="stars">★★★★★</span><b>4,8</b> gemiddeld op Airbnb</span>
+    <span><span data-icon="heart"></span><b>236</b> gastenreviews</span>
+    <span><span data-icon="key"></span>Self check-in</span>
+  </div>`;
+
+export function wireFinder(apartments) {
+  const today = isoDate(new Date());
+  document.querySelectorAll(".finder").forEach((form) => {
+    form.apt.innerHTML = apartments.map((a) => `<option value="${a.id}">${a.name} · ${a.guests} pers.</option>`).join("");
+    form.arr.min = today;
+    form.dep.min = today;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = new URLSearchParams({ id: form.apt.value });
+      if (form.arr.value) q.set("arr", form.arr.value);
+      if (form.dep.value) q.set("dep", form.dep.value);
+      location.href = `appartement.html?${q}#boeken`;
+    });
+  });
+}
 
 // ---------- Kop en voet (op elke pagina hetzelfde) ----------
-function renderChrome(site, page, winter, apartments) {
+function renderChrome({ site, apartments, season, S, pret, t }, page) {
+  const fox = FOXES[season];
   const links = [
     ["./#appartementen", "Appartementen", "home"],
     ["omgeving.html", "Omgeving", "omgeving"],
-    ...(winter ? [["winter.html", "Winter", "winter"]] : []),
+    ["seizoen.html", S.nl, "seizoen"],
     ["praktisch.html", "Praktisch", "praktisch"],
   ];
+  const brand = `<div class="brand"><a class="logo" href="./" aria-label="Seafox ${S.edition}, startpagina">${fox}<span>Seafox</span></a><a class="edition" href="../" title="Kies een ander seizoen" aria-label="${S.edition}: kies een ander seizoen">${S.edition}${icon("chevD")}</a></div>`;
   const header = document.getElementById("site-header");
   header.className = "hdr";
   header.innerHTML = `
     <div class="wrap">
-      <a class="logo" href="./" aria-label="${winter ? "Seafox Winter" : "Seafox Blankenberge"}">${winter ? FOX_WINTER : FOX}<span>Seafox</span>${winter ? '<em class="edition">Winter</em>' : ""}</a>
+      ${brand}
       <nav class="nav" id="nav">
-        ${links.map(([href, label, key]) => `<a href="${href}" ${key === page ? 'aria-current="page"' : ""}>${label}${key === "winter" ? '<i class="dot"></i>' : ""}</a>`).join("")}
+        ${links.map(([href, label, key]) => `<a href="${href}" ${key === page ? 'aria-current="page"' : ""}>${label}${key === "seizoen" && season !== "summer" ? '<i class="dot"></i>' : ""}</a>`).join("")}
         <a class="btn sm" href="./#appartementen">Boek rechtstreeks</a>
       </nav>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -144,10 +227,14 @@ function renderChrome(site, page, winter, apartments) {
   footer.className = "ftr";
   footer.innerHTML = `
     <div class="wrap">
+      <div class="ftr-seasons">
+        <span>Seafox in vier seizoenen</span>
+        <div>${ORDER.map((k) => `<a class="s-${k}" href="../${k}/" ${k === season ? 'aria-current="true"' : ""}><i></i>${SEASONS[k].nl}</a>`).join("")}<a class="all" href="../">Alle seizoenen ${icon("arrow")}</a></div>
+      </div>
       <div class="ftr-top">
         <div>
-          <a class="logo" href="./">${winter ? FOX_WINTER : FOX}<span>Seafox</span>${winter ? '<em class="edition">Winter</em>' : ""}</a>
-          <p>${winter ? "Drie warme appartementen in het hart van Blankenberge, met de schaatsbaan en de kerstmarkt op het plein voor de deur." : "Drie appartementen met dakzwembad in het hart van Blankenberge, op wandelafstand van het strand."}</p>
+          ${brand.replace(icon("chevD"), "")}
+          <p>${t("footer")}</p>
         </div>
         <div>
           <h4>Appartementen</h4>
@@ -157,7 +244,7 @@ function renderChrome(site, page, winter, apartments) {
           <h4>Ontdek</h4>
           <ul>
             <li><a href="omgeving.html">Omgeving</a></li>
-            ${winter ? '<li><a href="winter.html">Winter aan zee</a></li>' : ""}
+            <li><a href="seizoen.html">${S.nl} aan zee</a></li>
             <li><a href="praktisch.html">Praktische info</a></li>
             <li><a href="./#zwembad">Dakzwembad</a></li>
           </ul>
@@ -174,35 +261,56 @@ function renderChrome(site, page, winter, apartments) {
     </div>`;
 }
 
-// ---------- Winter: sneeuw en lichtjes ----------
-// Zachte sneeuw over de hele pagina. Staat uit voor wie liever geen beweging ziet.
-function startSnow() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+// ---------- Sfeer per seizoen: sneeuw, bloesem of blaadjes ----------
+// Zacht over de hele pagina. Staat uit voor wie liever geen beweging ziet.
+const PARTICLES = {
+  snow: { max: 70, per: 22000, colors: ["#ffffff"], size: [0.8, 3], fall: [0.25, 1], wind: 0, sway: 0.3 },
+  petals: { max: 26, per: 52000, colors: ["#ffc4d6", "#ffffff", "#ff9fbe", "#ffe3ec"], size: [3, 6], fall: [0.3, 0.8], wind: 0.25, sway: 0.7 },
+  leaves: { max: 20, per: 64000, colors: ["#ffab57", "#e2703a", "#f5c451", "#b5562f"], size: [5, 9], fall: [0.35, 0.9], wind: 0.55, sway: 0.9 },
+};
+export function startParticles(kind, host = document.body) {
+  const cfg = PARTICLES[kind];
+  if (!cfg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = document.createElement("canvas");
   c.className = "snow";
   c.setAttribute("aria-hidden", "true");
-  document.body.append(c);
+  host.append(c);
   const ctx = c.getContext("2d");
-  let w, h, flakes = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let w, h, items = [];
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     w = innerWidth; h = innerHeight;
     c.width = w * dpr; c.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(70, (w * h) / 22000));
-    flakes = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, v: 0.25 + Math.random() * 0.75, p: Math.random() * 6.3, o: 0.2 + Math.random() * 0.5 }));
+    const n = Math.round(Math.min(cfg.max, (w * h) / cfg.per));
+    items = Array.from({ length: n }, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: rnd(...cfg.size), v: rnd(...cfg.fall), p: Math.random() * 6.3,
+      o: rnd(0.25, 0.75), a: Math.random() * 6.3, va: rnd(-0.02, 0.02), col: cfg.colors[Math.floor(Math.random() * cfg.colors.length)],
+    }));
   };
   size();
   addEventListener("resize", size);
   const tick = (t) => {
     if (!document.hidden) {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#fff";
-      for (const f of flakes) {
-        f.y += f.v; f.x += Math.sin(t / 1400 + f.p) * 0.3;
-        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      for (const f of items) {
+        f.y += f.v; f.x += Math.sin(t / 1400 + f.p) * cfg.sway + cfg.wind; f.a += f.va;
+        if (f.y > h + 12) { f.y = -12; f.x = Math.random() * w; }
+        if (f.x > w + 12) f.x = -12;
         ctx.globalAlpha = f.o;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.3); ctx.fill();
+        ctx.fillStyle = f.col;
+        ctx.beginPath();
+        if (kind === "snow") ctx.arc(f.x, f.y, f.r, 0, 6.3);
+        else if (kind === "petals") ctx.ellipse(f.x, f.y, f.r, f.r * 0.55, f.a, 0, 6.3);
+        else {
+          // blaadje: twee bogen die samen een punt vormen
+          const s = f.r, cs = Math.cos(f.a), sn = Math.sin(f.a);
+          const pt = (px, py) => [f.x + px * cs - py * sn, f.y + px * sn + py * cs];
+          const [x0, y0] = pt(-s, 0), [x1, y1] = pt(s, 0), [c1x, c1y] = pt(0, -s * 0.9), [c2x, c2y] = pt(0, s * 0.9);
+          ctx.moveTo(x0, y0); ctx.quadraticCurveTo(c1x, c1y, x1, y1); ctx.quadraticCurveTo(c2x, c2y, x0, y0);
+        }
+        ctx.fill();
       }
     }
     requestAnimationFrame(tick);
@@ -210,61 +318,62 @@ function startSnow() {
   requestAnimationFrame(tick);
 }
 
-// Een slinger met lichtjes bovenaan elk blok met data-lights.
-function hangLights() {
-  const colors = ["#f5c451", "#ff6a3d", "#62d6d8", "#fff3d6"];
+// Een slinger bovenaan elk blok met data-lights: gekleurde lichtjes (winter), warme lampjes (herfst) of vlaggetjes (lente).
+function hangGarland(kind) {
+  const colors = {
+    lights: ["#f5c451", "#ff6a3d", "#62d6d8", "#fff3d6"],
+    warm: ["#ffab57", "#ffd9a0", "#ff8a4c", "#fff3d6"],
+    flags: ["#ff9fbe", "#bfe8dc", "#ffe9a8", "#62d6d8", "#fffdf6"],
+  }[kind];
   document.querySelectorAll("[data-lights]").forEach((host) => {
-    const spans = 5, W = 1200, H = 70;
-    let wire = "", bulbs = "", k = 0;
+    // Minder bogen op een smal scherm, zodat lampjes en vlaggetjes hun vorm houden.
+    const spans = host.clientWidth < 700 ? 2 : host.clientWidth < 1100 ? 4 : 5, W = spans * 240, H = 70;
+    let wire = "", items = "", k = 0;
     for (let s = 0; s < spans; s++) {
       const x0 = (W / spans) * s, x1 = (W / spans) * (s + 1), sag = 34 + (s % 2) * 10;
       wire += `M${x0} 4Q${(x0 + x1) / 2} ${4 + sag * 2} ${x1} 4`;
-      for (let i = 1; i <= 6; i++) {
-        const t = i / 7, x = x0 + (x1 - x0) * t, y = 4 + 2 * sag * 2 * t * (1 - t);
+      const n = kind === "flags" ? 7 : 6;
+      for (let i = 1; i <= n; i++) {
+        const t = i / (n + 1), x = x0 + (x1 - x0) * t, y = 4 + 2 * sag * 2 * t * (1 - t);
         const col = colors[k % colors.length];
-        bulbs += `<circle cx="${x.toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="4" fill="${col}" style="color:${col};animation-delay:${(k * 0.37) % 2.4}s"/>`;
+        items += kind === "flags"
+          ? `<path d="M${(x - 9).toFixed(1)} ${(y - 0.5).toFixed(1)}h18l-9 20z" fill="${col}"/>`
+          : `<circle cx="${x.toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="4" fill="${col}" style="color:${col};animation-delay:${(k * 0.37) % 2.4}s"/>`;
         k++;
       }
     }
-    host.insertAdjacentHTML("afterbegin", `<svg class="lights" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${wire}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>${bulbs}</svg>`);
+    host.insertAdjacentHTML("afterbegin", `<svg class="lights ${kind}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${wire}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>${items}</svg>`);
   });
 }
 
-// ---------- Vrije nachten tijdens de winterperiode ----------
-const noon = (s) => new Date(s + "T12:00:00");
-export const addDays = (s, n) => { const x = noon(s); x.setDate(x.getDate() + n); return isoDate(x); };
-export const longDate = (s, year = false) => noon(s).toLocaleDateString("nl-BE", { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
-const shortDate = (s) => noon(s).toLocaleDateString("nl-BE", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
-
-// Toont per appartement de vrije periodes tussen vandaag en het einde van de winterperiode,
-// uit dezelfde agenda als de kalender.
-export async function renderFreeNights(el, noteEl, apartments, site) {
-  const w = site.winter;
+// ---------- Vrije nachten in een periode ----------
+// Toont per appartement de vrije periodes tussen twee datums, uit dezelfde agenda als de kalender.
+export async function renderFreeNights(el, noteEl, apartments, [from, until], noneText = "Geen vrije nachten in de agenda") {
   const availability = await fetch(AVAILABILITY_URL).then((r) => r.json()).catch(() => null);
   if (!availability) {
     el.innerHTML = `<p class="muted">De agenda is nu even niet bereikbaar. Bekijk de beschikbaarheid op de pagina van elk appartement.</p>`;
     return;
   }
-  const today = isoDate(new Date());
-  const from = today > w.from ? today : w.from;
+  const MAX = 4;
   el.innerHTML = apartments.map((a) => {
     const busy = new Set();
     for (const b of availability.apartments?.[a.id] ?? []) for (let x = b.start; x < b.end; x = addDays(x, 1)) busy.add(x);
     // Opeenvolgende vrije nachten samennemen tot periodes [aankomst, vertrek).
     const ranges = [];
     let start = null;
-    for (let x = from; x <= w.until; x = addDays(x, 1)) {
+    for (let x = from; x <= until; x = addDays(x, 1)) {
       if (!busy.has(x)) start ??= x;
       else if (start) { ranges.push([start, x]); start = null; }
     }
-    if (start) ranges.push([start, addDays(w.until, 1)]);
-    const rows = ranges.map(([s, e]) => {
+    if (start) ranges.push([start, addDays(until, 1)]);
+    const rows = ranges.slice(0, MAX).map(([s, e]) => {
       const n = Math.round((noon(e) - noon(s)) / 864e5);
       return `<li><a href="appartement.html?id=${a.id}&arr=${s}&dep=${e}#boeken"><b>${shortDate(s)}</b> tot <b>${shortDate(e)}</b></a><span>${n} nacht${n > 1 ? "en" : ""}</span></li>`;
-    }).join("") || `<li class="none">Volzet tijdens Winterpret</li>`;
+    }).join("") || `<li class="none">${noneText}</li>`;
+    const more = ranges.length > MAX ? `<li class="none">En nog ${ranges.length - MAX} vrije periode${ranges.length - MAX > 1 ? "s" : ""} in de kalender</li>` : "";
     return `<div class="card">
       <h3><small>${a.name} · ${a.guests} gasten</small>${a.subtitle}</h3>
-      <ul>${rows}</ul>
+      <ul>${rows}${more}</ul>
       <a class="link" href="appartement.html?id=${a.id}">Bekijk het appartement ${icon("arrow")}</a>
     </div>`;
   }).join("");
@@ -291,22 +400,30 @@ export function fillIcons(root = document) {
   });
 }
 
-// Start alles wat elke pagina nodig heeft. Geeft de instellingen, appartementen en het seizoen terug.
-export async function initSite(page) {
+// Start een pagina van een seizoenseditie: laadt de gegevens, bouwt de inhoud (build), en zet kop, voet en sfeer erbij.
+// Geeft alles terug wat de pagina verder nodig heeft.
+export async function initSite(page, build) {
   const [site, apartments, photos] = await Promise.all([
     loadSite(),
-    fetch("data/apartments.json").then((r) => r.json()),
-    fetch("assets/photos/manifest.json").then((r) => r.json()).catch(() => ({})),
+    fetch(asset("data/apartments.json")).then((r) => r.json()),
+    fetch(asset("assets/photos/manifest.json")).then((r) => r.json()).catch(() => ({})),
   ]);
-  // De foto's per appartement komen uit de lijst die de foto-workflow bijhoudt.
-  for (const a of apartments) a.photos = photos[a.id] ?? [];
-  const winter = winterActive(site);
-  document.documentElement.classList.toggle("winter", winter);
-  renderChrome(site, page, winter, apartments);
-  // Blokken die alleen in de winter (of net niet) zichtbaar mogen zijn.
-  document.querySelectorAll("[data-season]").forEach((el) => { if ((el.dataset.season === "winter") !== winter) el.remove(); });
+  // De foto's komen uit de lijst die de foto-workflow bijhoudt.
+  const withPath = (list) => (list ?? []).map((p) => ({ ...p, src: asset(p.src) }));
+  for (const a of apartments) a.photos = withPath(photos[a.id]);
+  const season = SEASON ?? seasonNow(site);
+  const S = SEASONS[season];
+  const pret = season === "winter" && pretActive(site);
+  const root = document.documentElement;
+  root.classList.add(season);
+  root.classList.toggle("pret", pret);
+  root.classList.toggle("garland", !!S.garland);
+  const ctx = { site, apartments, season, S, pret, general: withPath(photos.algemeen), t: (key) => pick(S, key, pret) };
+  if (build) document.getElementById("site-header").insertAdjacentHTML("afterend", build(ctx));
+  renderChrome(ctx, page);
   fillIcons();
-  if (winter) { startSnow(); hangLights(); }
+  if (S.particles) startParticles(S.particles);
+  if (S.garland) hangGarland(S.garland);
   initReveal();
-  return { site, apartments, winter };
+  return ctx;
 }

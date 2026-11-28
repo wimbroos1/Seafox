@@ -13,6 +13,8 @@
   --coral: #ff6a3d;
   --coral-d: #e9532a;
   --gold: #f5c451;
+  --star: #f5c451;
+  --season: var(--aqua);
   --r: 24px;
   --r-sm: 14px;
   --head: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -74,8 +76,8 @@ section { padding: 120px 0; position: relative; }
 .btn.sm { padding: 12px 20px; font-size: 14px; }
 .btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line-2); }
 .btn.ghost:hover { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1.5px var(--aqua); }
-.btn.gold { background: var(--gold); color: #1d1602; box-shadow: 0 12px 30px -12px rgba(245, 196, 81, .6); }
-.btn.gold:hover { background: #ffd56d; }
+.btn.gold { background: var(--gold); color: #1d1602; box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--gold) 60%, transparent); }
+.btn.gold:hover { background: color-mix(in srgb, var(--gold) 82%, #fff); }
 .link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--aqua); }
 .link .ico { width: 18px; height: 18px; transition: transform .2s; }
 .link:hover .ico, a:hover > .link .ico { transform: translateX(4px); }
@@ -85,10 +87,10 @@ section { padding: 120px 0; position: relative; }
   background: rgba(255, 255, 255, .06); border: 1px solid var(--line);
 }
 .chip .ico { width: 16px; height: 16px; color: var(--aqua); }
-.chip.star .ico { color: var(--gold); fill: var(--gold); }
-.chip.gold { color: #ffe7a8; background: rgba(245, 196, 81, .12); border-color: rgba(245, 196, 81, .4); }
+.chip.star .ico { color: var(--star); fill: var(--star); }
+.chip.gold { color: color-mix(in srgb, var(--gold) 50%, #fff); background: color-mix(in srgb, var(--gold) 12%, transparent); border-color: color-mix(in srgb, var(--gold) 40%, transparent); }
 .chip.gold .ico { color: var(--gold); }
-a.chip.gold:hover { background: rgba(245, 196, 81, .2); }
+a.chip.gold:hover { background: color-mix(in srgb, var(--gold) 20%, transparent); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- Kop ---------- */
@@ -98,7 +100,7 @@ a.chip.gold:hover { background: rgba(245, 196, 81, .2); }
 .hdr.solid .wrap { height: 70px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.32rem/1 var(--head); letter-spacing: -.04em; }
 .logo svg { width: 34px; height: 34px; overflow: visible; }
-.logo .edition { margin-left: 2px; padding: 5px 9px 4px; border-radius: 999px; font: 700 10.5px/1 var(--body); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #ffe7a8; background: rgba(245, 196, 81, .14); border: 1px solid rgba(245, 196, 81, .42); }
+.logo .edition { margin-left: 2px; padding: 5px 9px 4px; border-radius: 999px; font: 700 10.5px/1 var(--body); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--season) 50%, #fff); background: color-mix(in srgb, var(--season) 14%, transparent); border: 1px solid color-mix(in srgb, var(--season) 42%, transparent); }
 .nav { display: flex; align-items: center; gap: 34px; }
 .nav a:not(.btn) { position: relative; font-weight: 600; font-size: 15px; color: rgba(234, 243, 246, .78); transition: color .2s; }
 .nav a:not(.btn):hover, .nav a[aria-current] { color: #fff; }
@@ -130,7 +132,7 @@ a.chip.gold:hover { background: rgba(245, 196, 81, .2); }
 .trust { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 26px; font-size: 14.5px; color: var(--muted); }
 .trust span { display: inline-flex; align-items: center; gap: 8px; }
 .trust .ico { width: 17px; height: 17px; color: var(--aqua); }
-.trust .stars { color: var(--gold); letter-spacing: 2px; font-size: 15px; }
+.trust .stars { color: var(--star); letter-spacing: 2px; font-size: 15px; }
 .trust b { color: #fff; }
 
 .collage { position: relative; aspect-ratio: 1 / 1.02; }
@@ -150,7 +152,7 @@ a.chip.gold:hover { background: rgba(245, 196, 81, .2); }
 .collage .badge i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: rgba(98, 214, 216, .14); color: var(--aqua); }
 .collage .badge.b1 { left: -4%; bottom: 1%; }
 .collage .badge.b2 { right: -2%; top: -1%; }
-.collage .badge.b2 i { background: rgba(245, 196, 81, .16); color: var(--gold); }
+.collage .badge.b2 i { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); }
 .waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 90px; color: var(--aqua); opacity: .16; pointer-events: none; }
 
 /* ---------- Cijfers ---------- */
@@ -176,7 +178,7 @@ a.chip.gold:hover { background: rgba(245, 196, 81, .2); }
 .room .pic::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(8, 30, 43, .7)); }
 .room .no { position: absolute; left: 16px; top: 16px; z-index: 1; padding: 8px 13px; border-radius: 999px; font: 700 12.5px/1 var(--body); letter-spacing: .06em; background: rgba(8, 30, 43, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line-2); }
 .room .rate { position: absolute; right: 16px; top: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; font: 700 12.5px/1 var(--body); background: rgba(8, 30, 43, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line-2); }
-.room .rate .ico { width: 14px; height: 14px; color: var(--gold); fill: var(--gold); }
+.room .rate .ico { width: 14px; height: 14px; color: var(--star); fill: var(--star); }
 .room .count { position: absolute; right: 16px; bottom: 14px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px/1 var(--body); color: #fff; }
 .room .count .ico { width: 15px; height: 15px; }
 .room .body { display: flex; flex-direction: column; gap: 14px; padding: 26px 26px 28px; flex: 1; }
@@ -188,7 +190,7 @@ a.chip.gold:hover { background: rgba(245, 196, 81, .2); }
 /* ---------- Winter ---------- */
 .facts { display: grid; gap: 12px; width: 100%; }
 .facts li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; font-size: 15.5px; color: var(--muted); line-height: 1.4; }
-.facts li > i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: rgba(245, 196, 81, .13); color: var(--gold); }
+.facts li > i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: color-mix(in srgb, var(--gold) 13%, transparent); color: var(--gold); }
 .facts b { display: block; color: #fff; font-weight: 700; }
 .lights { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 62px; z-index: 3; pointer-events: none; overflow: visible; }
 .lights circle { filter: drop-shadow(0 0 6px currentColor); animation: twinkle 2.4s ease-in-out infinite; }
@@ -281,7 +283,7 @@ figure { margin: 0; }
 .card > i { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 10px; border-radius: 16px; background: rgba(98, 214, 216, .12); color: var(--aqua); }
 .card p { color: var(--muted); font-size: 15.5px; }
 .card .tag { position: absolute; right: 22px; top: 24px; padding: 7px 11px; border-radius: 999px; font: 700 11.5px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--aqua); background: rgba(98, 214, 216, .1); border: 1px solid rgba(98, 214, 216, .25); }
-.card.gold > i { background: rgba(245, 196, 81, .13); color: var(--gold); }
+.card.gold > i { background: color-mix(in srgb, var(--gold) 13%, transparent); color: var(--gold); }
 .group-title { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 72px 0 26px; }
 .group-title:first-child { margin-top: 0; }
 .group-title h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
@@ -311,10 +313,10 @@ figure { margin: 0; }
 .winter-hero h1 em, em.gold { color: var(--gold); }
 .winter-hero .finder { max-width: 720px; background: rgba(8, 30, 43, .62); }
 .winter-hero .trust { color: #c9dbe3; }
-.winter .apt-top { padding-top: 160px; }
-.winter .page-hero { padding-top: 186px; }
-.winter #winter { padding-bottom: 60px; }
-.winter #winter .group-title { align-items: center; }
+.garland .apt-top { padding-top: 160px; }
+.garland .page-hero { padding-top: 186px; }
+#seizoen { padding-bottom: 60px; }
+#seizoen .group-title { align-items: center; }
 .timeline { display: grid; gap: 10px; }
 .timeline li { display: grid; grid-template-columns: 92px 1fr auto; gap: 22px; align-items: center; padding: 18px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
 .timeline .day { text-align: center; font: 600 1.7rem/1 var(--head); letter-spacing: -.04em; color: var(--gold); }
@@ -524,4 +526,47 @@ details a { color: var(--aqua); font-weight: 700; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
+}
+
+/* ---------- Vier seizoenen ---------- */
+/* Elke editie heeft een eigen accentkleur (--gold) en een lichte tint in de achtergrond. De zee blijft de basis. */
+html[data-season="winter"] { --season: var(--gold); }
+html[data-season="spring"] { --gold: #ff9fbe; --season: var(--gold); --bg: #07212a; --bg-2: #0a2a33; --card: #0e323c; --card-2: #13414b; }
+html[data-season="autumn"] { --gold: #ffab57; --season: var(--gold); --bg: #0b1a2c; --bg-2: #0f2238; --card: #142a43; --card-2: #1a3553; }
+html[data-season="spring"] body { background: radial-gradient(1100px 620px at 88% -8%, rgba(255, 159, 190, .13), transparent 62%), radial-gradient(900px 600px at -10% 28%, rgba(60, 170, 160, .18), transparent 60%), var(--bg); }
+html[data-season="autumn"] body { background: radial-gradient(1100px 620px at 88% -8%, rgba(255, 140, 70, .16), transparent 62%), radial-gradient(900px 600px at -10% 28%, rgba(120, 60, 130, .2), transparent 60%), var(--bg); }
+
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.edition { display: inline-flex; align-items: center; gap: 3px; padding: 5px 7px 4px 10px; border-radius: 999px; font: 700 10.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--season) 50%, #fff); background: color-mix(in srgb, var(--season) 14%, transparent); border: 1px solid color-mix(in srgb, var(--season) 42%, transparent); transition: background .2s; }
+.edition:hover { background: color-mix(in srgb, var(--season) 26%, transparent); }
+.edition .ico { width: 12px; height: 12px; stroke-width: 2.4; }
+.ftr .edition { padding-right: 10px; }
+.ftr .brand { margin-bottom: 18px; }
+.ftr .brand .logo { margin-bottom: 0; }
+
+.winter-hero.flip > img { transform: scaleX(-1); }
+.spring .winter-hero::after { background: linear-gradient(0deg, var(--bg) 1%, rgba(7, 33, 42, .34) 26%, transparent 52%), linear-gradient(90deg, rgba(7, 33, 42, .9) 0%, rgba(7, 33, 42, .62) 30%, transparent 60%); }
+.autumn .winter-hero::after { background: linear-gradient(0deg, var(--bg) 1%, rgba(11, 26, 44, .34) 26%, transparent 52%), linear-gradient(90deg, rgba(11, 26, 44, .86) 0%, rgba(11, 26, 44, .55) 30%, transparent 58%); }
+.spring .winter-hero .lead, .autumn .winter-hero .lead { max-width: 54ch; color: #e6f0f3; text-shadow: 0 1px 18px rgba(5, 20, 30, .7); }
+.spring .winter-hero h1, .autumn .winter-hero h1 { text-shadow: 0 2px 34px rgba(5, 20, 30, .6); }
+
+.lights.flags path[fill]:not([fill="none"]) { filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .25)); }
+.tag.season { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 30%, transparent); background: color-mix(in srgb, var(--gold) 10%, transparent); }
+.timeline.months .day { font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; }
+.note a { color: var(--aqua); text-decoration: underline; text-underline-offset: 3px; }
+
+.ftr-seasons { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; padding-bottom: 34px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
+.ftr-seasons > span { font: 700 12.5px/1 var(--body); letter-spacing: .15em; text-transform: uppercase; color: #fff; }
+.ftr-seasons > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.ftr-seasons a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; border: 1px solid var(--line-2); font-weight: 600; font-size: 14px; color: var(--text); transition: border-color .2s, background .2s; }
+.ftr-seasons a:hover { color: #fff; border-color: var(--c, var(--aqua)); background: color-mix(in srgb, var(--c, var(--aqua)) 12%, transparent); }
+.ftr-seasons a i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.ftr-seasons a[aria-current] { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.ftr-seasons a.all { border-color: transparent; color: var(--muted); padding-inline: 6px; }
+.ftr-seasons a.all .ico { width: 16px; height: 16px; }
+.s-spring { --c: #ff9fbe; } .s-summer { --c: #62d6d8; } .s-autumn { --c: #ffab57; } .s-winter { --c: #f5c451; }
+@media (max-width: 640px) { .ftr-seasons a { padding: 8px 12px; font-size: 13.5px; } }
+@media (max-width: 900px) {
+  .spring .winter-hero::after { background: linear-gradient(0deg, var(--bg) 2%, rgba(7, 33, 42, .74) 40%, rgba(7, 33, 42, .42) 100%); }
+  .autumn .winter-hero::after { background: linear-gradient(0deg, var(--bg) 2%, rgba(11, 26, 44, .7) 40%, rgba(11, 26, 44, .36) 100%); }
 }
