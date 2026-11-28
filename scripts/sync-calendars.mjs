@@ -41,9 +41,9 @@ export function parseIcal(text) {
 
 function buildIcal(id, bookings) {
   const events = bookings.map(
-    (b, i) => [
+    (b) => [
       "BEGIN:VEVENT",
-      `UID:seafox-${id}-${b.start}-${i}@seafox.be`,
+      `UID:seafox-${id}-${b.start}@seafox.be`,
       `DTSTAMP:${toIcal(b.start)}T000000Z`,
       `DTSTART;VALUE=DATE:${toIcal(b.start)}`,
       `DTEND;VALUE=DATE:${toIcal(b.end)}`,

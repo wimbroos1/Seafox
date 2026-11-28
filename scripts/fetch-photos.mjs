@@ -16,7 +16,7 @@ async function download(url, width) {
 }
 
 // Haalt een lijst foto's op. Pas als alles binnen is, worden de oude bestanden in de map vervangen.
-async function fetchSet(dir, items, nameOf) {
+async function fetchSet(dir, items, nameOf, keep = []) {
   const done = [];
   for (const [i, item] of items.entries()) {
     try {
@@ -28,7 +28,7 @@ async function fetchSet(dir, items, nameOf) {
   }
   if (!done.length) return null;
   await mkdir(dir, { recursive: true });
-  for (const f of await readdir(dir)) if (f.endsWith(".jpg")) await rm(`${dir}/${f}`);
+  for (const f of await readdir(dir)) if (f.endsWith(".jpg") && !keep.includes(f.replace(/(-s)?\.jpg$/, ""))) await rm(`${dir}/${f}`);
   const out = [];
   for (const [i, d] of done.entries()) {
     const name = nameOf(d.item, i);
@@ -50,8 +50,17 @@ for (const [id, items] of Object.entries(sources.apartments)) {
   total += result?.length ?? 0;
 }
 console.log("Algemeen");
-const general = await fetchSet("assets/photos/algemeen", sources.general ?? [], (item) => item.name);
-manifest.algemeen = general ?? previous.algemeen ?? [];
+// Een algemene foto zonder "url" is een eigen bestand dat al in de map staat (bijvoorbeeld zwembad.jpg):
+// die wordt niet opgehaald en blijft staan.
+const own = (sources.general ?? []).filter((g) => !g.url);
+const general = await fetchSet("assets/photos/algemeen", (sources.general ?? []).filter((g) => g.url), (item) => item.name, own.map((g) => g.name));
+const ownEntries = [];
+for (const g of own) {
+  const src = `assets/photos/algemeen/${g.name}.jpg`;
+  if (await readFile(src).then(() => true, () => false)) ownEntries.push({ src, label: g.label, name: g.name });
+  else console.log(`  ontbreekt: ${src}`);
+}
+manifest.algemeen = [...(general ?? (previous.algemeen ?? []).filter((p) => !own.some((g) => g.name === p.name))), ...ownEntries];
 total += general?.length ?? 0;
 
 await writeFile("assets/photos/manifest.json", JSON.stringify(manifest, null, 2) + "\n");

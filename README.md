@@ -6,11 +6,7 @@ Website voor seafox.be met de drie appartementen (207, 301, 303), beschikbaarhei
 
 - **Inhoud** van de appartementen staat in `data/apartments.json`. De andere teksten staan in de pagina's zelf.
 - **Beschikbaarheid uit Airbnb:** elk uur haalt GitHub (de workflow in `.github/workflows/sync-calendars.yml`) de Airbnb-agenda van elk appartement op en zet de bezette nachten in `data/availability.json`. De site toont die als bezet.
-- **Directe boekingen naar Airbnb:** zet een boeking die je rechtstreeks krijgt in `data/direct-bookings.json`, bijvoorbeeld:
-  ```json
-  { "207": [{ "start": "2027-04-03", "end": "2027-04-07" }], "301": [], "303": [] }
-  ```
-  (`end` is de vertrekdag.) De workflow maakt daar `ical/207.ics` van. Airbnb leest die link en blokkeert die data ook.
+- **Directe boekingen naar Airbnb:** een boeking die je rechtstreeks krijgt, geef je in met een formulier op GitHub: Actions > "Rechtstreekse boeking toevoegen of verwijderen" > Run workflow. Kies het appartement en typ de dag van aankomst en de dag van vertrek (bijvoorbeeld 12-07-2027). Het formulier weigert een periode die al bezet is, zet de boeking in `data/direct-bookings.json` en werkt meteen de website en `ical/207.ics` (of 301, 303) bij. Airbnb leest die link en blokkeert de data ook, ten laatste na ongeveer drie uur. Zet nergens namen of gegevens van gasten: deze repo is openbaar.
 - **Aanvragen:** het formulier opent een ingevulde e-mail naar het adres uit `data/site.json`. Er zijn geen online betalingen.
 
 ## Opbouw: Seafox centraal, vier seizoenen eronder
@@ -32,7 +28,7 @@ De huisstijl (kleuren en lettertypes) staat bovenaan in `assets/style.css`. De i
 
 **Sfeerbeelden per seizoen** zijn foto's van Blankenberge van Wikimedia Commons, gedeeld onder een vrije licentie. De keuze staat in `data/sfeer-sources.json`: per foto de titel op Commons, het seizoen, een bijschrift (`label`), een thema (`tag`) en eventueel `hero` (wisselt bovenaan de fotopagina), `strip` (staat in de strook op de startpagina), `name` (hoort bij een activiteit in `assets/seasons.js`) of `place` (hoort bij een kaart op de pagina Omgeving). Pas je dat bestand aan, dan haalt de workflow "Sfeerbeelden ophalen van Wikimedia Commons" de foto's op naar `assets/photos/sfeer/` en schrijft hij `assets/photos/sfeer.json`, met de naam van de fotograaf en de licentie. Die bronvermelding staat onderaan elke fotopagina en is verplicht; haal ze niet weg.
 
-Er staat nog geen echte foto van het zwembad op de site. Zet er een neer als `assets/photos/algemeen/zwembad.jpg` en laat het weten, dan vervangt die de illustratie.
+Er staat nog geen echte foto van het zwembad op de site. Zet er een neer als `assets/photos/algemeen/zwembad.jpg` (met een kleine versie `zwembad-s.jpg`) en voeg in `data/photo-sources.json` onder `general` een regel `{ "name": "zwembad", "label": "Het zwembad op het dak" }` toe, zonder `url`. Dan vervangt de foto vanzelf de illustratie op de startpagina van elk seizoen en verdwijnt het label "Sfeerbeeld".
 
 ## De vier seizoenen
 
@@ -57,4 +53,4 @@ In hetzelfde bestand staat ook het e-mailadres (`email`) waar aanvragen naartoe 
    - A-records voor `seafox.be` naar 185.199.108.153, 185.199.109.153, 185.199.110.153 en 185.199.111.153 (verwijder andere A-records voor het hoofddomein).
    - CNAME voor `www` naar `<jouw-github-naam>.github.io.`
    - Laat de MX-records (e-mail) ongemoeid.
-4. **Directe boekingen in Airbnb importeren.** In Airbnb per appartement: Agenda koppelen > Agenda importeren, met de link `https://seafox.be/ical/207.ics` (en 301, 303).
+4. **Directe boekingen in Airbnb importeren.** In Airbnb per appartement: Agenda > het appartement kiezen > Beschikbaarheid > Agenda's koppelen > Koppelen met een andere website. Plak in het vak voor een agenda van een andere website de link `https://wimbroos1.github.io/Seafox/ical/207.ics` (en 301, 303 bij de andere twee), geef hem de naam "Seafox website" en klik op Agenda toevoegen. Airbnb ververst die agenda zelf om de drie uur; met "Agenda vernieuwen" kan het meteen. Staat de site later op seafox.be, vervang dan de link door `https://seafox.be/ical/207.ics`.
