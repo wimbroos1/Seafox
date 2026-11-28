@@ -4,22 +4,46 @@ Website voor seafox.be met de drie appartementen (207, 301, 303), beschikbaarhei
 
 ## Hoe het werkt
 
-- **Inhoud** van de appartementen staat in `data/apartments.json`. Teksten op de site zelf staan in `index.html`.
+- **Inhoud** van de appartementen staat in `data/apartments.json`. De andere teksten staan in de pagina's zelf.
 - **Beschikbaarheid uit Airbnb:** elk uur haalt GitHub (de workflow in `.github/workflows/sync-calendars.yml`) de Airbnb-agenda van elk appartement op en zet de bezette nachten in `data/availability.json`. De site toont die als bezet.
 - **Directe boekingen naar Airbnb:** zet een boeking die je rechtstreeks krijgt in `data/direct-bookings.json`, bijvoorbeeld:
   ```json
   { "207": [{ "start": "2027-04-03", "end": "2027-04-07" }], "301": [], "303": [] }
   ```
   (`end` is de vertrekdag.) De workflow maakt daar `ical/207.ics` van. Airbnb leest die link en blokkeert die data ook.
-- **Aanvragen:** het formulier opent een ingevulde e-mail naar info@seafox.be. Er zijn geen online betalingen.
+- **Aanvragen:** het formulier opent een ingevulde e-mail naar het adres uit `data/site.json`. Er zijn geen online betalingen.
+
+## Opbouw: Seafox centraal, vier seizoenen eronder
+
+- `index.html` is **Seafox**, de centrale pagina. Ze toont de kust van Blankenberge in vier seizoenen naast elkaar; de bezoeker kiest er een.
+- Elk seizoen is een eigen editie in een eigen map: `spring/` (Seafox Spring), `summer/` (Seafox Summer), `autumn/` (Seafox Autumn) en `winter/` (Seafox Winter).
+- In elke map staan dezelfde vijf pagina's: `index.html` (start), `appartement.html` (foto's, kalender en aanvraagformulier), `omgeving.html`, `seizoen.html` (wat er dat seizoen te doen is, met de vrije nachten) en `praktisch.html` (veelgestelde vragen).
+
+Die pagina's in de mappen zijn dunne omhulsels. De inhoud staat één keer, in `assets/pages/` (één bestand per soort pagina), en de teksten en beelden per seizoen staan in `assets/seasons.js`. Een tekst van de lente aanpassen doe je dus in `assets/seasons.js`. De kop en de voet komen uit `assets/site.js`. Komt er ooit een pagina of seizoen bij, dan maakt `node scripts/make-season-pages.mjs` de omhulsels opnieuw aan.
+
+Oude adressen zoals `appartement.html` in de hoofdmap sturen vanzelf door naar de editie van het seizoen dat nu loopt.
 
 ## Ontwerp en foto's
 
-De huisstijl (kleuren en lettertypes) staat bovenaan in `assets/style.css`. De illustraties staan in `assets/illustrations/`: de kust, het dakzwembad en een eigen illustratie per appartement.
+De huisstijl (kleuren en lettertypes) staat bovenaan in `assets/style.css`. De illustraties staan in `assets/illustrations/`.
 
-Echte foto's toevoegen kan in `assets/photos/`, als JPG van ongeveer 2000 pixels breed:
-- `assets/photos/207/01.jpg` tot `05.jpg` (en zo ook voor 301 en 303). Foto 01 vervangt de illustratie in de boog; zodra er foto's zijn verschijnt op de appartementspagina vanzelf een galerij. De labels staan in `data/apartments.json`.
-- `assets/photos/algemeen/hero.jpg` en `zwembad.jpg` vervangen, als je dat wilt, de illustraties van de opening en het zwembad.
+**Foto's** komen uit je eigen Airbnb-advertenties. De lijst staat in `data/photo-sources.json`: per appartement de foto's in de volgorde van de website, elk met een bijschrift (`label`) en de link naar de foto (`url`). De eerste foto is de hoofdfoto. Pas je dat bestand aan, dan haalt GitHub (de workflow "Foto's ophalen van Airbnb") de foto's opnieuw op en zet ze in `assets/photos/`. Je kan die workflow ook met de hand starten onder Actions.
+
+Er staat nog geen echte foto van het zwembad op de site. Zet er een neer als `assets/photos/algemeen/zwembad.jpg` en laat het weten, dan vervangt die de illustratie.
+
+## De vier seizoenen
+
+Elke editie heeft een eigen sfeer: een eigen accentkleur, een eigen openingsbeeld, een vos met een bloem, een herfstblad of een muts, en iets dat beweegt (bloesem in de lente, blaadjes in de herfst, sneeuw in de winter). Summer is de gewone versie met de fotocollage.
+
+De centrale pagina toont met het label "Nu" welk seizoen loopt, en knoppen als "Boek rechtstreeks" leiden naar die editie. De dag waarop elk seizoen begint staat in `data/site.json` onder `seasons` (maand-dag, bijvoorbeeld `"winter": "11-20"`).
+
+**Winterpret.** Zolang Winterpret op het plein staat, opent Seafox Winter met de schaatsbaan en de kerstmarkt en toont de pagina van het seizoen het programma. Dat wordt geregeld in `data/site.json` onder `winter`:
+
+- `"show": "auto"` toont Winterpret vanzelf van `showFrom` tot en met `until`. Daarna schakelt Seafox Winter over op de gewone winterteksten, zonder dat je iets hoeft te doen.
+- `"show": "aan"` toont het altijd, `"show": "uit"` nooit.
+- `from`, `until` en `events` zijn de data en het programma van Winterpret. Pas ze volgend jaar aan.
+
+In hetzelfde bestand staat ook het e-mailadres (`email`) waar aanvragen naartoe gaan.
 
 ## Eenmalig instellen
 

@@ -1,6 +1,12 @@
 {
-  "note": "Algemene instellingen van de website. winter.show: 'auto' toont het winterthema vanzelf tussen showFrom en until, 'aan' altijd, 'uit' nooit.",
+  "note": "Algemene instellingen van de website. seasons: de dag (maand-dag) waarop elk seizoen begint; de centrale pagina toont daarmee welk seizoen nu loopt. winter.show: 'auto' toont Winterpret in de wintereditie vanzelf tussen showFrom en until, 'aan' altijd, 'uit' nooit.",
   "email": "info@seafox.be",
+  "seasons": {
+    "spring": "03-01",
+    "summer": "06-01",
+    "autumn": "09-01",
+    "winter": "11-20"
+  },
   "winter": {
     "show": "auto",
     "showFrom": "2026-11-01",

@@ -1,0 +1,82 @@
+/* Seafox, de centrale pagina: één kustbeeld, verdeeld over vier seizoenen. */
+.landing { background: #061823; }
+
+.l-hdr { position: absolute; inset: 0 0 auto 0; z-index: 20; }
+.l-hdr .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.l-hdr .logo { color: #fff; text-shadow: 0 1px 14px rgba(4, 16, 24, .45); }
+.l-hdr nav { display: flex; align-items: center; gap: 32px; }
+.l-hdr nav a:not(.btn) { font-weight: 600; font-size: 15px; color: rgba(255, 255, 255, .9); text-shadow: 0 1px 14px rgba(4, 16, 24, .55); transition: color .2s; }
+.l-hdr nav a:not(.btn):hover { color: #fff; }
+
+/* ---------- Het panorama ---------- */
+.pano { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #f4f8fa; isolation: isolate; }
+.intro { position: absolute; z-index: 10; left: 50%; top: clamp(92px, 12.5vh, 132px); transform: translateX(-50%); width: min(880px, 100% - 56px); text-align: center; pointer-events: none; }
+.intro .eyebrow { justify-content: center; margin-bottom: 14px; color: #fff; opacity: .9; }
+.intro .eyebrow::after { content: ""; width: 26px; height: 1.5px; background: currentColor; opacity: .7; }
+.intro h1 { font-size: clamp(1.9rem, 3.5vw, 3.1rem); line-height: 1.08; color: #fff; text-shadow: 0 2px 30px rgba(4, 16, 24, .55); }
+.intro h1 em { color: #fff; opacity: .78; }
+.intro p { margin: 14px auto 0; max-width: 60ch; font-size: 16.5px; color: rgba(255, 255, 255, .92); text-shadow: 0 1px 16px rgba(4, 16, 24, .7); }
+
+.panel { position: absolute; inset: 0; display: block; color: #fff; --c: 50%; -webkit-tap-highlight-color: transparent; outline: none; }
+.panel .art { position: absolute; inset: 0; background: center / cover no-repeat; transform-origin: var(--c) 62%; transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.panel.on .art { transform: scale(1.035); }
+.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4, 16, 24, .9) 0%, rgba(4, 16, 24, .58) 20%, rgba(4, 16, 24, 0) 46%), linear-gradient(180deg, rgba(4, 16, 24, .5) 0%, rgba(4, 16, 24, 0) 26%); transition: opacity .5s; }
+/* Startverdeling zonder script: vier gelijke, licht schuine banen. */
+.panel.s-spring { clip-path: polygon(-6% 0, 26.5% 0, 23.3% 100%, -6% 100%); --c: 12.5%; }
+.panel.s-summer { clip-path: polygon(26.7% 0, 51.5% 0, 48.3% 100%, 23.5% 100%); --c: 37.5%; }
+.panel.s-autumn { clip-path: polygon(51.7% 0, 76.5% 0, 73.3% 100%, 48.5% 100%); --c: 62.5%; }
+.panel.s-winter { clip-path: polygon(76.7% 0, 106% 0, 106% 100%, 73.5% 100%); --c: 87.5%; }
+
+.label { position: absolute; z-index: 2; left: var(--c); bottom: clamp(30px, 6.5vh, 64px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; width: max-content; max-width: 30vw; }
+.label small { font: 700 11.5px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--c-season); text-shadow: 0 1px 10px rgba(4, 16, 24, .6); }
+.label b { margin: 10px 0 8px; font: 600 clamp(2.3rem, 4.6vw, 4.3rem)/1 var(--head); letter-spacing: -.04em; text-shadow: 0 2px 30px rgba(4, 16, 24, .5); }
+.label .months { font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .82); }
+.label .now { display: none; align-items: center; gap: 7px; margin-bottom: 14px; padding: 6px 12px 6px 10px; border-radius: 999px; font: 700 11px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #06202b; background: #fff; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .5); }
+.label .now i { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); animation: twinkle 1.8s ease-in-out infinite; }
+.panel.is-now .now { display: inline-flex; }
+.label .more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .55s cubic-bezier(.2, .7, .2, 1), opacity .4s; }
+.label .more > span { min-height: 0; overflow: hidden; }
+.label .more { justify-items: center; }
+.label .line { max-width: 32ch; font-size: 15.5px; line-height: 1.5; color: rgba(255, 255, 255, .92); }
+.panel.on .more { grid-template-rows: 1fr; opacity: 1; }
+.panel.on .line { padding-top: 14px; }
+/* De knop staat buiten het uitklapblok zodat ze op een smal scherm altijd zichtbaar kan zijn. */
+.label::after { content: "Ontdek →"; margin-top: 16px; padding: 11px 20px; border-radius: 999px; font: 700 14.5px/1 var(--body); color: #06202b; background: var(--c-season); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .7); opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; }
+.panel.on .label::after { opacity: 1; transform: none; }
+.panel:focus-visible .label b { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 3px; }
+
+.s-spring { --c-season: #ffb3cb; } .s-summer { --c-season: #8fe6e8; } .s-autumn { --c-season: #ffb869; } .s-winter { --c-season: #f7d27a; }
+
+.pano-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+
+/* ---------- Onder het panorama ---------- */
+.l-always { padding: 110px 0 100px; }
+.l-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 40px; color: var(--muted); font-size: 15px; }
+.landing .ftr { padding-top: 54px; }
+.landing .ftr-seasons { margin-bottom: 0; }
+
+/* ---------- Kleinere schermen: vier beelden onder elkaar ---------- */
+@media (max-width: 860px) {
+  .l-hdr nav a:not(.btn) { display: none; }
+  .l-hdr .wrap { height: 72px; }
+  .pano { height: auto; min-height: 0; background: #061823; display: grid; gap: 10px; padding: 0 12px 14px; }
+  .intro { position: static; transform: none; width: auto; padding: 100px 12px 22px; }
+  .intro h1 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); }
+  .intro h1 em { display: block; }
+  .intro p { font-size: 15.5px; }
+  .intro .eyebrow::before, .intro .eyebrow::after { display: none; }
+  .panel, .panel.s-spring, .panel.s-summer, .panel.s-autumn, .panel.s-winter { position: relative; inset: auto; height: clamp(210px, 31svh, 300px); clip-path: none !important; border-radius: 22px; overflow: hidden; --c: 50%; }
+  .panel::after { background: linear-gradient(0deg, rgba(4, 16, 24, .86) 0%, rgba(4, 16, 24, .4) 34%, rgba(4, 16, 24, 0) 62%); }
+  .panel .art { transform: none !important; }
+  .label { left: 20px; right: 20px; bottom: 18px; transform: none; align-items: flex-start; text-align: left; width: auto; max-width: none; }
+  .label b { font-size: 2.3rem; margin: 8px 0 4px; }
+  .label .now { margin-bottom: 10px; }
+  .label .more { display: none; }
+  .label::after { content: "→"; position: absolute; right: 0; bottom: 0; margin: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; font-size: 18px; opacity: 1; transform: none; }
+  .pano-fx { display: none; }
+  .l-always { padding: 70px 0 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel .art, .label .more, .label::after { transition: none; }
+}
+@media (max-width: 1100px) and (min-width: 861px) { .label .months { font-size: 12.5px; } .label b { font-size: clamp(2rem, 4.2vw, 3rem); } }
