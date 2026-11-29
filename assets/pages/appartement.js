@@ -12,7 +12,7 @@ const poolFigure = ({ general }) => {
 // Ook hier blijft het gekozen seizoen zichtbaar: het kustbeeld achter de titel en verderop de sfeer van dat seizoen.
 const PAGE = (ctx) => `
   <section class="apt-top" data-lights>
-    <div class="apt-scene ${ctx.S.flip ? "flip" : ""}"><img src="${asset("assets/illustrations/" + ctx.S.scene)}" alt=""></div>
+    <div class="apt-scene"><img src="${asset("assets/illustrations/" + ctx.S.scene)}" alt=""></div>
     <div class="wrap">
       <a class="crumb" href="./#appartementen"><span data-icon="arrow"></span>Alle appartementen</a>
       <div class="apt-title">
