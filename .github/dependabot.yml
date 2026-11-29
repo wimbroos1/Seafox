@@ -1,0 +1,8 @@
+# Houdt de GitHub Actions in .github/workflows bij. Komt er een nieuwe versie, dan opent Dependabot
+# een pull request met de nieuwe vaste code (commit-SHA). Je hoeft die alleen na te kijken en samen te voegen.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
