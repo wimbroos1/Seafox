@@ -22,7 +22,7 @@ const { site, apartments, season, S, pret, t } = await initSite("home", (ctx) =>
     </div>
     <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 30q60-24 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0"/><path d="M0 56q60-24 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" opacity=".6"/><path d="M0 80q60-24 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" opacity=".3"/></svg>
   </section>` : `
-  <section class="winter-hero home ${!hero.img && S.flip ? "flip" : ""}" data-lights>
+  <section class="winter-hero home" data-lights>
     <img src="${asset("assets/illustrations/" + (hero.img ?? S.scene))}" alt="${hero.alt ?? S.sceneAlt}">
     <div class="wrap">
       <span class="eyebrow gold">${hero.eyebrow}</span>

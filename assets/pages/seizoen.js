@@ -100,7 +100,7 @@ const pretPage = ({ site }) => {
 const seasonPage = ({ S, t }) => {
   const P = S.page, cards = P.cards ?? t("section").cards;
   return `
-  <section class="winter-hero ${S.flip ? "flip" : ""}" data-lights>
+  <section class="winter-hero" data-lights>
     <img src="${asset("assets/illustrations/" + S.scene)}" alt="${S.sceneAlt}">
     <div class="wrap">
       <span class="eyebrow gold">${P.eyebrow}</span>

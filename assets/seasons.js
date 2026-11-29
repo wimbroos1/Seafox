@@ -11,7 +11,7 @@ export const SEASONS = {
   spring: {
     key: "spring", nl: "Lente", edition: "Spring", when: "deze lente", inThe: "in de lente", months: "maart · april · mei",
     tagline: "Vliegers boven het strand, bloeiende duinen en een dak dat weer opengaat.",
-    scene: "kust-spring.svg", sceneAlt: "Illustratie van het strand van Blankenberge op een lenteochtend, met vliegers en bloeiende duinen", flip: true,
+    scene: "kust-spring.svg", sceneAlt: "Illustratie van het strand van Blankenberge op een lenteochtend, met vliegers en bloeiende duinen",
     garland: "flags", particles: "petals",
     title: "Seafox Spring | Lente aan zee in Blankenberge",
     hero: {
@@ -87,7 +87,7 @@ export const SEASONS = {
   summer: {
     key: "summer", nl: "Zomer", edition: "Summer", when: "deze zomer", inThe: "in de zomer", months: "juni · juli · augustus",
     tagline: "Strandcabines, lange avonden en baantjes trekken op het dak.",
-    scene: "kust-summer.svg", sceneAlt: "Illustratie van het strand van Blankenberge op een zomerdag, met strandcabines en parasols", flip: true,
+    scene: "kust-summer.svg", sceneAlt: "Illustratie van het strand van Blankenberge op een zomerdag, met strandcabines en parasols",
     garland: null, particles: null,
     title: "Seafox Summer | Appartementen met dakzwembad aan zee in Blankenberge",
     hero: {
@@ -157,7 +157,7 @@ export const SEASONS = {
   autumn: {
     key: "autumn", nl: "Herfst", edition: "Autumn", when: "deze herfst", inThe: "in de herfst", months: "september · oktober · november",
     tagline: "Uitwaaien bij zonsondergang, een leeg strand en warm thuiskomen.",
-    scene: "kust-autumn.svg", sceneAlt: "Illustratie van het strand van Blankenberge bij zonsondergang in de herfst, met een wandelaar en een hond", flip: false,
+    scene: "kust-autumn.svg", sceneAlt: "Illustratie van het strand van Blankenberge bij zonsondergang in de herfst, met een wandelaar en een hond",
     garland: "warm", particles: "leaves",
     title: "Seafox Autumn | Herfst aan zee in Blankenberge",
     hero: {
@@ -235,7 +235,7 @@ export const SEASONS = {
     key: "winter", nl: "Winter", edition: "Winter", when: "deze winter", inThe: "in de winter", months: "december · januari · februari",
     tagline: "Lichtjes op de pier, een leeg strand en warm thuiskomen.",
     taglinePret: "Schaatsbaan en kerstmarkt op het plein voor de deur.",
-    scene: "kust-winter.svg", sceneAlt: "Illustratie van het strand van Blankenberge in de sneeuw bij maanlicht, met lichtjes op de pier", flip: false,
+    scene: "kust-winter.svg", sceneAlt: "Illustratie van het strand van Blankenberge in de sneeuw bij maanlicht, met lichtjes op de pier",
     garland: "lights", particles: "snow",
     title: "Seafox Winter | Winter aan zee in Blankenberge",
     titlePret: "Seafox Winter | Schaatsen en kerstmarkt voor de deur in Blankenberge",
