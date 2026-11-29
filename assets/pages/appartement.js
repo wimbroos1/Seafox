@@ -320,6 +320,11 @@ render();
 // ---------- Aanvraag ----------
 // Op de eigen server (OVH) gaat de aanvraag rechtstreeks naar api/aanvraag.php: bewaard, Wim krijgt een mail
 // en de gast een ontvangstbewijs. Is er geen server (zoals op GitHub Pages), dan opent een kant-en-klare e-mail.
+// Of er een server is, kijken we vooraf: zo opent de e-mail op GitHub Pages meteen bij de klik (anders blokkeert de browser ze soms).
+let hasServer = false;
+fetch(asset("api/status.php"), { cache: "no-store" })
+  .then((r) => { hasServer = r.ok && (r.headers.get("content-type") ?? "").includes("application/json"); })
+  .catch(() => {});
 const form = document.getElementById("form");
 const sendBtn = form.querySelector("button[type=submit]");
 form.addEventListener("submit", async (e) => {
@@ -333,9 +338,9 @@ form.addEventListener("submit", async (e) => {
   if (guests > apt.guests) return setMsg(A.msg.tooMany(apt.name, apt.guests), true);
   if (!v("name") || !/^\S+@\S+\.\S+$/.test(v("email"))) return setMsg(A.msg.nameEmail, true);
 
-  sendBtn.disabled = true;
-  setMsg(A.msg.sending);
-  try {
+  if (hasServer) try {
+    sendBtn.disabled = true;
+    setMsg(A.msg.sending);
     const res = await fetch(asset("api/aanvraag.php"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -359,7 +364,10 @@ form.addEventListener("submit", async (e) => {
     }
   } catch {}
   sendBtn.disabled = false;
+  mailRequest(v);
+});
 
+function mailRequest(v) {
   const fmt = (s) => new Date(s + "T12:00:00").toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const body = A.mail.body({
     apt: `${apt.name} (${apt.subtitle})`, arr: fmt(arr), dep: fmt(dep), nights: nights(),
@@ -368,4 +376,4 @@ form.addEventListener("submit", async (e) => {
   const subject = A.mail.subject(apt.name, arr, dep);
   location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   setMsg(A.msg.sent);
-});
+}
