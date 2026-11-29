@@ -137,7 +137,7 @@ const seasonPage = ({ S, t }) => {
   <section class="band" id="agenda">
     <div class="wrap rules">
       <div class="reveal">
-        <span class="eyebrow gold">${S.nl} in Blankenberge</span>
+        <span class="eyebrow gold">${S.name} in Blankenberge</span>
         <h2>Vaste <em class="gold">momenten</em>.</h2>
         <p class="lead">${P.agendaLead}</p>
         <div class="note">${ic("check")}<span>${AGENDA_NOTE}</span></div>

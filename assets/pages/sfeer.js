@@ -18,7 +18,7 @@ const { apartments, S, pret, sfeer } = await initSite("sfeer", ({ S, pret, sfeer
       ? heroes.map((p, i) => `<img src="${p.src}" alt="${esc(p.label)}" class="${i ? "" : "on"}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join("")
       : `<img class="on scene" src="${asset("assets/illustrations/" + S.scene)}" alt="${S.sceneAlt}">`}</div>
     <div class="wrap">
-      <span class="eyebrow">Sfeerbeelden · ${S.nl}</span>
+      <span class="eyebrow">Sfeerbeelden · ${S.name}</span>
       <h1>${P.h1}</h1>
       <p class="lead">${P.lead}</p>
       <div class="chips" style="gap:12px">
@@ -48,7 +48,7 @@ const { apartments, S, pret, sfeer } = await initSite("sfeer", ({ S, pret, sfeer
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow ${S.key === "summer" ? "" : "gold"}">${S.nl} in Blankenberge</span>
+          <span class="eyebrow ${S.key === "summer" ? "" : "gold"}">${S.name} in Blankenberge</span>
           <h2>${P.doenH2}</h2>
         </div>
         <a class="btn ghost" href="seizoen.html">${pret ? "Programma van Winterpret" : "Vaste momenten en vrije nachten"} ${ic("arrow")}</a>

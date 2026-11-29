@@ -1,5 +1,6 @@
 // Gedeelde stukjes voor alle pagina's: iconen, kop en voet, foto's, de vier seizoenen en animaties.
 import { ORDER, SEASONS, pick } from "./seasons.js";
+import { U, DATA, LOCALE, num, langSwitch, wireLangSwitch } from "./i18n.js";
 
 const P = {
   pool: '<path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 22c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8M8 13h8"/>',
@@ -102,8 +103,8 @@ const pad = (n) => String(n).padStart(2, "0");
 export const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const noon = (s) => new Date(s + "T12:00:00");
 export const addDays = (s, n) => { const x = noon(s); x.setDate(x.getDate() + n); return isoDate(x); };
-export const longDate = (s, year = false) => noon(s).toLocaleDateString("nl-BE", { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
-const shortDate = (s) => noon(s).toLocaleDateString("nl-BE", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
+export const longDate = (s, year = false) => noon(s).toLocaleDateString(LOCALE, { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
+const shortDate = (s) => noon(s).toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
 
 let sitePromise;
 export const loadSite = () => (sitePromise ??= fetch(asset("data/site.json")).then((r) => r.json()).catch(() => ({})));
@@ -168,27 +169,27 @@ export function stripHTML({ sfeer, t }, skip = 0) {
   const pick = wide.slice(skip, skip + 4);
   return `<div class="strip reveal">${pick.map((p, i) => i < 3
     ? `<a href="sfeer.html"><img src="${i ? p.small : p.src}" alt="${p.label}" loading="lazy"><b>${p.label}</b></a>`
-    : `<a class="more" href="sfeer.html"><img src="${p.small}" alt="" loading="lazy"><span>Alle ${sfeer.length} ${t("nav").sfeer.toLowerCase()} ${icon("arrow")}</span></a>`).join("")}</div>`;
+    : `<a class="more" href="sfeer.html"><img src="${p.small}" alt="" loading="lazy"><span>${U.c.allPhotos(sfeer.length, t("nav").sfeer)} ${icon("arrow")}</span></a>`).join("")}</div>`;
 }
 
 // Zoekbalk bovenaan: stuurt door naar het gekozen appartement met de datums al ingevuld.
 export const FINDER = `
   <form class="finder">
-    <label>Appartement <select name="apt"></select></label>
-    <label>Aankomst <input type="date" name="arr"></label>
-    <label>Vertrek <input type="date" name="dep"></label>
-    <button class="btn" type="submit">Bekijk <span data-icon="arrow"></span></button>
+    <label>${U.c.finder.apt} <select name="apt"></select></label>
+    <label>${U.c.finder.arr} <input type="date" name="arr"></label>
+    <label>${U.c.finder.dep} <input type="date" name="dep"></label>
+    <button class="btn" type="submit">${U.c.finder.go} <span data-icon="arrow"></span></button>
   </form>
   <div class="trust">
-    <span><span class="stars">★★★★★</span><b>4,8</b> gemiddeld op Airbnb</span>
-    <span><span data-icon="heart"></span><b>236</b> gastenreviews</span>
-    <span><span data-icon="key"></span>Self check-in</span>
+    <span><span class="stars">★★★★★</span><b>${num(4.8)}</b> ${U.c.finder.avg}</span>
+    <span><span data-icon="heart"></span><b>236</b> ${U.c.finder.reviews}</span>
+    <span><span data-icon="key"></span>${U.c.finder.selfCheckin}</span>
   </div>`;
 
 export function wireFinder(apartments) {
   const today = isoDate(new Date());
   document.querySelectorAll(".finder").forEach((form) => {
-    form.apt.innerHTML = apartments.map((a) => `<option value="${a.id}">${a.name} · ${a.guests} pers.</option>`).join("");
+    form.apt.innerHTML = apartments.map((a) => `<option value="${a.id}">${a.name} · ${U.c.persShort(a.guests)}</option>`).join("");
     form.arr.min = today;
     form.dep.min = today;
     form.addEventListener("submit", (e) => {
@@ -206,13 +207,13 @@ function renderChrome({ site, apartments, season, S, pret, t }, page) {
   const fox = FOXES[season];
   // De links horen bij het gekozen seizoen: eigen sfeerbeelden en een eigen pagina met wat er dan te doen is.
   const links = [
-    [page === "home" ? "#appartementen" : "./#appartementen", "Appartementen", "home"],
+    [page === "home" ? "#appartementen" : "./#appartementen", U.c.nav.apartments, "home"],
     ["sfeer.html", t("nav").sfeer, "sfeer"],
     ["seizoen.html", t("nav").seizoen, "seizoen"],
-    ["omgeving.html", "Omgeving", "omgeving"],
-    ["praktisch.html", "Praktisch", "praktisch"],
+    ["omgeving.html", U.c.nav.area, "omgeving"],
+    ["praktisch.html", U.c.nav.practical, "praktisch"],
   ];
-  const brand = `<div class="brand"><a class="logo" href="./" aria-label="Seafox ${S.edition}, startpagina">${fox}<span>Seafox</span></a><a class="edition" href="../" title="Kies een ander seizoen" aria-label="${S.edition}: kies een ander seizoen">${S.edition}${icon("chevD")}</a></div>`;
+  const brand = `<div class="brand"><a class="logo" href="./" aria-label="${U.c.homeAria(S.edition)}">${fox}<span>Seafox</span></a><a class="edition" href="../" title="${U.c.pickSeason}" aria-label="${U.c.pickSeasonAria(S.edition)}">${S.edition}${icon("chevD")}</a></div>`;
   const header = document.getElementById("site-header");
   header.className = "hdr";
   header.innerHTML = `
@@ -220,9 +221,10 @@ function renderChrome({ site, apartments, season, S, pret, t }, page) {
       ${brand}
       <nav class="nav" id="nav">
         ${links.map(([href, label, key]) => `<a href="${href}" ${key === page || (key === "home" && page === "appartement") ? 'aria-current="page"' : ""}>${label}${key === "seizoen" && pret ? '<i class="dot"></i>' : ""}</a>`).join("")}
-        <a class="btn sm" href="./#appartementen">Boek rechtstreeks</a>
+        <a class="btn sm" href="./#appartementen">${U.c.nav.book}</a>
       </nav>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      ${langSwitch()}
+      <button class="burger" id="burger" aria-label="${U.c.nav.menu}" aria-expanded="false"><span></span><span></span></button>
     </div>`;
   const burger = document.getElementById("burger");
   const toggle = (open) => {
@@ -241,8 +243,8 @@ function renderChrome({ site, apartments, season, S, pret, t }, page) {
   footer.innerHTML = `
     <div class="wrap">
       <div class="ftr-seasons">
-        <span>Seafox in vier seizoenen</span>
-        <div>${ORDER.map((k) => `<a class="s-${k}" href="../${k}/" ${k === season ? 'aria-current="true"' : ""}><i></i>${SEASONS[k].nl}</a>`).join("")}<a class="all" href="../">Alle seizoenen ${icon("arrow")}</a></div>
+        <span>${U.c.footer.seasons}</span>
+        <div>${ORDER.map((k) => `<a class="s-${k}" href="../${k}/" ${k === season ? 'aria-current="true"' : ""}><i></i>${SEASONS[k].name}</a>`).join("")}<a class="all" href="../">${U.c.footer.allSeasons} ${icon("arrow")}</a></div>
       </div>
       <div class="ftr-top">
         <div>
@@ -250,28 +252,28 @@ function renderChrome({ site, apartments, season, S, pret, t }, page) {
           <p>${t("footer")}</p>
         </div>
         <div>
-          <h4>Appartementen</h4>
+          <h4>${U.c.footer.apartments}</h4>
           <ul>${apartments.map((a) => `<li><a href="appartement.html?id=${a.id}">${a.name} · ${a.subtitle}</a></li>`).join("")}</ul>
         </div>
         <div>
-          <h4>Ontdek</h4>
+          <h4>${U.c.footer.discover}</h4>
           <ul>
-            <li><a href="omgeving.html">Omgeving</a></li>
+            <li><a href="omgeving.html">${U.c.footer.area}</a></li>
             <li><a href="sfeer.html">${t("nav").sfeer}</a></li>
             <li><a href="seizoen.html">${t("nav").seizoen}</a></li>
-            <li><a href="praktisch.html">Praktische info</a></li>
-            <li><a href="./#zwembad">Dakzwembad</a></li>
+            <li><a href="praktisch.html">${U.c.footer.practical}</a></li>
+            <li><a href="./#zwembad">${U.c.footer.pool}</a></li>
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h4>${U.c.footer.contact}</h4>
           <ul>
             <li>Koning Leopold III-plein 15<br>8370 Blankenberge</li>
             <li><a href="mailto:${email}">${email}</a></li>
           </ul>
         </div>
       </div>
-      <div class="ftr-legal"><span>© ${new Date().getFullYear()} Seafox Blankenberge</span><span>Inchecken vanaf 15 uur · Uitchecken voor 11 uur</span></div>
+      <div class="ftr-legal"><span>© ${new Date().getFullYear()} Seafox Blankenberge</span><span>${U.c.footer.legal}</span>${langSwitch("up")}</div>
     </div>`;
 }
 
@@ -362,10 +364,10 @@ function hangGarland(kind) {
 
 // ---------- Vrije nachten in een periode ----------
 // Toont per appartement de vrije periodes tussen twee datums, uit dezelfde agenda als de kalender.
-export async function renderFreeNights(el, noteEl, apartments, [from, until], noneText = "Geen vrije nachten in de agenda") {
+export async function renderFreeNights(el, noteEl, apartments, [from, until], noneText = U.c.free.none) {
   const availability = await fetch(AVAILABILITY_URL).then((r) => r.json()).catch(() => null);
   if (!availability) {
-    el.innerHTML = `<p class="muted">De agenda is nu even niet bereikbaar. Bekijk de beschikbaarheid op de pagina van elk appartement.</p>`;
+    el.innerHTML = `<p class="muted">${U.c.free.down}</p>`;
     return;
   }
   const MAX = 4;
@@ -382,18 +384,18 @@ export async function renderFreeNights(el, noteEl, apartments, [from, until], no
     if (start) ranges.push([start, addDays(until, 1)]);
     const rows = ranges.slice(0, MAX).map(([s, e]) => {
       const n = Math.round((noon(e) - noon(s)) / 864e5);
-      return `<li><a href="appartement.html?id=${a.id}&arr=${s}&dep=${e}#boeken"><b>${shortDate(s)}</b> tot <b>${shortDate(e)}</b></a><span>${n} nacht${n > 1 ? "en" : ""}</span></li>`;
+      return `<li><a href="appartement.html?id=${a.id}&arr=${s}&dep=${e}#boeken">${U.c.free.range(shortDate(s), shortDate(e))}</a><span>${U.c.nights(n)}</span></li>`;
     }).join("") || `<li class="none">${noneText}</li>`;
-    const more = ranges.length > MAX ? `<li class="none">En nog ${ranges.length - MAX} vrije periode${ranges.length - MAX > 1 ? "s" : ""} in de kalender</li>` : "";
+    const more = ranges.length > MAX ? `<li class="none">${U.c.free.more(ranges.length - MAX)}</li>` : "";
     return `<div class="card">
-      <h3><small>${a.name} · ${a.guests} gasten</small>${a.subtitle}</h3>
+      <h3><small>${a.name} · ${U.c.guests(a.guests)}</small>${a.subtitle}</h3>
       <ul>${rows}${more}</ul>
-      <a class="link" href="appartement.html?id=${a.id}">Bekijk het appartement ${icon("arrow")}</a>
+      <a class="link" href="appartement.html?id=${a.id}">${U.c.free.view} ${icon("arrow")}</a>
     </div>`;
   }).join("");
   if (noteEl && availability.updated) {
-    const t = new Date(availability.updated).toLocaleString("nl-BE", { dateStyle: "medium", timeStyle: "short" });
-    noteEl.textContent = `Agenda laatst bijgewerkt: ${t}. Vertrekken kan ook op een dag waarop een volgende gast aankomt.`;
+    const t = new Date(availability.updated).toLocaleString(LOCALE, { dateStyle: "medium", timeStyle: "short" });
+    noteEl.textContent = U.c.free.updated(t);
   }
 }
 
@@ -441,6 +443,7 @@ export async function initSite(page, build) {
   const ctx = { site, apartments, season, S, pret, sfeer, place, general: withPath(photos.algemeen), t: (key) => pick(S, key, pret) };
   if (build) document.getElementById("site-header").insertAdjacentHTML("afterend", build(ctx));
   renderChrome(ctx, page);
+  wireLangSwitch();
   fillIcons();
   if (S.particles) startParticles(S.particles);
   if (S.garland) hangGarland(S.garland);

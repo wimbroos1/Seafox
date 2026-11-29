@@ -99,7 +99,7 @@ const PAGE = (ctx) => `
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow ${ctx.S.key === "summer" ? "" : "gold"}">${ctx.S.nl} bij Seafox</span>
+          <span class="eyebrow ${ctx.S.key === "summer" ? "" : "gold"}">${ctx.S.name} bij Seafox</span>
           <h2>${ctx.t("section").h2 ?? ctx.S.page.h1}</h2>
         </div>
         <div class="chips" style="gap:12px">

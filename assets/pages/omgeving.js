@@ -11,7 +11,7 @@ const { general } = await initSite("omgeving", ({ S, pret, place }) => {
   // Een extra kaart die naar de pagina van het seizoen verwijst.
   const [ico, title, text] = pret
     ? ["skate", "Winterpret op het plein", "Een overdekte schaatsbaan en een kerstmarkt op het plein voor de deur."]
-    : [S.page.extras[0][0], `${S.nl} aan zee`, S.tagline];
+    : [S.page.extras[0][0], `${S.name} aan zee`, S.tagline];
   const seasonCard = S.key === "summer" ? "" : `        <div class="card gold reveal d2"><i data-icon="${ico}"></i><span class="tag season">Nu</span><h3>${title}</h3><p>${text} <a class="link" href="seizoen.html" style="color:var(--gold)">Lees meer ${ic("arrow")}</a></p></div>`;
   return `
   <section class="page-hero" data-lights>
