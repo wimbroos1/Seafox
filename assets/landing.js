@@ -24,8 +24,11 @@ panels.forEach((p, i) => {
   p.querySelector("b").textContent = S.name;
   p.querySelector(".months").textContent = S.months;
 });
+// Lange seizoensnamen (Printemps, Frühling) krijgen een iets kleinere letter, zodat ze in hun baan passen.
+pano.classList.toggle("long-names", ORDER.some((k) => SEASONS[k].name.length > 7));
 document.getElementById("lang-slot").outerHTML = langSwitch();
 wireLangSwitch();
+document.documentElement.classList.remove("vertalen");
 
 // ---------- Welk seizoen loopt nu? ----------
 const now = seasonNow(await loadSite());

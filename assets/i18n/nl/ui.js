@@ -319,7 +319,7 @@ export const UI = {
       { id: "boeken", icon: "calendar", title: "Boeken en betalen", items: [
         ["Hoe boek ik rechtstreeks?", "Kies een appartement, duid je aankomst en vertrek aan in de kalender en verstuur je aanvraag. Wij bekijken ze persoonlijk en bevestigen zo snel mogelijk. Pas na onze bevestiging ligt je verblijf vast."],
         ["Moet ik online betalen?", "Nee. Je betaalt niets bij je aanvraag. Bij de bevestiging spreken we met jou af hoe de betaling verloopt."],
-        ["Klopt de kalender op de website?", "Ja. De beschikbaarheid wordt elk uur gelijkgezet met onze andere boekingskanalen. Bij elke kalender zie je wanneer die het laatst is bijgewerkt."],
+        ["Klopt de kalender op de website?", "Ja. De beschikbaarheid wordt meerdere keren per uur gelijkgezet met onze andere boekingskanalen. Bij elke kalender zie je wanneer die het laatst is bijgewerkt."],
       ] },
       { id: "appartement", icon: "bed", title: "In het appartement", items: [
         ["Zijn lakens en handdoeken inbegrepen?", "Ja. Per persoon liggen er een grote en een kleine handdoek en een set lakens klaar. De bedden zijn opgemaakt als je aankomt.", "Extra beddengoed of handdoeken nodig? Dat kan tegen 6 euro per wasbeurt en 9 euro per droogbeurt."],

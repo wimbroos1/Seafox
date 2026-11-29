@@ -104,7 +104,8 @@ export const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad
 const noon = (s) => new Date(s + "T12:00:00");
 export const addDays = (s, n) => { const x = noon(s); x.setDate(x.getDate() + n); return isoDate(x); };
 export const longDate = (s, year = false) => noon(s).toLocaleDateString(LOCALE, { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
-const shortDate = (s) => noon(s).toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
+// Korte datum zonder de punten van afkortingen ("vr 4 dec"); in het Duits blijft de punt na het dagnummer ("Fr, 4. Dez").
+const shortDate = (s) => noon(s).toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short" }).replace(/(\D)\./g, "$1");
 
 let sitePromise;
 export const loadSite = () => (sitePromise ??= fetch(asset("data/site.json")).then((r) => r.json()).catch(() => ({})));

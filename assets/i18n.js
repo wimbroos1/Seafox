@@ -74,7 +74,7 @@ export function setMeta(title, description) {
 // De kleine taalkeuze in de kop en de voet.
 export const langSwitch = (cls = "") => `
   <div class="lang ${cls}">
-    <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="${U.c.langLabel}: ${LANG_NAMES[lang]}">${lang.toUpperCase()}<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="${U.c.langLabel} (${LANG_NAMES[lang]})">${lang.toUpperCase()}<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <ul class="lang-menu">${LANGS.map((code) => `<li><a href="${langUrl(code)}" hreflang="${code}" lang="${code}" ${code === lang ? 'aria-current="true"' : ""}><b>${code.toUpperCase()}</b>${LANG_NAMES[code]}</a></li>`).join("")}</ul>
   </div>`;
 
