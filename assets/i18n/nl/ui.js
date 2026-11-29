@@ -28,6 +28,7 @@ export const UI = {
     dateRange: (from, to) => `${from} tot ${to}`,
     viewBook: "Bekijk en boek",
     allPractical: "Alle praktische info",
+    seasonIn: (season) => `${season} in Blankenberge`,
     lb: { close: "Sluiten", prev: "Vorige foto", next: "Volgende foto" },
     free: {
       fullPret: "Volzet tijdens Winterpret",
@@ -166,6 +167,79 @@ export const UI = {
         "",
         d.msg,
       ],
+    },
+  },
+
+  // ---------------------------------------------------------------- fotopagina van een seizoen
+  sfeer: {
+    eyebrow: (season) => `Sfeerbeelden · ${season}`,
+    viewN: (n) => `Bekijk ${n} beelden`,
+    toDo: (inThe) => `Te doen ${inThe}`,
+    pickTheme: "Kies een thema",
+    all: "Alles",
+    photo: (label) => `Foto: ${label}`,
+    pretProgramme: "Programma van Winterpret",
+    fixedAndFree: "Vaste momenten en vrije nachten",
+    also: (inThe) => `Ook ${inThe}`,
+    stay: (inThe) => `Logeren ${inThe}`,
+    stayH2: "Drie appartementen, <em>één adres</em>.",
+    credits: "Fotoverantwoording",
+    creditsText: "De sfeerbeelden op deze pagina komen van Wikimedia Commons en worden gedeeld onder een vrije licentie. Dank aan de fotografen.",
+    unknown: "onbekend",
+    source: "bron",
+    photoBy: (artist) => `Foto: ${artist}`,
+  },
+
+  // ---------------------------------------------------------------- pagina over het seizoen
+  seizoen: {
+    availability: "Beschikbaarheid",
+    viewFree: "Bekijk wat nog vrij is",
+    fixed: "Vaste momenten",
+    fixedH2: 'Vaste <em class="gold">momenten</em>.',
+    squareCap: "Het plein voor de deur, gezien vanuit Seafox.",
+    freeH2: (when) => `Nog vrij <em>${when}</em>.`,
+    freeLead: "De vrije nachten in dit seizoen, rechtstreeks uit onze agenda. Klik op een periode om ze aan te vragen.",
+    // link(tekst) maakt van de tekst een link naar de pagina Omgeving.
+    more: (link) => `Meer adressen op wandelafstand vind je op de pagina ${link("Omgeving")}.`,
+    // Zolang Winterpret op het plein staat, toont de winterpagina dit.
+    pret: {
+      title: "Winterpret voor de deur | Seafox Winter",
+      alt: "Illustratie van een schaatsbaan en kerstmarkt bij avond",
+      eyebrow: "Winter aan zee",
+      h1: "Schaatsen en kerstmarkt <em>voor de deur</em>.",
+      lead: (from, until) => `Van ${from} tot ${until} staat Winterpret Blankenberge op het Koning Leopold III-plein. Dat is het plein waar Seafox aan ligt.`,
+      programme: "Programma",
+      cards: [
+        ["skate", "Overdekte schaatsbaan", "Een piste van ongeveer 650 m², overdekt, dus ook bij regen kun je schaatsen. Schaatsen huur je ter plaatse."],
+        ["gift", "Kerstmarkt", "Kerstchalets met lekkers en cadeautjes, een glühweintoren en een reuzegrote ledbol als blikvanger."],
+        ["mug", "Winterbar", "Opwarmen met iets warms, met zicht op de schaatsers. In het weekend zijn er optredens."],
+      ],
+      squareCap: "Op dit plein staat Winterpret. Foto genomen vanuit Seafox.",
+      split: {
+        eyebrow: "Op het plein voor de deur",
+        h2: "Van je zetel naar <em>de piste</em>.",
+        lead: "Seafox ligt aan het plein zelf. Je trekt je jas aan, neemt de lift naar beneden en je staat tussen de kerstchalets. Na het schaatsen sta je zo weer binnen in de warmte.",
+      },
+      facts: [
+        ["ticket", "Toegang 6 euro, schaatsverhuur 6 euro", "Volgens Toerisme Blankenberge"],
+        ["clock", "Elke dag open vanaf 11 uur", "De piste sluit een uur voor sluitingstijd"],
+        ["users", "Voor kinderen", "Kinderanimatie op woensdagnamiddag"],
+      ],
+      // link(tekst) maakt van de tekst een link naar de website van Toerisme Blankenberge.
+      note: (link) => `Uren, prijzen en programma komen van de organisator en kunnen wijzigen. Kijk voor je vertrek even op ${link("de website van Toerisme Blankenberge")}.`,
+      datesH2: 'Data om te <em class="gold">onthouden</em>.',
+      datesLead: "Een greep uit wat er op het plein gebeurt. Het volledige programma vind je bij Toerisme Blankenberge.",
+      fullProgramme: "Volledig programma",
+      freeH2: "Nog vrij <em>deze winter</em>.",
+      freeLead: "De vrije nachten tijdens Winterpret, rechtstreeks uit onze agenda. Klik op een periode om ze aan te vragen.",
+      alsoTitle: "Ook leuk in de winter", alsoSub: "Uitwaaien en opwarmen",
+      // Het vierde veld is de tekst van een link naar de pagina Omgeving.
+      also: [
+        ["beach", "Uitwaaien op het strand", "In de winter heb je het strand bijna voor jezelf. Wandel tot aan de pier en warm daarna op in een van de zaken op de dijk."],
+        ["fish", "Binnen bij slecht weer", "Sea Life en het Belle Epoque Centrum zijn leuke uitstappen als het buiten te guur is.", "Meer in de omgeving"],
+        ["train", "Kerst in Brugge", "De trein naar Brugge vertrekt beneden in het gebouw. Ook daar is het in de kerstperiode extra sfeervol."],
+      ],
+      poolNote: "Goed om te weten: het dakzwembad is open van april tot oktober en dus gesloten in de winter.",
     },
   },
 };
