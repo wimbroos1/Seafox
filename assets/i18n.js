@@ -37,6 +37,12 @@ export const SEASONS = seasons.SEASONS;
 export const AGENDA_NOTE = seasons.AGENDA_NOTE;
 export const DATA = data.DATA;
 
+// Vertaalt een tekst uit de gegevensbestanden (appartementen, fotobijschriften, programma van Winterpret).
+// Staat er geen vertaling, dan blijft de Nederlandse tekst staan.
+export const tr = (s) => DATA.t?.[s] ?? s;
+// Een uur uit data/site.json ("19 uur", "14 tot 17 uur") in de gekozen taal.
+export const trTime = (s) => (s && DATA.time ? DATA.time(s) : s);
+
 // Een getal zoals het in deze taal geschreven wordt (4,8 of 4.8).
 export const num = (n, digits = 1) => n.toLocaleString(LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 

@@ -1,6 +1,6 @@
 // Gedeelde stukjes voor alle pagina's: iconen, kop en voet, foto's, de vier seizoenen en animaties.
 import { ORDER, SEASONS, pick } from "./seasons.js";
-import { U, DATA, LOCALE, num, setMeta, langSwitch, wireLangSwitch } from "./i18n.js";
+import { U, LOCALE, num, tr, trTime, setMeta, langSwitch, wireLangSwitch } from "./i18n.js";
 
 const P = {
   pool: '<path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 22c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8M8 13h8"/>',
@@ -426,13 +426,14 @@ export async function initSite(page, build) {
     fetch(asset("assets/photos/sfeer.json")).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
   ]);
   // De foto's komen uit de lijst die de foto-workflow bijhoudt.
-  const withPath = (list) => (list ?? []).map((p) => ({ ...p, src: asset(p.src) }));
+  const withPath = (list) => (list ?? []).map((p) => ({ ...p, src: asset(p.src), label: tr(p.label) }));
   for (const a of apartments) {
     a.photos = withPath(photos[a.id]);
     // Het icoon bij een kenmerk hangt af van de Nederlandse tekst; de vertaling komt er daarna over.
     a.featureIcons = a.features.map(featureIcon);
-    Object.assign(a, DATA.apartments?.[a.id]);
-    a.bathShort ??= a.bathrooms.replace(/^1 badkamer en /, "plus ");
+    a.bathShort = tr(a.bathrooms.replace(/^1 badkamer en /, "plus "));
+    for (const k of ["subtitle", "beds", "bathrooms", "floor", "summary"]) a[k] = tr(a[k]);
+    a.features = a.features.map(tr);
     // De score staat in data/apartments.json als "4,69 uit 5 (83 reviews)"; hier komt ze in de gekozen taal.
     const m = String(a.rating ?? "").match(/^(\d+)[,.](\d+) uit 5 \((\d+) reviews\)(.*)$/);
     if (m) {
@@ -450,10 +451,13 @@ export async function initSite(page, build) {
   root.classList.toggle("pret", pret);
   root.classList.toggle("garland", !!S.garland);
   // Sfeerbeelden van Blankenberge in dit seizoen (echte foto's, met bronvermelding).
-  const sfeer = (sfeerAll[season] ?? []).map((p) => ({ ...p, src: asset(p.src), small: small(asset(p.src)) }));
+  const shot = (p) => ({ ...p, src: asset(p.src), small: small(asset(p.src)), label: tr(p.label), text: tr(p.text), tag: tr(p.tag) });
+  const sfeer = (sfeerAll[season] ?? []).map(shot);
   // Foto van een plek (strand, pier, polder ...): die van dit seizoen, anders die van een ander seizoen.
   const place = (name) => sfeer.find((p) => p.place === name)
-    ?? Object.values(sfeerAll).flat().filter((p) => p.place === name).map((p) => ({ ...p, src: asset(p.src), small: small(asset(p.src)) }))[0];
+    ?? Object.values(sfeerAll).flat().filter((p) => p.place === name).map(shot)[0];
+  // Het programma van Winterpret uit data/site.json, in de gekozen taal.
+  for (const e of site.winter?.events ?? []) Object.assign(e, { title: tr(e.title), text: tr(e.text), time: trTime(e.time) });
   const ctx = { site, apartments, season, S, pret, sfeer, place, general: withPath(photos.algemeen), t: (key) => pick(S, key, pret) };
   if (build) document.getElementById("site-header").insertAdjacentHTML("afterend", build(ctx));
   renderChrome(ctx, page);

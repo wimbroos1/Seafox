@@ -3,10 +3,24 @@
 // Waar een getal of een naam in de zin komt, staat een kleine functie: (n) => `...`.
 // Wat hier staat is publiek. Geen deurcode, wifi of andere info die alleen voor gasten is.
 export const UI = {
+  // ---------------------------------------------------------------- de centrale pagina (index.html)
+  landing: {
+    title: "Seafox Blankenberge | Eén adres aan zee, vier seizoenen",
+    desc: "Seafox: drie vakantieappartementen met dakzwembad in het centrum van Blankenberge, boven het station en vlak bij het strand. Kies je seizoen: lente, zomer, herfst of winter.",
+    eyebrow: "Blankenberge · Belgische kust",
+    h1: "Eén adres aan zee. <em>Vier seizoenen.</em>",
+    now: "Nu",
+    panelAria: (edition, season) => `Seafox ${edition}: ${season} aan zee`,
+  },
+  // ---------------------------------------------------------------- de plattegrond (namen in hoofdletters blijven kort)
+  map: {
+    alt: "Schematische kaart van Blankenberge met Seafox bij het station",
+    sea: "NOORDZEE", beach: "STRAND", promenade: "ZEEDIJK", pier: "Pier", marina: "Jachthaven",
+    tram: "KUSTTRAM", station: "STATION", toBeach: "NAAR HET STRAND", shops: "WINKELSTRAAT",
+  },
   // ---------------------------------------------------------------- overal
   c: {
     langLabel: "Taal",
-    noscript: "Deze website heeft JavaScript nodig. Mail ons gerust op info@seafox.be.",
     nav: { apartments: "Appartementen", area: "Omgeving", practical: "Praktisch", book: "Boek rechtstreeks", menu: "Menu" },
     homeAria: (edition) => `Seafox ${edition}, startpagina`,
     pickSeason: "Kies een ander seizoen",
