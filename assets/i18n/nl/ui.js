@@ -242,4 +242,97 @@ export const UI = {
       poolNote: "Goed om te weten: het dakzwembad is open van april tot oktober en dus gesloten in de winter.",
     },
   },
+
+  // ---------------------------------------------------------------- pagina Omgeving
+  omg: {
+    title: (edition) => `Omgeving | Seafox ${edition}`,
+    h1: "Blankenberge ligt <em>aan je voeten</em>.",
+    lead: "Seafox ligt aan het Koning Leopold III-plein, boven het station. Strand, dijk, winkels en restaurants liggen op wandelafstand, en met trein of kusttram sta je zo in Brugge of een andere badstad.",
+    chips: [["beach", "Strand om de hoek"], ["train", "Station beneden"], ["pin", "Kusttram voor de deur"]],
+    // Kaarten: [icoon, hoe je er komt, naam, tekst, plek van de foto]. De plek (laatste veld) niet vertalen.
+    must: ["Niet te missen", "Te voet of met de fiets"],
+    mustCards: [
+      ["beach", "Te voet", "Strand en zeedijk", "Een breed zandstrand met strandcabines en strandbars, en een lange dijk om te flaneren, te fietsen of een go-cart te huren.", "strand"],
+      ["wave", "Te voet", "Belgium Pier", "De pier van Blankenberge loopt 350 meter de zee in. Het art-decogebouw uit 1933 is een mooi eindpunt voor een strandwandeling.", "pier"],
+      ["fish", "Te voet", "Sea Life", "Meer dan vijftig aquaria, pinguïns, otters en zeeleeuwen, en een opvangcentrum voor zeehonden. Ideaal bij minder weer.", "sealife"],
+      ["ticket", "Te voet", "Leopoldpark", "Een stadspark met minigolf, tennis, kidkarting en een speelzone voor de kleinsten. Een vaste waarde voor gezinnen.", "park"],
+      ["sun", "Te voet", "Jachthaven en Paravang", "Slenter langs de boten in de jachthaven tot aan de Paravang, het belle-epoquewindscherm waar je uit de wind op een bankje zit.", "haven"],
+      ["bird", "Fiets", "Uitkerkse Polder", "Een weids natuurgebied vol weide- en trekvogels, net buiten de stad. Start bij het bezoekerscentrum en wandel of fiets door de polders.", "polder"],
+    ],
+    near: ["Ook dichtbij", "Te voet, met trein of tram"],
+    nearCards: [
+      ["star", "Te voet", "Belle Epoque Centrum", "Drie gerestaureerde villa's vertellen met affiches, foto's en film het verhaal van Blankenberge rond 1900."],
+      ["bike", "Te voet", "Lustige Velodroom", "Een houten piste met de gekste fietsen. Al generaties lang een klassieker op de dijk."],
+      ["shop", "Te voet", "Winkelen en eten", "De winkelstraten, terrassen en restaurants van het centrum beginnen aan het plein. Het casino ligt op de dijk."],
+      ["train", "Trein", "Brugge", "De trein naar Brugge vertrekt beneden in het gebouw. Je staat in een mum van tijd tussen de reien, het Belfort en de chocoladewinkels."],
+      ["pin", "Tram", "De kust met de kusttram", "De kusttram rijdt langs de hele Belgische kust. Stap op aan het plein en bezoek De Haan, Oostende of Knokke-Heist."],
+    ],
+    // De extra kaart over het seizoen.
+    pretCard: ["Winterpret op het plein", "Een overdekte schaatsbaan en een kerstmarkt op het plein voor de deur."],
+    bySea: (season) => `${season} aan zee`,
+    now: "Nu",
+    readMore: "Lees meer",
+    photosLink: (navLabel, inThe) => `${navLabel}: Blankenberge ${inThe}`,
+    route: {
+      eyebrow: "Zo kom je er",
+      h2: "Met de trein tot <em>aan de deur</em>.",
+      lead: "Blankenberge is een eindstation, en Seafox ligt er recht boven. Je hebt hier geen auto nodig.",
+      list: [
+        ["train", "Met de trein", "Stap uit in Blankenberge. De ingang van het gebouw is naast de krantenwinkel."],
+        ["car", "Met de auto", "Parkeren kan in de betalende Indigo-parking vlakbij. In de straten rond het station betaal je ook, maar minder."],
+        ["pin", "Adres", "Koning Leopold III-plein 15, 8370 Blankenberge"],
+      ],
+    },
+    cta: { eyebrow: "Zin gekregen?", h2: "Kies je <em>appartement</em>.", text: "Bekijk de drie appartementen en vraag je verblijf rechtstreeks aan.", button: "Bekijk de appartementen" },
+    coastAlt: "Illustratie van de kust van Blankenberge",
+  },
+
+  // ---------------------------------------------------------------- pagina Praktisch
+  prak: {
+    title: (edition) => `Praktische info | Seafox ${edition}`,
+    h1: "Alles voor een <em>zorgeloos</em> verblijf.",
+    lead: "De antwoorden op de vragen die gasten ons het vaakst stellen. Staat je vraag er niet bij? Stuur ons gerust een bericht.",
+    chips: [["clock", "Inchecken vanaf 15 uur"], ["clock", "Uitchecken voor 11 uur"], ["key", "Self check-in"]],
+    topics: "Onderwerpen",
+    // Veelgestelde vragen per onderwerp. Elke vraag: [vraag, alinea, alinea ...]. De id en het icoon niet vertalen.
+    groups: [
+      { id: "aankomst", icon: "key", title: "Aankomst en vertrek", items: [
+        ["Vanaf wanneer kan ik inchecken en wanneer moet ik uitchecken?", "Inchecken kan vanaf 15 uur, uitchecken doe je voor 11 uur. Wil je vroeger aankomen of later vertrekken? Vraag het ons. Als de planning het toelaat, regelen we dat graag."],
+        ["Hoe kom ik binnen?", "Je checkt zelf in, zonder sleuteloverdracht. Je sleutel haal je uit een sleutelkluis die je opent met de gratis app Master Lock Vault Home op je telefoon.", "Voor je aankomst krijg je van ons een link en een stap-voor-stapuitleg. Installeer de app best al thuis, dan loopt het bij aankomst vlot."],
+        ["Wat als ik 's avonds laat aankom?", "Dat is geen probleem. Omdat je zelf incheckt, kan je op elk uur aankomen. Voor een late aankomst krijg je van ons vooraf de nodige instructies voor de buitendeur."],
+        ["Waar is de ingang?", "Het adres is Koning Leopold III-plein 15, 8370 Blankenberge. De ingang van het gebouw is naast de krantenwinkel. De drie appartementen liggen in hetzelfde gebouw en zijn bereikbaar met de lift."],
+      ] },
+      { id: "boeken", icon: "calendar", title: "Boeken en betalen", items: [
+        ["Hoe boek ik rechtstreeks?", "Kies een appartement, duid je aankomst en vertrek aan in de kalender en verstuur je aanvraag. Wij bekijken ze persoonlijk en bevestigen zo snel mogelijk. Pas na onze bevestiging ligt je verblijf vast."],
+        ["Moet ik online betalen?", "Nee. Je betaalt niets bij je aanvraag. Bij de bevestiging spreken we met jou af hoe de betaling verloopt."],
+        ["Klopt de kalender op de website?", "Ja. De beschikbaarheid wordt elk uur gelijkgezet met onze andere boekingskanalen. Bij elke kalender zie je wanneer die het laatst is bijgewerkt."],
+      ] },
+      { id: "appartement", icon: "bed", title: "In het appartement", items: [
+        ["Zijn lakens en handdoeken inbegrepen?", "Ja. Per persoon liggen er een grote en een kleine handdoek en een set lakens klaar. De bedden zijn opgemaakt als je aankomt.", "Extra beddengoed of handdoeken nodig? Dat kan tegen 6 euro per wasbeurt en 9 euro per droogbeurt."],
+        ["Is er wifi?", "Ja, in elk appartement is er gratis wifi. De gegevens om in te loggen krijg je samen met je aankomstinfo."],
+        ["Kan ik zelf koken?", "Ja. Elk appartement heeft een volledig uitgeruste keuken. Supermarkten, bakkers en restaurants vind je op wandelafstand."],
+        ["Komen jullie met een baby of kleine kinderen?", "Seafox 301 is ingericht voor gezinnen en heeft een stapelbed, net als Seafox 303. Heb je een reisbedje nodig? Vermeld het bij je aanvraag, dan bekijken we wat mogelijk is."],
+      ] },
+      { id: "zwembad", icon: "pool", title: "Zwembad", items: [
+        ["Wanneer is het dakzwembad open?", "Het verwarmde zwembad op het dak is open van april tot oktober, overdag en als het weer het toelaat. Er zijn geen vaste uren. In de winter is het zwembad gesloten."],
+        ["Waar is het zwembad en wie mag er zwemmen?", "Het zwembad ligt op de vierde verdieping, op het dak van het gebouw, met ligbedden errond. Het is er alleen voor bewoners en gasten van het gebouw.", "Neem altijd je sleutel mee naar boven. Je hebt hem nodig om weer binnen te kunnen."],
+        ["Zijn er regels aan het zwembad?", "Eten, drinken en grote opblaasbare speeltuigen zijn niet toegelaten aan het zwembad. Het dakterras is rookvrij."],
+      ] },
+      { id: "huisregels", icon: "heart", title: "Huisregels", items: [
+        ["Mag mijn hond mee?", "Ja, honden zijn welkom. We vragen alleen om ze niet op de zetels of de bedden te laten."],
+        ["Mag ik roken?", "Het hele gebouw is rookvrij: de appartementen, de terrassen en het dakterras. Roken kan beneden voor het gebouw. Bij peuken of rookgeur rekenen we een extra kost aan."],
+        ["Zijn er stille uren?", "In het gebouw wonen ook vaste bewoners. We vragen om tussen 22 uur en 7 uur geen lawaai te maken."],
+        ["Wat doe ik met mijn afval?", "We sorteren. Hoe dat precies werkt in het gebouw, lees je in de info die je bij aankomst krijgt."],
+      ] },
+      { id: "bereikbaarheid", icon: "car", title: "Parkeren en vervoer", items: [
+        ["Waar kan ik parkeren?", "Vlakbij ligt de betalende Indigo-parking. In de straten rond het station kan je ook parkeren. Dat is ook betalend, maar een stuk goedkoper."],
+        ["Kan ik met de trein komen?", "Zeker. Seafox ligt recht boven het station van Blankenberge. Omdat het een eindstation is, heb je weinig last van treinlawaai. De kusttram stopt aan het plein."],
+        ["Wat is er te doen in de buurt?", 'Heel wat. Het strand, de pier, Sea Life en het Leopoldpark liggen op wandelafstand. Bekijk onze tips op de pagina <a href="omgeving.html">Omgeving</a>.'],
+      ] },
+    ],
+    // mail is de link met het e-mailadres.
+    contact: { h3: "Nog een vraag?", text: (mail) => `Stuur een e-mail naar ${mail}. We antwoorden persoonlijk.` },
+    guests: { h3: "Info voor gasten met een boeking", text: "Je toegang, de wegbeschrijving in het gebouw en de wifi-gegevens zijn alleen voor gasten. Je ontvangt ze van ons voor je aankomst." },
+    cta: { eyebrow: "Klaar voor zeelucht?", h2: "Boek <em>rechtstreeks</em> bij Seafox." },
+  },
 };
