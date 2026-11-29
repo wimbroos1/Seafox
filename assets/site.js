@@ -92,8 +92,18 @@ export const small = (src) => src.replace(/\.jpg$/, "-s.jpg");
 export function cover(apt, eager = false) {
   const first = apt.photos?.[0]?.src;
   const src = first ? small(first) : illustration(apt);
-  return `<img src="${src}" alt="${apt.name}, ${apt.subtitle}" ${eager ? "" : 'loading="lazy"'} onerror="this.onerror=null;this.src='${illustration(apt)}'">`;
+  return `<img src="${src}" alt="${apt.name}, ${apt.subtitle}" ${eager ? "" : 'loading="lazy"'} data-fallback="${illustration(apt)}">`;
 }
+
+// Laadt een foto niet, dan toont de pagina de illustratie (data-fallback). Dit staat hier en niet als onerror
+// in de HTML, omdat de beveiligingsregels (Content-Security-Policy) geen JavaScript in de HTML toelaten.
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  if (img instanceof HTMLImageElement && img.dataset.fallback) {
+    img.src = img.dataset.fallback;
+    delete img.dataset.fallback;
+  }
+}, true);
 
 // ---------- Instellingen en seizoen ----------
 // Waar de agenda met bezette nachten staat.

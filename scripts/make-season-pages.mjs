@@ -11,6 +11,10 @@ const seasons = {
   winter: { edition: "Winter", nl: "Winter", line: "Winter aan zee in Blankenberge", desc: "Winter aan zee: drie warme appartementen in het centrum van Blankenberge, boven het station en vlak bij het strand. Boek rechtstreeks." },
 };
 
+// Beveiliging: de browser laadt alleen bestanden van seafox.be zelf (geen scripts van andere sites).
+// Zet je ooit iets van een andere site op de pagina (een kaart, een video), dan moet die site hier bij.
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests";
+
 const pages = {
   "index.html": ["home", (s) => `Seafox ${s.edition} | ${s.line}`],
   "appartement.html": ["appartement", (s) => `Appartement | Seafox ${s.edition}`],
@@ -29,12 +33,11 @@ for (const [key, s] of Object.entries(seasons)) {
   <title>${title(s)}</title>
   <meta name="description" content="${s.desc}">
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081e2b">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
