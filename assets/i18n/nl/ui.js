@@ -164,6 +164,10 @@ export const UI = {
       tooMany: (name, max) => `${name} is geschikt voor maximaal ${max} gasten.`,
       nameEmail: "Vul je naam en een geldig e-mailadres in.",
       sent: "Je e-mailprogramma opent met je aanvraag. Verstuur die e-mail om af te ronden.",
+      sending: "Je aanvraag wordt verstuurd…",
+      received: "Bedankt! Je aanvraag is goed ontvangen. Je krijgt meteen een ontvangstbewijs per e-mail en daarna onze bevestiging.",
+      confirmed: "Bedankt! Je verblijf is bevestigd. De bevestiging staat in je mailbox.",
+      tooManyRequests: "Je hebt al enkele aanvragen verstuurd. Probeer het later opnieuw of mail ons rechtstreeks.",
     },
     // De e-mail met de aanvraag: onderwerp en de regels van het bericht.
     mail: {
