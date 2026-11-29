@@ -1,6 +1,6 @@
 // Pagina van één appartement: foto's, kenmerken, kalender en aanvraagformulier.
 import { icon, cover, small, asset, initSite, longDate, stripHTML, cardsHTML, AVAILABILITY_URL } from "../site.js";
-import { U, LOCALE, setMeta } from "../i18n.js";
+import { U, LOCALE, setMeta, lang } from "../i18n.js";
 
 const A = U.apt;
 
@@ -86,6 +86,7 @@ const PAGE = (ctx) => `
           <label for="email">${A.form.email}</label><input id="email" type="email" autocomplete="email" required>
           <label for="phone">${A.form.phone}</label><input id="phone" type="tel" autocomplete="tel">
           <label for="msg">${A.form.msg}</label><textarea id="msg"></textarea>
+          <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
           <button class="btn" type="submit">${A.form.send} <span data-icon="arrow"></span></button>
           <p class="form-msg" id="formMsg"></p>
         </form>
@@ -317,8 +318,11 @@ if (arr) {
 render();
 
 // ---------- Aanvraag ----------
-// Voorlopig zonder server: de aanvraag opent een kant-en-klare e-mail naar Seafox.
-document.getElementById("form").addEventListener("submit", (e) => {
+// Op de eigen server (OVH) gaat de aanvraag rechtstreeks naar api/aanvraag.php: bewaard, Wim krijgt een mail
+// en de gast een ontvangstbewijs. Is er geen server (zoals op GitHub Pages), dan opent een kant-en-klare e-mail.
+const form = document.getElementById("form");
+const sendBtn = form.querySelector("button[type=submit]");
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const v = (k) => document.getElementById(k).value.trim();
   arr = v("arr"); dep = v("dep");
@@ -328,6 +332,33 @@ document.getElementById("form").addEventListener("submit", (e) => {
   const guests = Number(v("adults")) + Number(v("kids"));
   if (guests > apt.guests) return setMsg(A.msg.tooMany(apt.name, apt.guests), true);
   if (!v("name") || !/^\S+@\S+\.\S+$/.test(v("email"))) return setMsg(A.msg.nameEmail, true);
+
+  sendBtn.disabled = true;
+  setMsg(A.msg.sending);
+  try {
+    const res = await fetch(asset("api/aanvraag.php"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        apt: apt.id, arr, dep, adults: Number(v("adults")), kids: Number(v("kids")),
+        dog: document.getElementById("dog").selectedIndex === 1,
+        name: v("name"), email: v("email"), phone: v("phone"), msg: v("msg"), lang, website: v("website"),
+      }),
+    });
+    if ((res.headers.get("content-type") ?? "").includes("application/json")) {
+      const j = await res.json();
+      sendBtn.disabled = false;
+      if (j.ok) {
+        if (j.status === "bevestigd") for (let d = arr; d < dep; d = addDays(d, 1)) busy.add(d);
+        arr = dep = null; arrInput.value = depInput.value = "";
+        render();
+        return setMsg(j.status === "bevestigd" ? A.msg.confirmed : A.msg.received);
+      }
+      const err = { bezet: A.msg.taken, gasten: A.msg.tooMany(apt.name, apt.guests), naam: A.msg.nameEmail, data: A.msg.invalidDates, teveel: A.msg.tooManyRequests }[j.fout];
+      if (err) return setMsg(err, true);
+    }
+  } catch {}
+  sendBtn.disabled = false;
 
   const fmt = (s) => new Date(s + "T12:00:00").toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const body = A.mail.body({

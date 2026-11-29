@@ -7,7 +7,21 @@ Website voor seafox.be met de drie appartementen (207, 301, 303), beschikbaarhei
 - **Inhoud** van de appartementen staat in `data/apartments.json`. De andere teksten staan per taal in `assets/i18n/` (zie "Vier talen" hieronder).
 - **Beschikbaarheid uit Airbnb:** elk kwartier haalt GitHub (de workflow in `.github/workflows/sync-calendars.yml`) de Airbnb-agenda van elk appartement op en zet de bezette nachten in `data/availability.json`. De site toont die als bezet.
 - **Directe boekingen naar Airbnb:** een boeking die je rechtstreeks krijgt, geef je in met een formulier op GitHub: Actions > "Rechtstreekse boeking toevoegen of verwijderen" > Run workflow. Kies het appartement en typ de dag van aankomst en de dag van vertrek (bijvoorbeeld 12-07-2027). Het formulier weigert een periode die al bezet is, zet de boeking in `data/direct-bookings.json` en werkt meteen de website en `ical/207.ics` (of 301, 303) bij. Airbnb leest die link en blokkeert de data ook, ten laatste na ongeveer drie uur. Zet nergens namen of gegevens van gasten: deze repo is openbaar.
-- **Aanvragen:** het formulier opent een ingevulde e-mail naar het adres uit `data/site.json`. Er zijn geen online betalingen.
+- **Aanvragen:** op GitHub Pages opent het formulier een ingevulde e-mail naar het adres uit `data/site.json`. Op de eigen server bij OVH gaat de aanvraag rechtstreeks binnen (zie hieronder). Er zijn geen online betalingen.
+
+## Eigen server bij OVH (aanvragen, database en agenda's)
+
+Naast de versie op GitHub Pages bestaat er een versie voor een OVH-webhosting (Starter of Personal) met PHP. Daarop werkt alles vanzelf:
+
+- **Aanvragen** komen via het formulier rechtstreeks binnen (`php/www/api/aanvraag.php`). Ze worden bewaard, de gast krijgt meteen een ontvangstbewijs in zijn taal en Wim een mail met een link om met één klik te bevestigen of te weigeren. Bij een bevestiging krijgt de gast een mail en staan de nachten meteen in de agenda voor Airbnb. In het beheer kan "automatisch bevestigen" aan: dan wordt een vrije periode meteen geboekt.
+- **Beheer** op `https://seafox.be/beheer/` (wachtwoord uit de secret `SEAFOX_BEHEER_WACHTWOORD`): aanvragen, eigen boekingen, nachten blokkeren of vrijgeven, en de stand van de Airbnb-agenda.
+- **Agenda voor Airbnb:** `https://seafox.be/ical/207.ics` (en 301, 303) blijven dezelfde adressen, maar komen nu altijd actueel uit de database.
+- **Agenda van Airbnb:** wordt minstens elk uur opgehaald: door een bezoeker van de kalender, door de geplande taak `seafox-prive/cron-sync.php` (als het pakket die heeft) en doordat GitHub de site elk uur aantikt. Lukt het zes uur niet, dan krijgt Wim één mail.
+- **Database:** standaard SQLite in `seafox-prive/data/` (niets aan te maken). Wie toch de MySQL-database van OVH wil, zet de secrets `OVH_DB_HOST`, `OVH_DB_NAME`, `OVH_DB_USER`, `OVH_DB_PASSWORD`.
+
+Opbouw op de server: `www/` is de website (de statische pagina's plus `php/www`), `seafox-prive/` staat ernaast en is niet via het web bereikbaar (code uit `php/prive`, `config.php` uit de secrets, en de map `data/` met database en sleutel). De workflow "Website naar OVH zetten" doet dat bij elke wijziging op main, maar pas als de secrets `OVH_FTP_HOST`, `OVH_FTP_USER` en `OVH_FTP_PASSWORD` bestaan. Geheimen (Airbnb-links, wachtwoorden) staan nooit in de repo.
+
+Lokaal testen: `bash php/tests/run.sh` (start twee PHP-testservers en test formulier, mails, bevestigen, agenda's en beheer).
 
 ## Opbouw: Seafox centraal, vier seizoenen eronder
 

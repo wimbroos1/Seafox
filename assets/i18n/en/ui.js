@@ -164,6 +164,10 @@ export const UI = {
       tooMany: (name, max) => `${name} sleeps a maximum of ${max} guests.`,
       nameEmail: "Enter your name and a valid email address.",
       sent: "Your email program will open with your request. Send that email to complete it.",
+      sending: "Sending your request…",
+      received: "Thank you! We have received your request. You will get a receipt by email straight away, followed by our confirmation.",
+      confirmed: "Thank you! Your stay is confirmed. The confirmation is in your inbox.",
+      tooManyRequests: "You have already sent several requests. Please try again later or email us directly.",
     },
     // De e-mail met de aanvraag: onderwerp en de regels van het bericht.
     mail: {

@@ -1,0 +1,97 @@
+name: Website naar OVH zetten
+
+# Zet de website (met het aanvraagformulier, de database en de agenda's) op de OVH-hosting.
+# Doet niets zolang de GitHub-secrets van OVH er niet zijn, dus de huidige site op GitHub Pages blijft gewoon werken.
+#
+# Nodige secrets (Settings > Secrets and variables > Actions):
+#   OVH_FTP_HOST, OVH_FTP_USER, OVH_FTP_PASSWORD   inloggegevens van OVH (FTP-SSH in de klantenzone)
+#   SEAFOX_BEHEER_WACHTWOORD                       wachtwoord voor https://seafox.be/beheer/
+#   AIRBNB_ICAL_207, AIRBNB_ICAL_301, AIRBNB_ICAL_303  bestaan al
+# Optioneel:
+#   SEAFOX_MELDING_EMAIL                           waar de aanvragen naartoe gaan (anders het adres uit data/site.json)
+#   OVH_DB_HOST, OVH_DB_NAME, OVH_DB_USER, OVH_DB_PASSWORD  alleen als de OVH-database moet gebruikt worden in plaats van SQLite
+# Optionele variabele (Variables): OVH_ADRES, het adres om elk uur aan te tikken (standaard https://seafox.be).
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths-ignore:
+      - data/availability.json
+      - data/direct-bookings.json
+      - ical/**
+      - README.md
+  schedule:
+    - cron: "37 * * * *" # elk uur: de site aantikken zodat ze de Airbnb-agenda ophaalt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ovh
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    env:
+      OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
+    steps:
+      - name: Zijn de OVH-gegevens er al?
+        id: klaar
+        run: |
+          if [ -z "$OVH_FTP_HOST" ]; then
+            echo "::notice::Nog geen OVH-gegevens ingesteld (secret OVH_FTP_HOST). Niets gedaan."
+            echo "ja=nee" >> "$GITHUB_OUTPUT"
+          else
+            echo "ja=ja" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: steps.klaar.outputs.ja == 'ja'
+      - name: Bouwen en testen
+        if: steps.klaar.outputs.ja == 'ja'
+        run: |
+          bash php/tests/run.sh
+          bash scripts/build-ovh.sh
+      - name: Instellingen maken uit de secrets
+        if: steps.klaar.outputs.ja == 'ja'
+        env:
+          AIRBNB_ICAL_207: ${{ secrets.AIRBNB_ICAL_207 }}
+          AIRBNB_ICAL_301: ${{ secrets.AIRBNB_ICAL_301 }}
+          AIRBNB_ICAL_303: ${{ secrets.AIRBNB_ICAL_303 }}
+          SEAFOX_BEHEER_WACHTWOORD: ${{ secrets.SEAFOX_BEHEER_WACHTWOORD }}
+          SEAFOX_MELDING_EMAIL: ${{ secrets.SEAFOX_MELDING_EMAIL }}
+          OVH_DB_HOST: ${{ secrets.OVH_DB_HOST }}
+          OVH_DB_NAME: ${{ secrets.OVH_DB_NAME }}
+          OVH_DB_USER: ${{ secrets.OVH_DB_USER }}
+          OVH_DB_PASSWORD: ${{ secrets.OVH_DB_PASSWORD }}
+        run: php php/maak-config.php > dist/prive/config.php
+      - name: Uploaden naar OVH
+        if: steps.klaar.outputs.ja == 'ja'
+        env:
+          OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
+          OVH_FTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          # www: de website (oude bestanden worden opgeruimd). seafox-prive: servercode en instellingen;
+          # de map data daar (database, sleutel) wordt nooit overschreven of gewist.
+          CMDS="mirror -R --delete --parallel=4 --exclude-glob .well-known/ dist/www www; mirror -R --parallel=2 dist/prive seafox-prive; put dist/.ovhconfig -o .ovhconfig; bye"
+          if lftp -u "$OVH_FTP_USER,$OVH_FTP_PASSWORD" -e "set net:max-retries 2; set net:timeout 20; set sftp:auto-confirm yes; $CMDS" "sftp://$OVH_FTP_HOST"; then
+            echo "Geüpload via SFTP."
+          else
+            echo "SFTP lukte niet, nu via FTP met versleuteling (FTPS)."
+            lftp -u "$OVH_FTP_USER,$OVH_FTP_PASSWORD" -e "set net:max-retries 2; set net:timeout 20; set ftp:ssl-force true; set ftp:ssl-protect-data true; $CMDS" "ftp://$OVH_FTP_HOST"
+          fi
+
+  aantikken:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    env:
+      OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
+      ADRES: ${{ vars.OVH_ADRES || 'https://seafox.be' }}
+    steps:
+      - name: Site aantikken (haalt de Airbnb-agenda op als dat meer dan een uur geleden is)
+        run: |
+          if [ -z "$OVH_FTP_HOST" ]; then echo "Nog niet op OVH."; exit 0; fi
+          curl -fsS --max-time 60 -o /dev/null "$ADRES/data/availability.json" && echo "Aangetikt."
