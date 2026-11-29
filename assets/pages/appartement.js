@@ -1,12 +1,15 @@
 // Pagina van één appartement: foto's, kenmerken, kalender en aanvraagformulier.
-import { icon, featureIcon, cover, small, asset, initSite, longDate, stripHTML, cardsHTML, AVAILABILITY_URL } from "../site.js";
+import { icon, cover, small, asset, initSite, longDate, stripHTML, cardsHTML, AVAILABILITY_URL } from "../site.js";
+import { U, LOCALE, setMeta } from "../i18n.js";
+
+const A = U.apt;
 
 const MONTHS_SHOWN = 2;
 
 // De echte foto van het dakzwembad, als die er is (zie data/photo-sources.json onder "general").
 const poolFigure = ({ general }) => {
   const p = general.find((x) => x.name === "zwembad-ligbedden") ?? general.find((x) => x.name === "zwembad");
-  return p ? `<figure class="pool-fig"><img src="${p.src}" alt="${p.label}" loading="lazy"><figcaption class="cap">Het dakzwembad, open van april tot oktober</figcaption></figure>` : "";
+  return p ? `<figure class="pool-fig"><img src="${p.src}" alt="${p.label}" loading="lazy"><figcaption class="cap">${A.poolCap}</figcaption></figure>` : "";
 };
 
 // Ook hier blijft het gekozen seizoen zichtbaar: het kustbeeld achter de titel en verderop de sfeer van dat seizoen.
@@ -14,7 +17,7 @@ const PAGE = (ctx) => `
   <section class="apt-top" data-lights>
     <div class="apt-scene"><img src="${asset("assets/illustrations/" + ctx.S.scene)}" alt=""></div>
     <div class="wrap">
-      <a class="crumb" href="./#appartementen"><span data-icon="arrow"></span>Alle appartementen</a>
+      <a class="crumb" href="./#appartementen"><span data-icon="arrow"></span>${A.all}</a>
       <div class="apt-title">
         <h1><small id="title">Seafox</small><span id="subtitle"></span></h1>
         <div class="chips" id="chips"></div>
@@ -32,63 +35,58 @@ const PAGE = (ctx) => `
         </div>
 
         <div class="block">
-          <span class="eyebrow">In het appartement</span>
-          <h2>Wat je er vindt</h2>
+          <span class="eyebrow">${A.inApt[0]}</span>
+          <h2>${A.inApt[1]}</h2>
           <ul class="features" id="features"></ul>
         </div>
 
         <div class="block">
-          <span class="eyebrow">In het gebouw</span>
-          <h2>Zwembad, strand en station</h2>
+          <span class="eyebrow">${A.inBuilding[0]}</span>
+          <h2>${A.inBuilding[1]}</h2>
           ${poolFigure(ctx)}
           <ul class="features">
-            <li data-icon="pool">Verwarmd dakzwembad (april tot oktober)</li>
-            <li data-icon="key">Self check-in met digitale sleutel</li>
-            <li data-icon="train">Station en kusttram aan de deur</li>
-            <li data-icon="beach">Strand op wandelafstand</li>
-            <li data-icon="dog">Honden welkom (niet op zetels of bedden)</li>
-            <li data-icon="nosmoke">Volledig rookvrij</li>
+            ${A.building.map(([ico, text]) => `<li data-icon="${ico}">${text}</li>`).join("\n            ")}
           </ul>
         </div>
 
         <div class="block">
-          <span class="eyebrow">Wanneer kom je?</span>
+          <span class="eyebrow">${A.cal.eyebrow}</span>
           <div class="cal-head">
-            <h2>Beschikbaarheid</h2>
+            <h2>${A.cal.h2}</h2>
             <div class="cal-nav">
-              <button id="prev" aria-label="Vorige maand"></button>
-              <button id="next" aria-label="Volgende maand"></button>
+              <button id="prev" aria-label="${A.cal.prev}"></button>
+              <button id="next" aria-label="${A.cal.next}"></button>
             </div>
           </div>
           <div class="cal-months" id="months"></div>
           <div class="legend">
-            <span><i class="free-i"></i>Vrij</span>
-            <span><i class="busy-i"></i>Bezet</span>
-            <span><i class="sel-i"></i>Jouw keuze</span>
+            <span><i class="free-i"></i>${A.cal.free}</span>
+            <span><i class="busy-i"></i>${A.cal.busy}</span>
+            <span><i class="sel-i"></i>${A.cal.yours}</span>
           </div>
-          <p class="cal-note" id="updated">Klik op je aankomstdag en daarna op je vertrekdag.</p>
+          <p class="cal-note" id="updated">${A.cal.how}</p>
         </div>
       </div>
 
       <aside class="book" id="boeken">
-        <h3>Verblijf aanvragen</h3>
-        <p class="hint">Je betaalt nu niets. We bevestigen je aanvraag persoonlijk.</p>
+        <h3>${A.form.h3}</h3>
+        <p class="hint">${A.form.hint}</p>
         <form id="form" novalidate>
           <div class="dates">
-            <label>Aankomst<input type="date" id="arr" required></label>
-            <label>Vertrek<input type="date" id="dep" required></label>
+            <label>${U.c.finder.arr}<input type="date" id="arr" required></label>
+            <label>${U.c.finder.dep}<input type="date" id="dep" required></label>
           </div>
           <div class="guests">
-            <label>Volw.<input type="number" id="adults" min="1" value="2"></label>
-            <label>Kind.<input type="number" id="kids" min="0" value="0"></label>
-            <label>Hond<select id="dog"><option>Nee</option><option>Ja</option></select></label>
+            <label>${A.form.adults}<input type="number" id="adults" min="1" value="2"></label>
+            <label>${A.form.kids}<input type="number" id="kids" min="0" value="0"></label>
+            <label>${A.form.dog}<select id="dog"><option>${A.form.no}</option><option>${A.form.yes}</option></select></label>
           </div>
           <div class="nights" id="nights"></div>
-          <label for="name">Naam</label><input id="name" autocomplete="name" required>
-          <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
-          <label for="phone">Telefoon</label><input id="phone" type="tel" autocomplete="tel">
-          <label for="msg">Bericht (optioneel)</label><textarea id="msg"></textarea>
-          <button class="btn" type="submit">Aanvraag versturen <span data-icon="arrow"></span></button>
+          <label for="name">${A.form.name}</label><input id="name" autocomplete="name" required>
+          <label for="email">${A.form.email}</label><input id="email" type="email" autocomplete="email" required>
+          <label for="phone">${A.form.phone}</label><input id="phone" type="tel" autocomplete="tel">
+          <label for="msg">${A.form.msg}</label><textarea id="msg"></textarea>
+          <button class="btn" type="submit">${A.form.send} <span data-icon="arrow"></span></button>
           <p class="form-msg" id="formMsg"></p>
         </form>
       </aside>
@@ -99,7 +97,7 @@ const PAGE = (ctx) => `
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow ${ctx.S.key === "summer" ? "" : "gold"}">${ctx.S.nl} bij Seafox</span>
+          <span class="eyebrow ${ctx.S.key === "summer" ? "" : "gold"}">${A.seasonAt(ctx.S.name)}</span>
           <h2>${ctx.t("section").h2 ?? ctx.S.page.h1}</h2>
         </div>
         <div class="chips" style="gap:12px">
@@ -115,8 +113,8 @@ const PAGE = (ctx) => `
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Ook in hetzelfde gebouw</span>
-          <h2>De andere <em>appartementen</em>.</h2>
+          <span class="eyebrow">${A.others[0]}</span>
+          <h2>${A.others[1]}</h2>
         </div>
       </div>
       <div class="rooms" id="others"></div>
@@ -126,9 +124,9 @@ const PAGE = (ctx) => `
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <img id="lb-img" alt="">
     <div class="lb-cap" id="lb-cap"></div>
-    <button class="x" id="lb-x" aria-label="Sluiten"></button>
-    <button class="prev" id="lb-prev" aria-label="Vorige foto"></button>
-    <button class="next" id="lb-next" aria-label="Volgende foto"></button>
+    <button class="x" id="lb-x" aria-label="${U.c.lb.close}"></button>
+    <button class="prev" id="lb-prev" aria-label="${U.c.lb.prev}"></button>
+    <button class="next" id="lb-next" aria-label="${U.c.lb.next}"></button>
   </div>
 
   `;
@@ -142,30 +140,30 @@ const apt = apartments.find((a) => a.id === params.get("id")) ?? apartments[0];
 const CONTACT_EMAIL = site.email ?? "info@seafox.be";
 
 // ---------- Inhoud ----------
-document.title = `${apt.name} · ${apt.subtitle} | Seafox ${S.edition}`;
+setMeta(`${apt.name} · ${apt.subtitle} | Seafox ${S.edition}`);
 document.getElementById("title").textContent = `${apt.name} · ${apt.floor}`;
 document.getElementById("subtitle").textContent = apt.subtitle;
 document.getElementById("summary").textContent = apt.summary;
 document.getElementById("chips").innerHTML = `
-  <span class="chip star">${icon("star")}${apt.rating} op Airbnb</span>
-  ${pret ? `<a class="chip gold" href="seizoen.html">${icon("skate")}Schaatsbaan voor de deur tot ${longDate(site.winter.until)}</a>` : S.chip ? `<a class="chip gold" href="seizoen.html">${icon(S.chip[0])}${S.chip[1]}</a>` : ""}
-  <a class="btn sm" href="#boeken">Bekijk beschikbaarheid ${icon("arrow")}</a>`;
+  <span class="chip star">${icon("star")}${apt.rating}</span>
+  ${pret ? `<a class="chip gold" href="seizoen.html">${icon("skate")}${A.rinkUntil(longDate(site.winter.until))}</a>` : S.chip ? `<a class="chip gold" href="seizoen.html">${icon(S.chip[0])}${S.chip[1]}</a>` : ""}
+  <a class="btn sm" href="#boeken">${A.viewAvail} ${icon("arrow")}</a>`;
 document.getElementById("specs").innerHTML = [
-  ["users", `${apt.guests} gasten`, "maximaal"],
-  ["bed", `${apt.bedrooms} slaapkamer${apt.bedrooms > 1 ? "s" : ""}`, apt.beds],
-  ["bath", "Badkamer", apt.bathrooms.replace(/^1 badkamer en /, "plus ")],
-  ["lift", apt.floor, "met lift"],
+  ["users", U.c.guests(apt.guests), A.max],
+  ["bed", U.c.bedrooms(apt.bedrooms), apt.beds],
+  ["bath", A.bathroom, apt.bathShort],
+  ["lift", apt.floor, A.withLift],
 ].map(([i, b, s]) => `<li>${icon(i)}<b>${b}</b><span>${s}</span></li>`).join("");
-document.getElementById("features").innerHTML = apt.features.map((f) => `<li>${icon(featureIcon(f))}${f}</li>`).join("");
+document.getElementById("features").innerHTML = apt.features.map((f, i) => `<li>${icon(apt.featureIcons[i])}${f}</li>`).join("");
 document.getElementById("adults").max = apt.guests;
 
 document.getElementById("others").innerHTML = apartments.filter((a) => a.id !== apt.id).map((a) => `
   <a class="room" href="appartement.html?id=${a.id}">
-    <div class="pic">${cover(a)}<span class="no">${a.name}</span><span class="rate">${icon("star")}${a.rating.split(" uit")[0]}</span></div>
+    <div class="pic">${cover(a)}<span class="no">${a.name}</span><span class="rate">${icon("star")}${a.score}</span></div>
     <div class="body">
       <h3><small>${a.floor}</small>${a.subtitle}</h3>
-      <div class="chips"><span class="chip">${icon("users")}${a.guests} gasten</span><span class="chip">${icon("bed")}${a.bedrooms} slaapkamer${a.bedrooms > 1 ? "s" : ""}</span></div>
-      <div class="foot"><span class="link">Bekijk en boek ${icon("arrow")}</span></div>
+      <div class="chips"><span class="chip">${icon("users")}${U.c.guests(a.guests)}</span><span class="chip">${icon("bed")}${U.c.bedrooms(a.bedrooms)}</span></div>
+      <div class="foot"><span class="link">${U.c.viewBook} ${icon("arrow")}</span></div>
     </div>
   </a>`).join("");
 
@@ -176,8 +174,8 @@ if (!photos.length) {
   mosaic.classList.add("single");
   mosaic.innerHTML = `<button type="button" style="cursor:default"><img src="${asset(`assets/illustrations/${apt.id}.svg`)}" alt="${apt.name}"></button>`;
 } else {
-  mosaic.innerHTML = photos.map((p, i) => `<button type="button" data-i="${i}" ${i > 4 ? "hidden" : ""} aria-label="Foto ${i + 1}: ${p.label}"><img src="${i === 0 ? p.src : small(p.src)}" alt="${p.label}" ${i ? 'loading="lazy"' : ""}></button>`).join("") +
-    `<button type="button" class="all" data-i="0">${icon("grid")}Alle ${photos.length} foto's</button>`;
+  mosaic.innerHTML = photos.map((p, i) => `<button type="button" data-i="${i}" ${i > 4 ? "hidden" : ""} aria-label="${A.photoN(i + 1, p.label)}"><img src="${i === 0 ? p.src : small(p.src)}" alt="${p.label}" ${i ? 'loading="lazy"' : ""}></button>`).join("") +
+    `<button type="button" class="all" data-i="0">${icon("grid")}${A.allPhotos(photos.length)}</button>`;
   const lb = document.getElementById("lightbox");
   let cur = 0;
   const show = (i) => {
@@ -227,8 +225,8 @@ for (const b of availability.apartments?.[apt.id] ?? []) {
 const rangeFree = (a, b) => { for (let d = a; d < b; d = addDays(d, 1)) if (busy.has(d)) return false; return true; };
 
 if (availability.updated) {
-  const t = new Date(availability.updated).toLocaleString("nl-BE", { dateStyle: "medium", timeStyle: "short" });
-  document.getElementById("updated").textContent = `Klik op je aankomstdag en daarna op je vertrekdag. Laatst bijgewerkt: ${t}.`;
+  const t = new Date(availability.updated).toLocaleString(LOCALE, { dateStyle: "medium", timeStyle: "short" });
+  document.getElementById("updated").textContent = A.cal.howUpdated(t);
 }
 
 // ---------- Kalender ----------
@@ -241,10 +239,10 @@ depInput.min = today;
 
 function renderMonth(year, month) {
   const first = new Date(year, month, 1);
-  const label = first.toLocaleDateString("nl-BE", { month: "long", year: "numeric" });
+  const label = first.toLocaleDateString(LOCALE, { month: "long", year: "numeric" });
   const lead = (first.getDay() + 6) % 7; // maandag eerst
   const days = new Date(year, month + 1, 0).getDate();
-  let cells = ["ma", "di", "wo", "do", "vr", "za", "zo"].map((d) => `<div class="dow">${d}</div>`).join("");
+  let cells = A.cal.dow.map((d) => `<div class="dow">${d}</div>`).join("");
   cells += "<div></div>".repeat(lead);
   for (let i = 1; i <= days; i++) {
     const d = `${year}-${pad(month + 1)}-${pad(i)}`;
@@ -269,7 +267,7 @@ function render() {
   document.getElementById("prev").disabled = offset === 0;
   document.getElementById("next").disabled = offset >= 16;
   const n = arr && dep ? nights() : 0;
-  document.getElementById("nights").innerHTML = n > 0 ? `<span>${n} nacht${n > 1 ? "en" : ""}</span><span>${apt.name}</span>` : "";
+  document.getElementById("nights").innerHTML = n > 0 ? `<span>${U.c.nights(n)}</span><span>${apt.name}</span>` : "";
 }
 
 function setMsg(text, err = false) {
@@ -284,11 +282,11 @@ function pick(d) {
   if (d < today) return;
   // Een bezette dag kan nog wel je vertrekdag zijn (de volgende gast komt pas na je vertrek aan).
   if (!arr || dep || d <= arr) {
-    if (busy.has(d)) return setMsg("Die nacht is al bezet. Kies een andere aankomstdag.", true);
+    if (busy.has(d)) return setMsg(A.msg.nightTaken, true);
     arr = d; dep = null;
-    setMsg("Kies nu je vertrekdag.");
+    setMsg(A.msg.pickDeparture);
   } else {
-    if (!rangeFree(arr, d)) return setMsg("Er zit een bezette nacht in die periode. Kies een andere periode.", true);
+    if (!rangeFree(arr, d)) return setMsg(A.msg.rangeTaken, true);
     dep = d;
     setMsg("");
   }
@@ -314,7 +312,7 @@ if (params.get("dep")) { dep = params.get("dep"); depInput.value = dep; }
 if (arr) {
   const a = new Date(arr + "T12:00:00"), now = new Date();
   offset = Math.max(0, (a.getFullYear() - now.getFullYear()) * 12 + a.getMonth() - now.getMonth());
-  if (dep && !rangeFree(arr, dep)) setMsg("Let op: deze periode is (deels) bezet. Kies andere data in de kalender.", true);
+  if (dep && !rangeFree(arr, dep)) setMsg(A.msg.paramTaken, true);
 }
 render();
 
@@ -324,28 +322,19 @@ document.getElementById("form").addEventListener("submit", (e) => {
   e.preventDefault();
   const v = (k) => document.getElementById(k).value.trim();
   arr = v("arr"); dep = v("dep");
-  if (!arr || !dep || dep <= arr) return setMsg("Kies een geldige aankomst- en vertrekdatum.", true);
-  if (arr < today) return setMsg("De aankomstdatum ligt in het verleden.", true);
-  if (!rangeFree(arr, dep)) return setMsg("Deze periode is (deels) bezet. Kies andere data.", true);
+  if (!arr || !dep || dep <= arr) return setMsg(A.msg.invalidDates, true);
+  if (arr < today) return setMsg(A.msg.past, true);
+  if (!rangeFree(arr, dep)) return setMsg(A.msg.taken, true);
   const guests = Number(v("adults")) + Number(v("kids"));
-  if (guests > apt.guests) return setMsg(`${apt.name} is geschikt voor maximaal ${apt.guests} gasten.`, true);
-  if (!v("name") || !/^\S+@\S+\.\S+$/.test(v("email"))) return setMsg("Vul je naam en een geldig e-mailadres in.", true);
+  if (guests > apt.guests) return setMsg(A.msg.tooMany(apt.name, apt.guests), true);
+  if (!v("name") || !/^\S+@\S+\.\S+$/.test(v("email"))) return setMsg(A.msg.nameEmail, true);
 
-  const fmt = (s) => new Date(s + "T12:00:00").toLocaleDateString("nl-BE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const body = [
-    `Appartement: ${apt.name} (${apt.subtitle})`,
-    `Aankomst: ${fmt(arr)}`,
-    `Vertrek: ${fmt(dep)} (${nights()} nachten)`,
-    `Volwassenen: ${v("adults")}, kinderen: ${v("kids")}`,
-    `Hond: ${v("dog")}`,
-    "",
-    `Naam: ${v("name")}`,
-    `E-mail: ${v("email")}`,
-    `Telefoon: ${v("phone") || "-"}`,
-    "",
-    v("msg"),
-  ].join("\n");
-  const subject = `Aanvraag ${apt.name}: ${arr} tot ${dep}`;
+  const fmt = (s) => new Date(s + "T12:00:00").toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const body = A.mail.body({
+    apt: `${apt.name} (${apt.subtitle})`, arr: fmt(arr), dep: fmt(dep), nights: nights(),
+    adults: v("adults"), kids: v("kids"), dog: v("dog"), name: v("name"), email: v("email"), phone: v("phone") || "-", msg: v("msg"),
+  }).join("\n");
+  const subject = A.mail.subject(apt.name, arr, dep);
   location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  setMsg("Je e-mailprogramma opent met je aanvraag. Verstuur die e-mail om af te ronden.");
+  setMsg(A.msg.sent);
 });

@@ -1,10 +1,10 @@
 # Seafox Blankenberge: website
 
-Website voor seafox.be met de drie appartementen (207, 301, 303), beschikbaarheid gesynchroniseerd met Airbnb en een aanvraagformulier.
+Website voor seafox.be met de drie appartementen (207, 301, 303), beschikbaarheid gesynchroniseerd met Airbnb en een aanvraagformulier. De site bestaat in vier talen: Nederlands, Frans, Engels en Duits.
 
 ## Hoe het werkt
 
-- **Inhoud** van de appartementen staat in `data/apartments.json`. De andere teksten staan in de pagina's zelf.
+- **Inhoud** van de appartementen staat in `data/apartments.json`. De andere teksten staan per taal in `assets/i18n/` (zie "Vier talen" hieronder).
 - **Beschikbaarheid uit Airbnb:** elk kwartier haalt GitHub (de workflow in `.github/workflows/sync-calendars.yml`) de Airbnb-agenda van elk appartement op en zet de bezette nachten in `data/availability.json`. De site toont die als bezet.
 - **Directe boekingen naar Airbnb:** een boeking die je rechtstreeks krijgt, geef je in met een formulier op GitHub: Actions > "Rechtstreekse boeking toevoegen of verwijderen" > Run workflow. Kies het appartement en typ de dag van aankomst en de dag van vertrek (bijvoorbeeld 12-07-2027). Het formulier weigert een periode die al bezet is, zet de boeking in `data/direct-bookings.json` en werkt meteen de website en `ical/207.ics` (of 301, 303) bij. Airbnb leest die link en blokkeert de data ook, ten laatste na ongeveer drie uur. Zet nergens namen of gegevens van gasten: deze repo is openbaar.
 - **Aanvragen:** het formulier opent een ingevulde e-mail naar het adres uit `data/site.json`. Er zijn geen online betalingen.
@@ -16,9 +16,23 @@ Website voor seafox.be met de drie appartementen (207, 301, 303), beschikbaarhei
 - In elke map staan dezelfde zes pagina's: `index.html` (start), `appartement.html` (foto's, kalender en aanvraagformulier), `sfeer.html` (sfeerbeelden van Blankenberge in dat seizoen en wat er dan te doen is), `seizoen.html` (vaste momenten en de vrije nachten), `omgeving.html` en `praktisch.html` (veelgestelde vragen).
 - Wie een seizoen kiest, blijft in dat seizoen: het menu, de appartementpagina's en de foto's horen er allemaal bij. Via het seizoenslabel naast het logo kies je een ander seizoen.
 
-Die pagina's in de mappen zijn dunne omhulsels. De inhoud staat één keer, in `assets/pages/` (één bestand per soort pagina), en de teksten en beelden per seizoen staan in `assets/seasons.js`. Een tekst van de lente aanpassen doe je dus in `assets/seasons.js`. De kop en de voet komen uit `assets/site.js`. Komt er ooit een pagina of seizoen bij, dan maakt `node scripts/make-season-pages.mjs` de omhulsels opnieuw aan.
+Die pagina's in de mappen zijn dunne omhulsels. De inhoud staat één keer, in `assets/pages/` (één bestand per soort pagina), en de teksten en beelden per seizoen staan in `assets/i18n/nl/seasons.js` (en in dezelfde map voor de andere talen). Een tekst van de lente aanpassen doe je dus daar. De kop en de voet komen uit `assets/site.js`. Komt er ooit een pagina of seizoen bij, dan maakt `node scripts/make-season-pages.mjs` de omhulsels opnieuw aan.
 
 Oude adressen zoals `appartement.html` in de hoofdmap sturen vanzelf door naar de editie van het seizoen dat nu loopt.
+
+## Vier talen
+
+De site kiest zelf de taal van de bezoeker: Nederlands, Frans, Engels of Duits, volgens de taal van de browser. Wie een andere taal heeft ingesteld, krijgt Engels. Rechtsboven op elke pagina (en ook onderaan de pagina's van de seizoenen) staat een kleine taalkeuze om zelf te wisselen; die keuze wordt onthouden. Een link met `?lang=fr` (of `nl`, `en`, `de`) opent de site meteen in die taal, handig om door te sturen.
+
+De teksten staan per taal in `assets/i18n/<taal>/`, met in elke map drie bestanden:
+
+- `ui.js`: de vaste teksten van de pagina's (menu, knoppen, veelgestelde vragen, formulier, meldingen).
+- `seasons.js`: de teksten per seizoen.
+- `data.js`: de vertaling van wat in de gegevensbestanden in het Nederlands staat (de appartementen in `data/apartments.json`, de bijschriften van de foto's, het programma van Winterpret in `data/site.json`). Links staat de Nederlandse tekst, letterlijk zoals in het gegevensbestand, rechts de vertaling.
+
+Het Nederlands is de bron. Pas je een Nederlandse tekst aan, pas dan ook de drie andere talen aan. Verander je een tekst in een gegevensbestand (bijvoorbeeld een bijschrift of een nieuw onderdeel van Winterpret), zet dan de nieuwe Nederlandse tekst met zijn vertaling in `data.js` van elke taal. Vergeet je dat, dan blijft die ene tekst gewoon in het Nederlands staan; de site blijft werken.
+
+Controleren of alles volledig is doe je met `node scripts/check-translations.mjs`. Dat toont per taal wat ontbreekt of afwijkt.
 
 ## Ontwerp en foto's
 
@@ -26,7 +40,7 @@ De huisstijl (kleuren en lettertypes) staat bovenaan in `assets/style.css`. De i
 
 **Foto's** komen uit je eigen Airbnb-advertenties. De lijst staat in `data/photo-sources.json`: per appartement de foto's in de volgorde van de website, elk met een bijschrift (`label`) en de link naar de foto (`url`). De eerste foto is de hoofdfoto. Pas je dat bestand aan, dan haalt GitHub (de workflow "Foto's ophalen van Airbnb") de foto's opnieuw op en zet ze in `assets/photos/`. Je kan die workflow ook met de hand starten onder Actions.
 
-**Sfeerbeelden per seizoen** zijn foto's van Blankenberge van Wikimedia Commons, gedeeld onder een vrije licentie. De keuze staat in `data/sfeer-sources.json`: per foto de titel op Commons, het seizoen, een bijschrift (`label`), een thema (`tag`) en eventueel `hero` (wisselt bovenaan de fotopagina), `strip` (staat in de strook op de startpagina), `name` (hoort bij een activiteit in `assets/seasons.js`) of `place` (hoort bij een kaart op de pagina Omgeving). Pas je dat bestand aan, dan haalt de workflow "Sfeerbeelden ophalen van Wikimedia Commons" de foto's op naar `assets/photos/sfeer/` en schrijft hij `assets/photos/sfeer.json`, met de naam van de fotograaf en de licentie. Die bronvermelding staat onderaan elke fotopagina en is verplicht; haal ze niet weg.
+**Sfeerbeelden per seizoen** zijn foto's van Blankenberge van Wikimedia Commons, gedeeld onder een vrije licentie. De keuze staat in `data/sfeer-sources.json`: per foto de titel op Commons, het seizoen, een bijschrift (`label`), een thema (`tag`) en eventueel `hero` (wisselt bovenaan de fotopagina), `strip` (staat in de strook op de startpagina), `name` (hoort bij een activiteit in `assets/i18n/nl/seasons.js`) of `place` (hoort bij een kaart op de pagina Omgeving). Pas je dat bestand aan, dan haalt de workflow "Sfeerbeelden ophalen van Wikimedia Commons" de foto's op naar `assets/photos/sfeer/` en schrijft hij `assets/photos/sfeer.json`, met de naam van de fotograaf en de licentie. Die bronvermelding staat onderaan elke fotopagina en is verplicht; haal ze niet weg.
 
 **Het zwembad.** De twee foto's van het dakzwembad komen ook uit de Airbnb-advertenties en staan in `data/photo-sources.json` onder `general` als `zwembad` (het blok "Het dakzwembad" op de startpagina van elk seizoen) en `zwembad-ligbedden` (het blok "In het gebouw" op de pagina van elk appartement). Een eigen foto gebruiken kan ook: zet ze als `assets/photos/algemeen/zwembad.jpg` (met een kleine versie `zwembad-s.jpg`) en laat bij die regel de `url` weg.
 

@@ -1,5 +1,6 @@
 // Maakt de pagina's van de vier seizoensedities aan: spring/, summer/, autumn/ en winter/.
-// Elke pagina is een dun omhulsel; de inhoud komt uit assets/pages/*.js en assets/seasons.js.
+// Elke pagina is een dun omhulsel; de inhoud komt uit assets/pages/*.js en de teksten uit assets/i18n/<taal>/.
+// De titel en beschrijving hieronder zijn de Nederlandse basis; de pagina zet ze daarna in de taal van de bezoeker.
 // Alleen opnieuw uitvoeren als er een pagina of een seizoen bijkomt:  node scripts/make-season-pages.mjs
 import { mkdir, writeFile } from "node:fs/promises";
 
@@ -39,7 +40,7 @@ for (const [key, s] of Object.entries(seasons)) {
 <body>
   <header id="site-header"></header>
   <footer id="site-footer"></footer>
-  <noscript><p style="padding:120px 28px">Deze website heeft JavaScript nodig. Mail ons gerust op info@seafox.be.</p></noscript>
+  <noscript><p style="padding:120px 28px">Deze website heeft JavaScript nodig. Ce site a besoin de JavaScript. This website needs JavaScript. Diese Website benötigt JavaScript. info@seafox.be</p></noscript>
   <script type="module" src="../assets/pages/${module}.js"></script>
 </body>
 </html>

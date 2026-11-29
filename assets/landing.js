@@ -1,7 +1,8 @@
 // De centrale pagina: vier seizoenen in één kustbeeld. Wijs een seizoen aan en de baan schuift open.
 // Hier kies je alleen het seizoen; alle verdere links staan in de editie van dat seizoen.
-import { ORDER } from "./seasons.js";
+import { ORDER, SEASONS } from "./seasons.js";
 import { loadSite, seasonNow } from "./site.js";
+import { U, setMeta, langSwitch, wireLangSwitch } from "./i18n.js";
 
 const pano = document.getElementById("pano");
 const panels = ORDER.map((k) => pano.querySelector(`.panel[data-season="${k}"]`));
@@ -9,6 +10,25 @@ const wide = matchMedia("(min-width: 861px)");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ---------- De teksten in de taal van de bezoeker ----------
+// In index.html staan ze in het Nederlands; hier komen ze in de gekozen taal, nog voor het beeld opkomt.
+const L = U.landing;
+setMeta(L.title, L.desc);
+document.querySelector("#intro .eyebrow").textContent = L.eyebrow;
+document.querySelector("#intro h1").innerHTML = L.h1;
+panels.forEach((p, i) => {
+  const S = SEASONS[ORDER[i]];
+  p.setAttribute("aria-label", L.panelAria(S.edition, S.name));
+  p.querySelector(".now").lastChild.textContent = L.now;
+  p.querySelector("b").textContent = S.name;
+  p.querySelector(".months").textContent = S.months;
+});
+// Lange seizoensnamen (Printemps, Frühling) krijgen een iets kleinere letter, zodat ze in hun baan passen.
+pano.classList.toggle("long-names", ORDER.some((k) => SEASONS[k].name.length > 7));
+document.getElementById("lang-slot").outerHTML = langSwitch();
+wireLangSwitch();
+document.documentElement.classList.remove("vertalen");
 
 // ---------- Welk seizoen loopt nu? ----------
 const now = seasonNow(await loadSite());
