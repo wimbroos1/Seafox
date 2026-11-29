@@ -1,6 +1,6 @@
 // Gedeelde stukjes voor alle pagina's: iconen, kop en voet, foto's, de vier seizoenen en animaties.
 import { ORDER, SEASONS, pick } from "./seasons.js";
-import { U, DATA, LOCALE, num, langSwitch, wireLangSwitch } from "./i18n.js";
+import { U, DATA, LOCALE, num, setMeta, langSwitch, wireLangSwitch } from "./i18n.js";
 
 const P = {
   pool: '<path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 22c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8M8 13h8"/>',
@@ -427,10 +427,24 @@ export async function initSite(page, build) {
   ]);
   // De foto's komen uit de lijst die de foto-workflow bijhoudt.
   const withPath = (list) => (list ?? []).map((p) => ({ ...p, src: asset(p.src) }));
-  for (const a of apartments) a.photos = withPath(photos[a.id]);
+  for (const a of apartments) {
+    a.photos = withPath(photos[a.id]);
+    // Het icoon bij een kenmerk hangt af van de Nederlandse tekst; de vertaling komt er daarna over.
+    a.featureIcons = a.features.map(featureIcon);
+    Object.assign(a, DATA.apartments?.[a.id]);
+    a.bathShort ??= a.bathrooms.replace(/^1 badkamer en /, "plus ");
+    // De score staat in data/apartments.json als "4,69 uit 5 (83 reviews)"; hier komt ze in de gekozen taal.
+    const m = String(a.rating ?? "").match(/^(\d+)[,.](\d+) uit 5 \((\d+) reviews\)(.*)$/);
+    if (m) {
+      a.score = num(Number(`${m[1]}.${m[2]}`), m[2].length);
+      a.reviews = Number(m[3]);
+      a.rating = U.c.rating(a.score, a.reviews, /gastenfavoriet/i.test(m[4]));
+    } else a.score = a.rating;
+  }
   const season = SEASON ?? seasonNow(site);
   const S = SEASONS[season];
   const pret = season === "winter" && pretActive(site);
+  setMeta(null, S.desc);
   const root = document.documentElement;
   root.classList.add(season);
   root.classList.toggle("pret", pret);

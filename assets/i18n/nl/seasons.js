@@ -9,6 +9,8 @@ export const SEASONS = {
   // ---------------------------------------------------------------- lente
   spring: {
     key: "spring", name: "Lente", edition: "Spring", when: "deze lente", inThe: "in de lente", months: "maart · april · mei",
+    // Beschrijving voor zoekmachines.
+    desc: "Lente aan zee: drie lichte appartementen in het centrum van Blankenberge, boven het station en vlak bij het strand. Vanaf april is het dakzwembad open.",
     tagline: "Vliegers boven het strand, bloeiende duinen en een dak dat weer opengaat.",
     scene: "kust-spring.svg", sceneAlt: "Illustratie van het strand van Blankenberge op een lenteochtend, met vliegers en bloeiende duinen",
     garland: "flags", particles: "petals",
@@ -85,6 +87,8 @@ export const SEASONS = {
   // ---------------------------------------------------------------- zomer
   summer: {
     key: "summer", name: "Zomer", edition: "Summer", when: "deze zomer", inThe: "in de zomer", months: "juni · juli · augustus",
+    // Beschrijving voor zoekmachines.
+    desc: "Drie vakantieappartementen in het centrum van Blankenberge, boven het station en vlak bij het strand, met een verwarmd zwembad op het dak. Boek rechtstreeks.",
     tagline: "Strandcabines, lange avonden en baantjes trekken op het dak.",
     scene: "kust-summer.svg", sceneAlt: "Illustratie van het strand van Blankenberge op een zomerdag, met strandcabines en parasols",
     garland: null, particles: null,
@@ -155,6 +159,8 @@ export const SEASONS = {
   // ---------------------------------------------------------------- herfst
   autumn: {
     key: "autumn", name: "Herfst", edition: "Autumn", when: "deze herfst", inThe: "in de herfst", months: "september · oktober · november",
+    // Beschrijving voor zoekmachines.
+    desc: "Herfst aan zee: drie warme appartementen in het centrum van Blankenberge, boven het station en vlak bij het strand. Uitwaaien bij zonsondergang en warm thuiskomen.",
     tagline: "Uitwaaien bij zonsondergang, een leeg strand en warm thuiskomen.",
     scene: "kust-autumn.svg", sceneAlt: "Illustratie van het strand van Blankenberge bij zonsondergang in de herfst, met een wandelaar en een hond",
     garland: "warm", particles: "leaves",
@@ -232,6 +238,8 @@ export const SEASONS = {
   // "pret" zijn de teksten zolang Winterpret op het plein staat; daarbuiten gelden de gewone winterteksten.
   winter: {
     key: "winter", name: "Winter", edition: "Winter", when: "deze winter", inThe: "in de winter", months: "december · januari · februari",
+    // Beschrijving voor zoekmachines.
+    desc: "Winter aan zee: drie warme appartementen in het centrum van Blankenberge, boven het station en vlak bij het strand. Boek rechtstreeks.",
     tagline: "Lichtjes op de pier, een leeg strand en warm thuiskomen.",
     taglinePret: "Schaatsbaan en kerstmarkt op het plein voor de deur.",
     scene: "kust-winter.svg", sceneAlt: "Illustratie van het strand van Blankenberge in de sneeuw bij maanlicht, met lichtjes op de pier",
