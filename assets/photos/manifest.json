@@ -167,6 +167,16 @@
       "src": "assets/photos/algemeen/blankenberge-avond.jpg",
       "label": "Blankenberge bij avond",
       "name": "blankenberge-avond"
+    },
+    {
+      "src": "assets/photos/algemeen/zwembad.jpg",
+      "label": "Het verwarmde zwembad op het dak van het gebouw",
+      "name": "zwembad"
+    },
+    {
+      "src": "assets/photos/algemeen/zwembad-ligbedden.jpg",
+      "label": "Ligbedden aan het zwembad op het dak",
+      "name": "zwembad-ligbedden"
     }
   ]
 }
