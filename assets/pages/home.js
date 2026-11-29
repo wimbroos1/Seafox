@@ -72,8 +72,8 @@ const { site, apartments, season, S, pret, t } = await initSite("home", (ctx) =>
   const pool = `
   <section class="pool" id="zwembad">
     <div class="wrap">
-      <div class="pool-card reveal ${poolPhoto ? "photo" : ""}" role="img" aria-label="${poolPhoto ? poolPhoto.label : "Illustratie van het zwembad op het dak bij zonsondergang"}"${poolPhoto ? ` style="background-image:url('${poolPhoto.src}')"` : ""}>
-        ${poolPhoto ? "" : `<span class="sketch">Sfeerbeeld</span>`}
+      <div class="pool-card reveal ${poolPhoto ? "photo" : ""}"${poolPhoto ? "" : ' role="img" aria-label="Illustratie van het zwembad op het dak bij zonsondergang"'}>
+        ${poolPhoto ? `<img class="pool-pic" src="${poolPhoto.src}" alt="${poolPhoto.label}" loading="lazy">` : `<span class="sketch">Sfeerbeeld</span>`}
         <div class="text">
           <span class="eyebrow">Het dakzwembad</span>
           <h2>${S.pool.h2}</h2>

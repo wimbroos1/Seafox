@@ -3,6 +3,12 @@ import { icon, featureIcon, cover, small, asset, initSite, longDate, stripHTML, 
 
 const MONTHS_SHOWN = 2;
 
+// De echte foto van het dakzwembad, als die er is (zie data/photo-sources.json onder "general").
+const poolFigure = ({ general }) => {
+  const p = general.find((x) => x.name === "zwembad-ligbedden") ?? general.find((x) => x.name === "zwembad");
+  return p ? `<figure class="pool-fig"><img src="${p.src}" alt="${p.label}" loading="lazy"><figcaption class="cap">Het dakzwembad, open van april tot oktober</figcaption></figure>` : "";
+};
+
 // Ook hier blijft het gekozen seizoen zichtbaar: het kustbeeld achter de titel en verderop de sfeer van dat seizoen.
 const PAGE = (ctx) => `
   <section class="apt-top" data-lights>
@@ -34,6 +40,7 @@ const PAGE = (ctx) => `
         <div class="block">
           <span class="eyebrow">In het gebouw</span>
           <h2>Zwembad, strand en station</h2>
+          ${poolFigure(ctx)}
           <ul class="features">
             <li data-icon="pool">Verwarmd dakzwembad (april tot oktober)</li>
             <li data-icon="key">Self check-in met digitale sleutel</li>

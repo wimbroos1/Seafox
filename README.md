@@ -28,7 +28,7 @@ De huisstijl (kleuren en lettertypes) staat bovenaan in `assets/style.css`. De i
 
 **Sfeerbeelden per seizoen** zijn foto's van Blankenberge van Wikimedia Commons, gedeeld onder een vrije licentie. De keuze staat in `data/sfeer-sources.json`: per foto de titel op Commons, het seizoen, een bijschrift (`label`), een thema (`tag`) en eventueel `hero` (wisselt bovenaan de fotopagina), `strip` (staat in de strook op de startpagina), `name` (hoort bij een activiteit in `assets/seasons.js`) of `place` (hoort bij een kaart op de pagina Omgeving). Pas je dat bestand aan, dan haalt de workflow "Sfeerbeelden ophalen van Wikimedia Commons" de foto's op naar `assets/photos/sfeer/` en schrijft hij `assets/photos/sfeer.json`, met de naam van de fotograaf en de licentie. Die bronvermelding staat onderaan elke fotopagina en is verplicht; haal ze niet weg.
 
-Er staat nog geen echte foto van het zwembad op de site. Zet er een neer als `assets/photos/algemeen/zwembad.jpg` (met een kleine versie `zwembad-s.jpg`) en voeg in `data/photo-sources.json` onder `general` een regel `{ "name": "zwembad", "label": "Het zwembad op het dak" }` toe, zonder `url`. Dan vervangt de foto vanzelf de illustratie op de startpagina van elk seizoen en verdwijnt het label "Sfeerbeeld".
+**Het zwembad.** De twee foto's van het dakzwembad komen ook uit de Airbnb-advertenties en staan in `data/photo-sources.json` onder `general` als `zwembad` (het blok "Het dakzwembad" op de startpagina van elk seizoen) en `zwembad-ligbedden` (het blok "In het gebouw" op de pagina van elk appartement). Een eigen foto gebruiken kan ook: zet ze als `assets/photos/algemeen/zwembad.jpg` (met een kleine versie `zwembad-s.jpg`) en laat bij die regel de `url` weg.
 
 ## De vier seizoenen
 
