@@ -205,6 +205,11 @@ a.chip.gold:hover { background: color-mix(in srgb, var(--gold) 20%, transparent)
 .pool-card .text { position: relative; padding: 56px; max-width: 620px; display: grid; gap: 22px; }
 .pool-card .eyebrow { margin: 0; }
 .pool-card .lead { color: #c9dbe3; }
+/* Met een echte foto: tekst links op een rustig vlak, de foto rechts in volle kleur. */
+.pool-card.photo { background: #0c2736; }
+.pool-card.photo .pool-pic { position: absolute; inset: 0 0 0 36%; width: 64%; height: 100%; object-fit: cover; object-position: 62% 72%; }
+.pool-card.photo::before { z-index: 1; background: linear-gradient(90deg, #0c2736 36%, rgba(12, 39, 54, .78) 45%, rgba(12, 39, 54, 0) 64%); }
+.pool-card.photo .text { z-index: 2; max-width: 560px; }
 .sketch { position: absolute; right: 18px; top: 18px; z-index: 1; padding: 7px 12px; border-radius: 999px; font: 600 12px/1 var(--body); color: #c9dbe3; background: rgba(8, 30, 43, .6); border: 1px solid var(--line-2); }
 
 /* ---------- Ligging ---------- */
@@ -385,6 +390,8 @@ details a { color: var(--aqua); font-weight: 700; }
 .specs-big .ico { color: var(--aqua); margin-bottom: 14px; width: 24px; height: 24px; }
 .specs-big b { display: block; font-weight: 700; line-height: 1.25; }
 .specs-big span { color: var(--muted); font-size: 13.5px; line-height: 1.35; display: block; margin-top: 4px; }
+.pool-fig { position: relative; margin: 0 0 14px; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 8; border: 1px solid var(--line-2); background: var(--card); }
+.pool-fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
 .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .features li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; font-size: 15.5px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
 .features .ico { color: var(--aqua); }
@@ -480,6 +487,11 @@ details a { color: var(--aqua); font-weight: 700; }
   .pool-card { min-height: 560px; }
   .pool-card::before { background: linear-gradient(0deg, rgba(8, 30, 43, .95) 30%, rgba(8, 30, 43, .3) 75%, transparent); }
   .pool-card .text { padding: 30px 26px 34px; }
+  .pool-card.photo { flex-direction: column; align-items: stretch; min-height: 0; }
+  .pool-card.photo .pool-pic { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 3 / 2; object-position: 50% 70%; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .pool-card.photo::before { display: none; }
+  .pool-card.photo .text { max-width: none; padding-top: 6px; }
+  .pool-fig { aspect-ratio: 3 / 2; border-radius: 18px; }
   .cta-card { padding: 60px 26px; }
   .page-hero { padding: 130px 0 40px; }
   .page-hero.solo .wrap { margin-left: auto; }
