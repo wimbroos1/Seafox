@@ -725,3 +725,29 @@ a.doe.pic > div b::after { content: " →"; color: var(--season, var(--aqua)); }
 @media (max-width: 900px) {
   .strip .more { grid-column: span 2; aspect-ratio: 16 / 5; }
 }
+
+/* ---------- Taalkeuze (in de kop, in de voet en op de centrale pagina) ---------- */
+.lang { position: relative; flex: none; }
+.hdr .nav { margin-left: auto; }
+.hdr .lang { margin-left: 22px; }
+.lang-btn { display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 9px 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .05); color: #fff; font: 700 12px/1 var(--body); letter-spacing: .12em; cursor: pointer; transition: background .2s, border-color .2s; }
+.lang-btn:hover, .lang.open .lang-btn { background: rgba(255, 255, 255, .13); border-color: rgba(255, 255, 255, .34); }
+.lang-btn .ico { width: 13px; height: 13px; stroke-width: 2.4; transition: transform .25s; }
+.lang.open .lang-btn .ico { transform: rotate(180deg); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; min-width: 176px; margin: 0; padding: 6px; list-style: none; border-radius: 16px; border: 1px solid var(--line-2); background: rgba(8, 30, 43, .97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .75); opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity .2s, translate .2s, visibility .2s; }
+.lang.open .lang-menu { opacity: 1; visibility: visible; translate: 0 0; }
+.lang-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 11px; font: 600 14.5px/1.2 var(--body); letter-spacing: 0; text-transform: none; color: rgba(234, 243, 246, .82); }
+.lang-menu a b { width: 24px; font: 700 11px/1 var(--body); letter-spacing: .12em; color: var(--aqua); }
+.lang-menu a:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.lang-menu a[aria-current] { background: rgba(98, 214, 216, .13); color: #fff; }
+.lang.up .lang-menu { top: auto; bottom: calc(100% + 10px); translate: 0 6px; }
+.lang.up.open .lang-menu { translate: 0 0; }
+.ftr-legal .lang { margin-left: auto; }
+.l-hdr .lang-btn { background: rgba(8, 30, 43, .32); border-color: rgba(255, 255, 255, .34); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+@media (max-width: 900px) {
+  .hdr .lang { margin-left: auto; margin-right: 10px; }
+  .lang-btn { height: 44px; padding: 0 11px 0 16px; font-size: 12.5px; }
+  .ftr-legal .lang { margin-left: 0; }
+}
+
+.lang-menu li { margin: 0; padding: 0; }
