@@ -10,6 +10,8 @@ try {
     $uit['laatste_sync'] = instelling('laatste_sync');
     $uit['beheer_wachtwoord'] = cfg('beheer_wachtwoord_hash') ? 'ingesteld' : 'ONTBREEKT';
     $uit['mail'] = function_exists('mail') ? 'beschikbaar' : 'ONTBREEKT';
+    $uit['mail_via'] = (cfg('smtp')['wachtwoord'] ?? '') !== '' ? 'mailbox' : 'webserver';
+    $uit['mail_status'] = instelling('mail_status');
 } catch (Throwable $e) {
     $ok = false;
     $uit['fout'] = 'Database werkt niet: ' . $e->getMessage();
