@@ -148,10 +148,11 @@ export const UI = {
     },
     form: {
       h3: "Aufenthalt anfragen",
-      hint: "Sie zahlen jetzt nichts. Wir bestätigen Ihre Anfrage persönlich.",
+      hint: "Sie zahlen jetzt nichts. Sie erhalten zuerst ein Preisangebot per E-Mail.",
       adults: "Erw.", kids: "Kinder", dog: "Hund", no: "Nein", yes: "Ja",
       name: "Name", email: "E-Mail", phone: "Telefon", msg: "Nachricht (optional)",
       send: "Anfrage senden",
+      business: "Ich buche für ein Unternehmen und brauche eine Rechnung", company: "Firmenname", vat: "USt-IdNr.", address: "Rechnungsadresse",
     },
     msg: {
       nightTaken: "Diese Nacht ist bereits belegt. Wählen Sie einen anderen Anreisetag.",
@@ -165,8 +166,10 @@ export const UI = {
       nameEmail: "Geben Sie Ihren Namen und eine gültige E-Mail-Adresse ein.",
       sent: "Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Senden Sie diese E-Mail ab, um die Anfrage abzuschließen.",
       sending: "Ihre Anfrage wird gesendet …",
-      received: "Vielen Dank! Ihre Anfrage ist eingegangen. Sie erhalten sofort eine Eingangsbestätigung per E-Mail und danach unsere Bestätigung.",
+      received: "Vielen Dank! Ihre Anfrage ist eingegangen. Sie erhalten sofort eine Eingangsbestätigung per E-Mail und danach unser Preisangebot.",
       confirmed: "Vielen Dank! Ihr Aufenthalt ist bestätigt. Die Bestätigung finden Sie in Ihrem Postfach.",
+      offerSent: "Vielen Dank! Ihr Preisangebot ist in Ihrem Postfach. Nehmen Sie es über den Link in der E-Mail an, um zu buchen.",
+      company: "Geben Sie Firmenname und Adresse für die Rechnung ein.",
       tooManyRequests: "Sie haben bereits mehrere Anfragen gesendet. Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt.",
     },
     // De e-mail met de aanvraag: onderwerp en de regels van het bericht.
@@ -321,8 +324,8 @@ export const UI = {
         ["Wo ist der Eingang?", "Die Adresse lautet Koning Leopold III-plein 15, 8370 Blankenberge. Der Eingang des Gebäudes befindet sich neben dem Zeitungsladen. Die drei Apartments liegen im selben Gebäude und sind mit dem Aufzug erreichbar."],
       ] },
       { id: "boeken", icon: "calendar", title: "Buchen und bezahlen", items: [
-        ["Wie buche ich direkt?", "Wählen Sie ein Apartment, markieren Sie Ihre An- und Abreise im Kalender und senden Sie Ihre Anfrage ab. Wir sehen sie uns persönlich an und bestätigen so schnell wie möglich. Erst nach unserer Bestätigung ist Ihr Aufenthalt fest gebucht."],
-        ["Muss ich online bezahlen?", "Nein. Bei Ihrer Anfrage zahlen Sie nichts. Bei der Bestätigung vereinbaren wir mit Ihnen, wie die Zahlung abläuft."],
+        ["Wie buche ich direkt?", "Wählen Sie ein Apartment, markieren Sie Ihre An- und Abreise im Kalender und senden Sie Ihre Anfrage ab. Wir sehen sie uns persönlich an und senden Ihnen so schnell wie möglich ein Preisangebot. Sobald Sie es annehmen, ist Ihr Aufenthalt gebucht."],
+        ["Muss ich online bezahlen?", "Nein. Bei Ihrer Anfrage zahlen Sie nichts. Nach Annahme unseres Preisangebots zahlen Sie per Überweisung: 10 % Anzahlung, den Rest spätestens 2 Tage vor der Anreise. Buchen Sie für ein Unternehmen, erhalten Sie eine Rechnung."],
         ["Stimmt der Kalender auf der Website?", "Ja. Die Verfügbarkeit wird mehrmals pro Stunde mit unseren anderen Buchungskanälen abgeglichen. Bei jedem Kalender sehen Sie, wann er zuletzt aktualisiert wurde."],
       ] },
       { id: "appartement", icon: "bed", title: "Im Apartment", items: [

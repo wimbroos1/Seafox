@@ -148,10 +148,11 @@ export const UI = {
     },
     form: {
       h3: "Verblijf aanvragen",
-      hint: "Je betaalt nu niets. We bevestigen je aanvraag persoonlijk.",
+      hint: "Je betaalt nu niets. Je krijgt eerst een prijsvoorstel per e-mail.",
       adults: "Volw.", kids: "Kind.", dog: "Hond", no: "Nee", yes: "Ja",
       name: "Naam", email: "E-mail", phone: "Telefoon", msg: "Bericht (optioneel)",
       send: "Aanvraag versturen",
+      business: "Ik boek voor een bedrijf en wil een factuur", company: "Bedrijfsnaam", vat: "Btw-nummer", address: "Facturatieadres",
     },
     msg: {
       nightTaken: "Die nacht is al bezet. Kies een andere aankomstdag.",
@@ -165,8 +166,10 @@ export const UI = {
       nameEmail: "Vul je naam en een geldig e-mailadres in.",
       sent: "Je e-mailprogramma opent met je aanvraag. Verstuur die e-mail om af te ronden.",
       sending: "Je aanvraag wordt verstuurd…",
-      received: "Bedankt! Je aanvraag is goed ontvangen. Je krijgt meteen een ontvangstbewijs per e-mail en daarna onze bevestiging.",
+      received: "Bedankt! Je aanvraag is goed ontvangen. Je krijgt meteen een ontvangstbewijs per e-mail en daarna ons prijsvoorstel.",
       confirmed: "Bedankt! Je verblijf is bevestigd. De bevestiging staat in je mailbox.",
+      offerSent: "Bedankt! Je prijsvoorstel staat in je mailbox. Aanvaard het via de link in de mail om te boeken.",
+      company: "Vul de naam en het adres van het bedrijf in voor de factuur.",
       tooManyRequests: "Je hebt al enkele aanvragen verstuurd. Probeer het later opnieuw of mail ons rechtstreeks.",
     },
     // De e-mail met de aanvraag: onderwerp en de regels van het bericht.
@@ -321,8 +324,8 @@ export const UI = {
         ["Waar is de ingang?", "Het adres is Koning Leopold III-plein 15, 8370 Blankenberge. De ingang van het gebouw is naast de krantenwinkel. De drie appartementen liggen in hetzelfde gebouw en zijn bereikbaar met de lift."],
       ] },
       { id: "boeken", icon: "calendar", title: "Boeken en betalen", items: [
-        ["Hoe boek ik rechtstreeks?", "Kies een appartement, duid je aankomst en vertrek aan in de kalender en verstuur je aanvraag. Wij bekijken ze persoonlijk en bevestigen zo snel mogelijk. Pas na onze bevestiging ligt je verblijf vast."],
-        ["Moet ik online betalen?", "Nee. Je betaalt niets bij je aanvraag. Bij de bevestiging spreken we met jou af hoe de betaling verloopt."],
+        ["Hoe boek ik rechtstreeks?", "Kies een appartement, duid je aankomst en vertrek aan in de kalender en verstuur je aanvraag. Wij bekijken ze persoonlijk en sturen je zo snel mogelijk een prijsvoorstel. Zodra je dat aanvaardt, ligt je verblijf vast."],
+        ["Moet ik online betalen?", "Nee. Je betaalt niets bij je aanvraag. Na het aanvaarden van ons prijsvoorstel betaal je per overschrijving: 10% voorschot, de rest ten laatste 2 dagen voor je aankomst. Boek je voor een bedrijf, dan krijg je een factuur."],
         ["Klopt de kalender op de website?", "Ja. De beschikbaarheid wordt meerdere keren per uur gelijkgezet met onze andere boekingskanalen. Bij elke kalender zie je wanneer die het laatst is bijgewerkt."],
       ] },
       { id: "appartement", icon: "bed", title: "In het appartement", items: [

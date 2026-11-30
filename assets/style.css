@@ -443,6 +443,8 @@ details a { color: var(--aqua); font-weight: 700; }
 .nights:empty { display: none; }
 .nights span:first-child { color: var(--aqua); }
 .book .btn { width: 100%; margin-top: 22px; }
+.book label.zakelijk { display: flex; gap: 10px; align-items: center; margin: 18px 0 4px; font: 600 14px/1.35 var(--body); letter-spacing: 0; text-transform: none; color: var(--text, #fff); cursor: pointer; }
+.book label.zakelijk input { width: 18px; height: 18px; flex: none; padding: 0; accent-color: var(--aqua); }
 .form-msg { margin-top: 14px; font-size: 14.5px; color: var(--aqua); min-height: 1.4em; }
 .form-msg.err { color: #ff9c7d; }
 
