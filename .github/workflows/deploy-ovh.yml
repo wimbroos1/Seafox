@@ -84,6 +84,19 @@ jobs:
             lftp -u "$OVH_FTP_USER,$OVH_FTP_PASSWORD" -e "set net:max-retries 2; set net:timeout 20; set ftp:ssl-force true; set ftp:ssl-protect-data true; $CMDS" "ftp://$OVH_FTP_HOST"
           fi
 
+      - name: Controleren of de site op OVH werkt
+        if: steps.klaar.outputs.ja == 'ja'
+        env:
+          TEST_ADRES: ${{ vars.OVH_TEST_ADRES || 'http://slljnsj.cluster129.hosting.ovh.net' }}
+        run: |
+          sleep 5
+          echo "== status"; curl -sS --max-time 60 "$TEST_ADRES/api/status.php"; echo
+          echo "== beschikbaarheid"; curl -sS --max-time 60 "$TEST_ADRES/data/availability.json" | head -c 600; echo
+          echo "== agenda 303 voor Airbnb"; curl -sS --max-time 30 "$TEST_ADRES/ical/303.ics" | grep -c BEGIN:VEVENT || true
+          echo "== startpagina"; curl -sS --max-time 30 -o /dev/null -w "%{http_code}\n" "$TEST_ADRES/"
+          echo "== beheer"; curl -sS --max-time 30 -o /dev/null -w "%{http_code}\n" "$TEST_ADRES/beheer/"
+          curl -fsS --max-time 60 "$TEST_ADRES/api/status.php" | grep -q '"ok":true'
+
   aantikken:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
