@@ -10,6 +10,7 @@ declare(strict_types=1);
 const SEAFOX_PRIVE = __DIR__;
 date_default_timezone_set('Europe/Brussels');
 require __DIR__ . '/offerte.php';
+require __DIR__ . '/onfact.php';
 
 // ---------------------------------------------------------------- instellingen
 
@@ -29,6 +30,7 @@ function cfg(?string $key = null, mixed $default = null): mixed
             'data_dir' => SEAFOX_PRIVE . '/data',
             'db' => ['dsn' => '', 'user' => '', 'pass' => ''], // leeg: SQLite in data_dir
             'mail_test' => false,              // true: mails niet versturen maar in data/mail.log schrijven
+            'onfact' => ['sleutel' => '', 'uuid' => '', 'url' => 'https://api5.onfact.be/v1'], // koppeling met OnFact
         ];
     }
     return $key === null ? $cfg : ($cfg[$key] ?? $default);

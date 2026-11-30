@@ -35,6 +35,7 @@ function betaal_instellingen(): array
         'geldig_dagen' => 3,     // zo lang kan de gast een prijsvoorstel aanvaarden (en houden we de nachten vast)
         'airbnb_korting' => 20,  // zoveel procent onder de Airbnb-prijs
         'auto_offerte' => 'nee', // ja: elke aanvraag voor een vrije periode krijgt meteen de berekende prijs
+        'factuur_btw' => '',     // btw op facturen in OnFact: 'vrij' (niet btw-plichtig), '6' of '21'; leeg = nog niet gekozen
     ]);
 }
 
@@ -339,7 +340,7 @@ function mail_wim_aanvaard(array $a): void
         '',
     ];
     if (is_bedrijf($a)) {
-        array_push($lijnen, 'Dit is een ZAKELIJKE boeking: maak de factuur in OnFact.', '', 'Bedrijf: ' . $a['bedrijf'], 'Btw-nummer: ' . ($a['btw'] ?: '-'), "Adres:\n" . $a['adres'], 'E-mail: ' . $a['email'], '');
+        array_push($lijnen, 'Dit is een ZAKELIJKE boeking: maak de factuur in OnFact' . (onfact_ingesteld() ? ' met de knop in het beheer (link hieronder).' : '.'), '', 'Bedrijf: ' . $a['bedrijf'], 'Btw-nummer: ' . ($a['btw'] ?: '-'), "Adres:\n" . $a['adres'], 'E-mail: ' . $a['email'], '');
     } else {
         $plan = betaalplan($a);
         $lijnen[] = 'De gast kreeg de betaalinstructies met mededeling ' . ogm((int) $a['id']) . ':';

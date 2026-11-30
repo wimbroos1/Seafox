@@ -133,6 +133,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $melding = $ok('Opgeslagen.');
             }
             break;
+        case 'onfact':
+            if ($a && empty($a['factuur'])) {
+                try {
+                    $melding = $ok('Factuur ' . maak_onfact_factuur($a) . ' staat in OnFact. Kijk ze daar na en verstuur ze naar de klant.');
+                } catch (Throwable $e) {
+                    $melding = $fout('Niet gelukt: ' . $e->getMessage());
+                }
+            }
+            break;
         case 'factuur':
             if ($a) {
                 db()->prepare('UPDATE aanvragen SET factuur = ? WHERE id = ?')->execute([mb_substr($post('factuur'), 0, 100) ?: null, $a['id']]);
@@ -182,6 +191,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'voorschot_pct' => $getal('voorschot_pct', 0, 100), 'voorschot_dagen' => $getal('voorschot_dagen', 1, 30),
                 'saldo_dagen' => $getal('saldo_dagen', 0, 60), 'geldig_dagen' => $getal('geldig_dagen', 1, 14),
                 'airbnb_korting' => $getal('airbnb_korting', 0, 90),
+                'factuur_btw' => in_array($post('factuur_btw'), ['vrij', '6', '21'], true) ? $post('factuur_btw') : '',
             ]);
             zet_instelling('betaling', json_encode($b));
             $melding = $ok('Instellingen opgeslagen.');
@@ -269,9 +279,15 @@ if ($dossierId && ($a = aanvraag($dossierId))) {
     if (!empty($a['totaal']) && $a['status'] === 'bevestigd') {
         $html .= '<h2>Prijs</h2><div class="kaart">' . prijs_html($a) . '<p class="dim">Aanvaard op ' . $kort($a['aanvaard_op']) . '</p></div>';
         if (is_bedrijf($a)) {
-            $html .= '<h2>Factuur</h2><form method="post" class="kaart">' . $csrf . '<input type="hidden" name="actie" value="factuur"><input type="hidden" name="id" value="' . (int) $a['id'] . '">'
-                . '<p>Maak de factuur in OnFact voor <b>' . h($a['bedrijf']) . '</b>' . ($a['btw'] ? ' (btw ' . h($a['btw']) . ')' : '') . ', ' . h(euro((int) $a['totaal'])) . '.</p>'
-                . '<label>Factuurnummer in OnFact <input name="factuur" value="' . h((string) $a['factuur']) . '" maxlength="100"></label><button class="stil">Bewaren</button></form>';
+            $html .= '<h2>Factuur</h2><div class="kaart"><p>Voor <b>' . h($a['bedrijf']) . '</b>' . ($a['btw'] ? ' (btw ' . h($a['btw']) . ')' : '') . ', ' . h(euro((int) $a['totaal'])) . '.</p>';
+            if ($a['factuur']) {
+                $html .= '<p class="ok">Factuur ' . h($a['factuur']) . '</p>';
+            } elseif (onfact_ingesteld()) {
+                $html .= '<p class="dim">Maakt de factuur in OnFact met de gegevens en de prijs van deze boeking. Je verstuurt ze daarna zelf vanuit OnFact.</p>'
+                    . $knop('onfact', 'Factuur maken in OnFact', (int) $a['id']);
+            }
+            $html .= '<form method="post">' . $csrf . '<input type="hidden" name="actie" value="factuur"><input type="hidden" name="id" value="' . (int) $a['id'] . '">'
+                . '<label>' . ($a['factuur'] ? 'Factuurnummer' : 'Of zelf gemaakt? Factuurnummer') . ' <input name="factuur" value="' . h((string) $a['factuur']) . '" maxlength="100"></label><button class="stil">Bewaren</button></form></div>';
         } else {
             $plan = betaalplan($a);
             $html .= '<h2>Betaling</h2><div class="kaart"><p>Mededeling: <b>' . h(ogm((int) $a['id'])) . '</b></p>';
@@ -342,6 +358,10 @@ if ($scherm === 'instellingen') {
         . $in('saldo_dagen', 'Rest betalen ten laatste zoveel dagen voor aankomst', 'type="number" min="0" max="60"')
         . $in('geldig_dagen', 'Een prijsvoorstel blijft zoveel dagen geldig (zo lang houden we de nachten vast)', 'type="number" min="1" max="14"')
         . $in('airbnb_korting', 'Zoveel procent onder de Airbnb-prijs', 'type="number" min="0" max="90"')
+        . '<h2>Facturen in OnFact</h2><p class="dim">' . (onfact_ingesteld() ? '<span class="ok">OnFact is gekoppeld.</span>' : 'OnFact is nog niet gekoppeld (GitHub-secrets ONFACT_API_KEY en ONFACT_COMPANY_UUID).') . ' De prijzen zijn inclusief btw. Toeristenbelasting gaat altijd zonder btw op de factuur.</p>'
+        . '<label>Btw op je facturen<br><select name="factuur_btw">'
+        . implode('', array_map(fn($w, $t) => '<option value="' . $w . '"' . ($b['factuur_btw'] === $w ? ' selected' : '') . '>' . h($t) . '</option>', ['', 'vrij', '6', '21'], ['Nog niet gekozen', 'Geen btw (niet btw-plichtig of vrijgesteld)', '6%', '21%']))
+        . '</select></label><br>'
         . '<button>Opslaan</button></form>';
     pagina('Instellingen', $html);
 }

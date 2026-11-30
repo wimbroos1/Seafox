@@ -180,9 +180,23 @@ req('POST', "$B/aanbod/", http_build_query(['id' => $oid3, 't' => $ocode3, 'acti
 check('bedrijf krijgt geen rekeningnummer maar een factuur', str_contains($mails(), 'We will send you an invoice by email') && str_contains($mails(), 'maak de factuur in OnFact'), $mails());
 [$c, $o] = req('GET', "$B/beheer/", null, [], $jar);
 check('overzicht: factuur nog te maken', str_contains($o, 'factuur maken'), $o);
-[$c, $o] = $post(['actie' => 'factuur', 'id' => $oid3, 'factuur' => 'F2027-001'], "?dossier=$oid3");
+[$c, $o] = $post(['actie' => 'onfact', 'id' => $oid3], "?dossier=$oid3");
+check('OnFact: eerst btw-tarief kiezen', str_contains($o, 'Kies eerst bij Instellingen welk btw-tarief'), $o);
+$post($inst + ['iban' => 'BE68539007547034', 'factuur_btw' => '6'], '?p=instellingen');
+[$c, $o] = $post(['actie' => 'onfact', 'id' => $oid3], "?dossier=$oid3");
+check('OnFact: factuur gemaakt', str_contains($o, 'Factuur F2027-0001 staat in OnFact'), $o);
+$v = json_decode(explode("\n", trim((string) @file_get_contents("$T/onfact.log")))[0] ?? '', true) ?? [];
+$bd = $v['body'] ?? [];
+check('OnFact: sleutel, bedrijf en klant zoeken of aanmaken', ($v['sleutel'] ?? '') === 'sleutel-test' && ($v['uuid'] ?? '') === 'uuid-test' && ($v['acties'] ?? '') === 'FIND-OR-CREATE-CUSTOMER', json_encode($v));
+check('OnFact: adres opgesplitst', ($bd['customer_name'] ?? '') === 'Test BV' && ($bd['customer_street'] ?? '') === 'Kerkstraat' && ($bd['customer_streetnumber'] ?? '') === '1'
+    && ($bd['customer_citycode'] ?? '') === '8370' && ($bd['customer_city'] ?? '') === 'Blankenberge' && ($bd['customer_vat'] ?? '') === 'BE0123456789' && ($bd['country_id'] ?? '') === 'BEL', json_encode($bd));
+$prijzen = array_column($bd['invoice_lines'] ?? [], 'price');
+$btw = array_column($bd['invoice_lines'] ?? [], 'vat');
+check('OnFact: lijnen incl. btw, samen 525 euro, taks zonder btw', ($bd['vattype'] ?? '') === 'incl' && abs(array_sum($prijzen) - 525) < 0.001 && $btw === [6, 6, 6, 0], json_encode($bd['invoice_lines'] ?? []));
 [$c, $o] = req('GET', "$B/beheer/", null, [], $jar);
-check('factuurnummer bewaard', str_contains($o, 'factuur F2027-001'), $o);
+check('factuurnummer in het overzicht', str_contains($o, 'factuur F2027-0001'), $o);
+[$c, $o] = $post(['actie' => 'onfact', 'id' => $oid3], "?dossier=$oid3");
+check('OnFact: geen tweede factuur voor dezelfde boeking', substr_count(trim((string) file_get_contents("$T/onfact.log")), "\n") === 1, (string) file_get_contents("$T/onfact.log"));
 
 // Een voorstel dat verloopt
 [$c, $j] = aanvraag(['apt' => '303', 'arr' => '2027-11-05', 'dep' => '2027-11-07', 'lang' => 'de', 'adults' => 3, 'kids' => 1]);
