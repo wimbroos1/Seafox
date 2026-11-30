@@ -30,6 +30,7 @@ function cfg(?string $key = null, mixed $default = null): mixed
             'data_dir' => SEAFOX_PRIVE . '/data',
             'db' => ['dsn' => '', 'user' => '', 'pass' => ''], // leeg: SQLite in data_dir
             'mail_test' => false,              // true: mails niet versturen maar in data/mail.log schrijven
+            'smtp' => ['host' => 'ssl0.ovh.net', 'poort' => 465, 'gebruiker' => '', 'wachtwoord' => ''], // leeg wachtwoord: mail() van de webserver
             'onfact' => ['sleutel' => '', 'uuid' => '', 'url' => 'https://api5.onfact.be/v1'], // koppeling met OnFact
         ];
     }
@@ -568,7 +569,68 @@ function stuur_mail(string $aan, string $onderwerp, string $tekst, ?string $antw
         file_put_contents(data_dir() . '/mail.log', "AAN: $aan\nONDERWERP: $onderwerp\n" . implode("\n", $headers) . "\n\n$tekst\n-----\n", FILE_APPEND);
         return true;
     }
-    return mail($aan, mb_encode_mimeheader($onderwerp, 'UTF-8', 'Q'), $tekst, implode("\r\n", $headers), '-f' . $van);
+    $onderwerpQ = mb_encode_mimeheader($onderwerp, 'UTF-8', 'Q');
+    $smtp = cfg('smtp') + ['host' => 'ssl0.ovh.net', 'poort' => 465, 'gebruiker' => '', 'wachtwoord' => ''];
+    if ($smtp['wachtwoord'] !== '') {
+        $fout = smtp_stuur($smtp, $van, $aan, $onderwerpQ, $tekst, $headers);
+        if ($fout === null) {
+            zet_instelling('mail_status', 'ok via mailbox ' . nu());
+            return true;
+        }
+        // Lukt de mailbox niet, dan toch nog via de webserver, zodat er niets verloren gaat.
+        zet_instelling('mail_status', 'mailbox mislukt ' . nu() . ': ' . $fout);
+    }
+    return mail($aan, $onderwerpQ, $tekst, implode("\r\n", $headers), '-f' . $van);
+}
+
+// Versturen via de OVH-mailbox (SMTP met SSL), zodat de mail met de DKIM-handtekening van seafox.be vertrekt.
+// Geeft null terug als het lukt, anders een korte foutomschrijving (zonder wachtwoord).
+function smtp_stuur(array $smtp, string $van, string $aan, string $onderwerp, string $tekst, array $headers): ?string
+{
+    $s = @stream_socket_client(($smtp['schema'] ?? 'ssl') . '://' . $smtp['host'] . ':' . (int) $smtp['poort'], $nr, $msg, 20);
+    if (!$s) {
+        return "verbinding: $msg";
+    }
+    stream_set_timeout($s, 20);
+    $lees = function () use ($s): string {
+        $r = '';
+        while (($l = fgets($s, 1024)) !== false) {
+            $r .= $l;
+            if (strlen($l) < 4 || $l[3] === ' ') {
+                break;
+            }
+        }
+        return $r;
+    };
+    $stap = function (?string $cmd, string $verwacht) use ($s, $lees): ?string {
+        if ($cmd !== null) {
+            fwrite($s, $cmd . "\r\n");
+        }
+        $r = $lees();
+        return str_starts_with($r, $verwacht) ? null : (trim(substr($r, 0, 120)) ?: 'geen antwoord');
+    };
+    $gebruiker = $smtp['gebruiker'] ?: $van;
+    $host = parse_url(cfg('site_url'), PHP_URL_HOST) ?: 'seafox.be';
+    $body = preg_replace("/\r?\n/", "\r\n", $tekst);
+    $body = preg_replace('/^\./m', '..', $body);
+    $data = implode("\r\n", array_merge($headers, [
+        'To: <' . $aan . '>',
+        'Subject: ' . $onderwerp,
+        'Date: ' . date('r'),
+        'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $host . '>',
+    ])) . "\r\n\r\n" . $body . "\r\n.";
+    $fout = $stap(null, '220')
+        ?? $stap('EHLO ' . $host, '250')
+        ?? $stap('AUTH LOGIN', '334')
+        ?? $stap(base64_encode($gebruiker), '334')
+        ?? ($stap(base64_encode($smtp['wachtwoord']), '235') !== null ? 'aanmelden geweigerd (wachtwoord?)' : null)
+        ?? $stap('MAIL FROM:<' . $van . '>', '250')
+        ?? $stap('RCPT TO:<' . $aan . '>', '25')
+        ?? $stap('DATA', '354')
+        ?? $stap($data, '250');
+    @fwrite($s, "QUIT\r\n");
+    fclose($s);
+    return $fout;
 }
 
 // ---------------------------------------------------------------- mails aan gasten, in hun taal

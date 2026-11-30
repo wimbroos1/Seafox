@@ -9,6 +9,7 @@ name: Website naar OVH zetten
 #   AIRBNB_ICAL_207, AIRBNB_ICAL_301, AIRBNB_ICAL_303  bestaan al
 # Optioneel:
 #   SEAFOX_MELDING_EMAIL                           waar de aanvragen naartoe gaan (anders het adres uit data/site.json)
+#   SEAFOX_SMTP_WACHTWOORD                         wachtwoord van de mailbox info@seafox.be: mails gaan dan via die mailbox (minder spam)
 #   ONFACT_API_KEY, ONFACT_COMPANY_UUID            koppeling met OnFact (facturen voor zakelijke boekingen), uit OnFact > Persoonlijke instellingen
 #   OVH_DB_HOST, OVH_DB_NAME, OVH_DB_USER, OVH_DB_PASSWORD  alleen als de OVH-database moet gebruikt worden in plaats van SQLite
 # Optionele variabele (Variables): OVH_ADRES, het adres om elk uur aan te tikken (standaard https://seafox.be).
@@ -63,6 +64,7 @@ jobs:
           AIRBNB_ICAL_303: ${{ secrets.AIRBNB_ICAL_303 }}
           SEAFOX_BEHEER_WACHTWOORD: ${{ secrets.SEAFOX_BEHEER_WACHTWOORD }}
           SEAFOX_MELDING_EMAIL: ${{ secrets.SEAFOX_MELDING_EMAIL }}
+          SEAFOX_SMTP_WACHTWOORD: ${{ secrets.SEAFOX_SMTP_WACHTWOORD }}
           ONFACT_API_KEY: ${{ secrets.ONFACT_API_KEY }}
           ONFACT_COMPANY_UUID: ${{ secrets.ONFACT_COMPANY_UUID }}
           OVH_DB_HOST: ${{ secrets.OVH_DB_HOST }}
