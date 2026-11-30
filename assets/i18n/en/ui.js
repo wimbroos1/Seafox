@@ -148,10 +148,11 @@ export const UI = {
     },
     form: {
       h3: "Request a stay",
-      hint: "You pay nothing now. We confirm your request personally.",
+      hint: "You pay nothing now. You will first receive a price proposal by email.",
       adults: "Adults", kids: "Children", dog: "Dog", no: "No", yes: "Yes",
       name: "Name", email: "Email", phone: "Phone", msg: "Message (optional)",
       send: "Send request",
+      business: "I am booking for a company and need an invoice", company: "Company name", vat: "VAT number", address: "Billing address",
     },
     msg: {
       nightTaken: "That night is already booked. Choose a different arrival day.",
@@ -165,8 +166,10 @@ export const UI = {
       nameEmail: "Enter your name and a valid email address.",
       sent: "Your email program will open with your request. Send that email to complete it.",
       sending: "Sending your request…",
-      received: "Thank you! We have received your request. You will get a receipt by email straight away, followed by our confirmation.",
+      received: "Thank you! We have received your request. You will get a receipt by email straight away, followed by our price proposal.",
       confirmed: "Thank you! Your stay is confirmed. The confirmation is in your inbox.",
+      offerSent: "Thank you! Your price proposal is in your inbox. Accept it with the link in the email to book.",
+      company: "Enter the company name and address for the invoice.",
       tooManyRequests: "You have already sent several requests. Please try again later or email us directly.",
     },
     // De e-mail met de aanvraag: onderwerp en de regels van het bericht.
@@ -321,8 +324,8 @@ export const UI = {
         ["Where is the entrance?", "The address is Koning Leopold III-plein 15, 8370 Blankenberge. The entrance to the building is next to the newsagent. The three apartments are in the same building and can be reached by lift."],
       ] },
       { id: "boeken", icon: "calendar", title: "Booking and payment", items: [
-        ["How do I book directly?", "Choose an apartment, mark your arrival and departure in the calendar and send your request. We look at it personally and confirm as soon as possible. Your stay is only fixed once we have confirmed it."],
-        ["Do I have to pay online?", "No. You pay nothing when you send your request. When we confirm, we'll agree with you how payment will work."],
+        ["How do I book directly?", "Choose an apartment, mark your arrival and departure in the calendar and send your request. We look at it personally and send you a price proposal as soon as possible. Once you accept it, your stay is booked."],
+        ["Do I have to pay online?", "No. You pay nothing when you send your request. After accepting our price proposal you pay by bank transfer: a 10% deposit, and the rest no later than 2 days before arrival. Booking for a company? Then you receive an invoice."],
         ["Is the calendar on the website up to date?", "Yes. Availability is synchronised with our other booking channels several times an hour. Each calendar shows when it was last updated."],
       ] },
       { id: "appartement", icon: "bed", title: "In the apartment", items: [

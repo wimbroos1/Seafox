@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 const SEAFOX_PRIVE = __DIR__;
 date_default_timezone_set('Europe/Brussels');
+require __DIR__ . '/offerte.php';
 
 // ---------------------------------------------------------------- instellingen
 
@@ -160,6 +161,22 @@ function maak_tabellen(PDO $pdo): void
         sleutel VARCHAR(60) NOT NULL PRIMARY KEY,
         waarde TEXT NOT NULL
     )$extra");
+
+    // Kolommen die er later bij kwamen (prijsvoorstel, betaling, facturatie). Bestaande databases krijgen ze erbij.
+    $nieuw = [
+        'bedrijf' => 'VARCHAR(200) NULL', 'btw' => 'VARCHAR(40) NULL', 'adres' => 'TEXT NULL',
+        'prijs' => 'TEXT NULL', 'totaal' => 'INT NULL', 'offerte_op' => 'VARCHAR(25) NULL', 'geldig_tot' => 'VARCHAR(25) NULL',
+        'aanvaard_op' => 'VARCHAR(25) NULL', 'voorschot' => 'INT NULL', 'voorschot_tegen' => 'CHAR(10) NULL', 'saldo_tegen' => 'CHAR(10) NULL',
+        'voorschot_ontvangen' => 'VARCHAR(25) NULL', 'saldo_ontvangen' => 'VARCHAR(25) NULL', 'factuur' => 'VARCHAR(100) NULL',
+    ];
+    $bestaand = $mysql
+        ? array_column($pdo->query('SHOW COLUMNS FROM aanvragen')->fetchAll(PDO::FETCH_ASSOC), 'Field')
+        : array_column($pdo->query('PRAGMA table_info(aanvragen)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+    foreach ($nieuw as $kolom => $type) {
+        if (!in_array($kolom, $bestaand, true)) {
+            $pdo->exec("ALTER TABLE aanvragen ADD COLUMN $kolom $type");
+        }
+    }
 
     // Eenmalig: de rechtstreekse boekingen die nog in data/direct-bookings.json staan (uit de tijd
     // van GitHub Pages) overnemen, zodat ze in de agenda voor Airbnb blijven staan.
@@ -412,6 +429,7 @@ function synchroniseer(): array
     }
     zet_instelling('sync_verslag', json_encode($verslag, JSON_UNESCAPED_UNICODE));
     meld_sync_probleem($fouten > 0);
+    verloop_offertes();
     flock($lock, LOCK_UN);
     return $verslag;
 }
@@ -499,8 +517,8 @@ function mail_aan_wim(array $a, bool $automatisch): void
         'Hallo Wim,',
         '',
         $automatisch
-            ? 'Er is een nieuwe boeking binnen. Ze is automatisch bevestigd en staat al in de agenda voor Airbnb.'
-            : 'Er is een nieuwe aanvraag binnen. Ze is nog NIET bevestigd.',
+            ? 'Er is een nieuwe aanvraag binnen. De gast kreeg automatisch een prijsvoorstel van ' . euro((int) $a['totaal']) . ' (berekend met je prijsregels). De nachten zijn vastgehouden tot de gast antwoordt.'
+            : 'Er is een nieuwe aanvraag binnen. De gast wacht op je prijsvoorstel.',
         '',
         "Appartement: $naam",
         'Aankomst: ' . datum_nl($a['aankomst']),
@@ -511,15 +529,15 @@ function mail_aan_wim(array $a, bool $automatisch): void
         "E-mail: {$a['email']}",
         'Telefoon: ' . ($a['telefoon'] ?: '-'),
         'Taal: ' . strtoupper($a['taal']),
-        '',
+        is_bedrijf($a) ? "\nZAKELIJK (factuur nodig)\nBedrijf: {$a['bedrijf']}\nBtw-nummer: " . ($a['btw'] ?: '-') . "\nAdres: " . str_replace("\n", ', ', (string) $a['adres']) . "\n" : '',
         $a['bericht'] !== '' ? "Bericht:\n{$a['bericht']}\n" : '',
         $automatisch
-            ? "Wil je ze toch annuleren? Ga naar " . basis_url() . "/beheer/"
-            : "Bevestigen of weigeren met één klik:\n$link",
+            ? "Bekijken of intrekken: " . basis_url() . '/beheer/?dossier=' . $a['id']
+            : "Prijs voorstellen of weigeren:\n$link",
         '',
         'Antwoord je op deze mail, dan gaat je antwoord rechtstreeks naar de gast.',
     ];
-    $onderwerp = ($automatisch ? 'Nieuwe boeking' : 'Nieuwe aanvraag') . " $naam: " . datum_nl($a['aankomst']) . ' tot ' . datum_nl($a['vertrek']);
+    $onderwerp = ($automatisch ? 'Nieuwe aanvraag (prijs verstuurd)' : 'Nieuwe aanvraag') . " $naam: " . datum_nl($a['aankomst']) . ' tot ' . datum_nl($a['vertrek']);
     stuur_mail(melding_email(), $onderwerp, implode("\n", $lijnen), $a['email']);
 }
 
@@ -558,39 +576,70 @@ function gast_tekst(array $a, string $soort): string
     $taal = in_array($a['taal'], ['nl', 'fr', 'en', 'de'], true) ? $a['taal'] : 'en';
     $apts = appartementen();
     $apt = $apts[$a['appartement']] ?? ['name' => $a['appartement'], 'subtitle' => ''];
-    $locale = ['nl' => 'nl_BE', 'fr' => 'fr_BE', 'en' => 'en_GB', 'de' => 'de_DE'][$taal];
-    $fmt = function (string $iso) use ($locale): string {
-        if (class_exists('IntlDateFormatter')) {
-            $f = new IntlDateFormatter($locale, IntlDateFormatter::FULL, IntlDateFormatter::NONE, 'Europe/Brussels');
-            return (string) $f->format(strtotime($iso . ' 12:00'));
-        }
-        return date('d-m-Y', strtotime($iso));
-    };
+    $fmt = fn(string $iso): string => gast_datum($iso, $taal);
     $d = [
         'naam' => $a['naam'],
-        'apt' => trim($apt['name'] . ' (' . ($apt['subtitle'] ?? '') . ')', ' ()'),
+        'apt' => $apt['name'] . (($apt['subtitle'] ?? '') !== '' ? ' (' . $apt['subtitle'] . ')' : ''),
         'aankomst' => $fmt($a['aankomst']),
         'vertrek' => $fmt($a['vertrek']),
         'n' => nachten($a['aankomst'], $a['vertrek']),
         'email' => site_email(),
     ];
-    $T = gast_teksten()[$taal];
+    $T = gast_teksten()[$taal] + offerte_teksten()[$taal];
+    $d['samen'] = gast_teksten_samen()[$taal]($d);
+    if (!empty($a['totaal'])) {
+        $b = betaal_instellingen();
+        $e = fn(int $c) => euro($c, $taal);
+        $d += [
+            'prijs' => prijs_tekst($a, $taal),
+            'link' => offerte_link($a),
+            'geldig' => $a['geldig_tot'] ? $fmt(substr($a['geldig_tot'], 0, 10)) : '',
+            'pct' => (int) $b['voorschot_pct'],
+            'saldo_dagen' => (int) $b['saldo_dagen'],
+            'bedrijf' => (string) ($a['bedrijf'] ?? ''),
+            'houder' => $b['houder'],
+            'iban' => iban_mooi($b['iban']),
+            'bic' => strtoupper(trim($b['bic'])),
+            'ogm' => ogm((int) $a['id']),
+        ];
+        $d['voorwaarden'] = $T[is_bedrijf($a) ? 'voorwaarden_bedrijf' : 'voorwaarden_prive']($d);
+        $plan = betaalplan($a);
+        $d['plan'] = $plan['eenmalig']
+            ? $T['plan_eenmalig'](['totaal' => $e($plan['totaal']), 'tegen' => $fmt($plan['tegen'])])
+            : $T['plan_twee'](['voorschot' => $e($plan['voorschot']), 'voorschot_tegen' => $fmt($plan['voorschot_tegen']), 'saldo' => $e($plan['saldo']), 'saldo_tegen' => $fmt($plan['saldo_tegen'])]);
+    }
     $t = $T[$soort];
     return is_callable($t) ? $t($d) : $t;
 }
 
-function gast_teksten(): array
+// Datum voluit in de taal van de gast.
+function gast_datum(string $iso, string $taal): string
 {
-    $samen = [
+    $locale = ['nl' => 'nl_BE', 'fr' => 'fr_BE', 'en' => 'en_GB', 'de' => 'de_DE'][$taal] ?? 'en_GB';
+    if (class_exists('IntlDateFormatter')) {
+        $f = new IntlDateFormatter($locale, IntlDateFormatter::FULL, IntlDateFormatter::NONE, 'Europe/Brussels');
+        return (string) $f->format(strtotime($iso . ' 12:00'));
+    }
+    return date('d-m-Y', strtotime($iso));
+}
+
+function gast_teksten_samen(): array
+{
+    return [
         'nl' => fn($d) => "Appartement: {$d['apt']}\nAankomst: {$d['aankomst']} (vanaf 15 uur)\nVertrek: {$d['vertrek']} (tot 11 uur)\nAantal nachten: {$d['n']}\n",
         'fr' => fn($d) => "Appartement : {$d['apt']}\nArrivée : {$d['aankomst']} (à partir de 15 h)\nDépart : {$d['vertrek']} (jusqu'à 11 h)\nNombre de nuits : {$d['n']}\n",
         'en' => fn($d) => "Apartment: {$d['apt']}\nArrival: {$d['aankomst']} (from 3 pm)\nDeparture: {$d['vertrek']} (by 11 am)\nNights: {$d['n']}\n",
         'de' => fn($d) => "Apartment: {$d['apt']}\nAnreise: {$d['aankomst']} (ab 15 Uhr)\nAbreise: {$d['vertrek']} (bis 11 Uhr)\nNächte: {$d['n']}\n",
     ];
+}
+
+function gast_teksten(): array
+{
+    $samen = gast_teksten_samen();
     return [
         'nl' => [
             'ontvangen_onderwerp' => 'Je aanvraag bij Seafox is goed ontvangen',
-            'ontvangen' => fn($d) => "Beste {$d['naam']},\n\nBedankt voor je aanvraag. We bekijken ze zo snel mogelijk en je krijgt van ons een bevestiging per e-mail.\nJe aanvraag is nog geen boeking en je betaalt nu niets.\n\n" . $samen['nl']($d) . "\nVragen? Antwoord gewoon op deze mail.\n\nTot binnenkort in Blankenberge,\nSeafox\n",
+            'ontvangen' => fn($d) => "Beste {$d['naam']},\n\nBedankt voor je aanvraag. We bekijken ze zo snel mogelijk en je krijgt van ons een prijsvoorstel per e-mail.\nJe aanvraag is nog geen boeking en je betaalt nu niets.\n\n" . $samen['nl']($d) . "\nVragen? Antwoord gewoon op deze mail.\n\nTot binnenkort in Blankenberge,\nSeafox\n",
             'bevestigd_onderwerp' => 'Je verblijf bij Seafox is bevestigd',
             'bevestigd' => fn($d) => "Beste {$d['naam']},\n\nGoed nieuws: je verblijf is bevestigd. We houden het appartement voor je vrij.\n\n" . $samen['nl']($d) . "\nOver de betaling en de praktische afspraken nemen we nog persoonlijk contact met je op.\nVragen? Antwoord gewoon op deze mail.\n\nTot binnenkort in Blankenberge,\nSeafox\n",
             'geweigerd_onderwerp' => 'Je aanvraag bij Seafox',
@@ -598,7 +647,7 @@ function gast_teksten(): array
         ],
         'fr' => [
             'ontvangen_onderwerp' => 'Votre demande chez Seafox a bien été reçue',
-            'ontvangen' => fn($d) => "Bonjour {$d['naam']},\n\nMerci pour votre demande. Nous l'examinons au plus vite et vous recevrez notre confirmation par e-mail.\nVotre demande n'est pas encore une réservation et vous ne payez rien pour l'instant.\n\n" . $samen['fr']($d) . "\nUne question ? Répondez simplement à cet e-mail.\n\nÀ bientôt à Blankenberge,\nSeafox\n",
+            'ontvangen' => fn($d) => "Bonjour {$d['naam']},\n\nMerci pour votre demande. Nous l'examinons au plus vite et vous recevrez notre proposition de prix par e-mail.\nVotre demande n'est pas encore une réservation et vous ne payez rien pour l'instant.\n\n" . $samen['fr']($d) . "\nUne question ? Répondez simplement à cet e-mail.\n\nÀ bientôt à Blankenberge,\nSeafox\n",
             'bevestigd_onderwerp' => 'Votre séjour chez Seafox est confirmé',
             'bevestigd' => fn($d) => "Bonjour {$d['naam']},\n\nBonne nouvelle : votre séjour est confirmé. L'appartement vous est réservé.\n\n" . $samen['fr']($d) . "\nNous vous contacterons personnellement pour le paiement et les détails pratiques.\nUne question ? Répondez simplement à cet e-mail.\n\nÀ bientôt à Blankenberge,\nSeafox\n",
             'geweigerd_onderwerp' => 'Votre demande chez Seafox',
@@ -606,7 +655,7 @@ function gast_teksten(): array
         ],
         'en' => [
             'ontvangen_onderwerp' => 'We have received your request at Seafox',
-            'ontvangen' => fn($d) => "Dear {$d['naam']},\n\nThank you for your request. We will look at it as soon as possible and confirm by email.\nYour request is not a booking yet and you pay nothing now.\n\n" . $samen['en']($d) . "\nAny questions? Simply reply to this email.\n\nSee you soon in Blankenberge,\nSeafox\n",
+            'ontvangen' => fn($d) => "Dear {$d['naam']},\n\nThank you for your request. We will look at it as soon as possible and send you a price proposal by email.\nYour request is not a booking yet and you pay nothing now.\n\n" . $samen['en']($d) . "\nAny questions? Simply reply to this email.\n\nSee you soon in Blankenberge,\nSeafox\n",
             'bevestigd_onderwerp' => 'Your stay at Seafox is confirmed',
             'bevestigd' => fn($d) => "Dear {$d['naam']},\n\nGood news: your stay is confirmed. The apartment is reserved for you.\n\n" . $samen['en']($d) . "\nWe will contact you personally about payment and the practical arrangements.\nAny questions? Simply reply to this email.\n\nSee you soon in Blankenberge,\nSeafox\n",
             'geweigerd_onderwerp' => 'Your request at Seafox',
@@ -614,7 +663,7 @@ function gast_teksten(): array
         ],
         'de' => [
             'ontvangen_onderwerp' => 'Ihre Anfrage bei Seafox ist eingegangen',
-            'ontvangen' => fn($d) => "Guten Tag {$d['naam']},\n\nvielen Dank für Ihre Anfrage. Wir prüfen sie so schnell wie möglich und bestätigen per E-Mail.\nIhre Anfrage ist noch keine Buchung und Sie zahlen jetzt nichts.\n\n" . $samen['de']($d) . "\nFragen? Antworten Sie einfach auf diese E-Mail.\n\nBis bald in Blankenberge,\nSeafox\n",
+            'ontvangen' => fn($d) => "Guten Tag {$d['naam']},\n\nvielen Dank für Ihre Anfrage. Wir prüfen sie so schnell wie möglich und senden Ihnen ein Preisangebot per E-Mail.\nIhre Anfrage ist noch keine Buchung und Sie zahlen jetzt nichts.\n\n" . $samen['de']($d) . "\nFragen? Antworten Sie einfach auf diese E-Mail.\n\nBis bald in Blankenberge,\nSeafox\n",
             'bevestigd_onderwerp' => 'Ihr Aufenthalt bei Seafox ist bestätigt',
             'bevestigd' => fn($d) => "Guten Tag {$d['naam']},\n\ngute Nachricht: Ihr Aufenthalt ist bestätigt. Das Apartment ist für Sie reserviert.\n\n" . $samen['de']($d) . "\nWegen der Zahlung und der praktischen Absprachen melden wir uns persönlich bei Ihnen.\nFragen? Antworten Sie einfach auf diese E-Mail.\n\nBis bald in Blankenberge,\nSeafox\n",
             'geweigerd_onderwerp' => 'Ihre Anfrage bei Seafox',

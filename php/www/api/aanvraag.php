@@ -1,7 +1,7 @@
 <?php
 // Ontvangt een aanvraag van het formulier op de pagina van een appartement.
 // Bewaart ze in de database, mailt Wim (met een link om te bevestigen) en mailt de gast een ontvangstbewijs.
-// Staat "automatisch bevestigen" aan in /beheer/, dan wordt een vrije periode meteen geboekt.
+// Staat "automatisch prijs sturen" aan in /beheer/, dan krijgt de gast meteen een prijsvoorstel volgens Wims prijsregels.
 require __DIR__ . '/_start.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -27,6 +27,10 @@ $naam = preg_replace('/[\r\n\t]+/', ' ', $s('name', 120));
 $email = $s('email', 160);
 $tel = preg_replace('/[^0-9+()\/. -]/', '', $s('phone', 40));
 $bericht = $s('msg', 3000);
+// Zakelijke boeking (factuur): naam van het bedrijf, btw-nummer en adres.
+$bedrijf = preg_replace('/[\r\n\t]+/', ' ', $s('company', 200));
+$btw = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $s('vat', 40)));
+$adres = $s('address', 400);
 $taal = in_array($in['lang'] ?? '', ['nl', 'fr', 'en', 'de'], true) ? $in['lang'] : 'en';
 
 // Een veld dat mensen niet zien: vult een robot het in, dan doen we alsof het gelukt is.
@@ -47,6 +51,9 @@ if ($volw < 1 || $kind < 0 || $volw + $kind > (int) $apts[$apt]['guests']) {
 if ($naam === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     json_antwoord(['ok' => false, 'fout' => 'naam'], 422);
 }
+if ($bedrijf !== '' && $adres === '') {
+    json_antwoord(['ok' => false, 'fout' => 'bedrijf'], 422);
+}
 
 // Niet meer dan 5 aanvragen per uur van hetzelfde adres, en 40 per dag in totaal.
 $ip = ip_hash();
@@ -64,14 +71,18 @@ if (!is_vrij($apt, $arr, $dep)) {
     json_antwoord(['ok' => false, 'fout' => 'bezet'], 409);
 }
 
-db()->prepare('INSERT INTO aanvragen (appartement, aankomst, vertrek, volwassenen, kinderen, hond, naam, email, telefoon, bericht, taal, status, aangemaakt, ip_hash)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-    ->execute([$apt, $arr, $dep, $volw, $kind, $hond, $naam, $email, $tel, $bericht, $taal, 'nieuw', nu(), $ip]);
+db()->prepare('INSERT INTO aanvragen (appartement, aankomst, vertrek, volwassenen, kinderen, hond, naam, email, telefoon, bericht, taal, status, aangemaakt, ip_hash, bedrijf, btw, adres)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    ->execute([$apt, $arr, $dep, $volw, $kind, $hond, $naam, $email, $tel, $bericht, $taal, 'nieuw', nu(), $ip, $bedrijf ?: null, $btw ?: null, $bedrijf !== '' ? $adres : null]);
 $a = aanvraag((int) db()->lastInsertId());
 
-if (instelling('auto_bevestigen') === 'ja' && bevestig($a)) {
-    mail_aan_wim(aanvraag((int) $a['id']), true);
-    json_antwoord(['ok' => true, 'status' => 'bevestigd']);
+// Automatisch een prijs sturen, maar alleen als de prijsregels elke nacht kennen.
+if (betaal_instellingen()['auto_offerte'] === 'ja') {
+    $p = bereken_prijs($a);
+    if (!$p['onvolledig'] && stuur_offerte($a, $p['lijnen']) === null) {
+        mail_aan_wim(aanvraag((int) $a['id']), true);
+        json_antwoord(['ok' => true, 'status' => 'offerte']);
+    }
 }
 
 stuur_mail($a['email'], gast_tekst($a, 'ontvangen_onderwerp'), gast_tekst($a, 'ontvangen'), melding_email());

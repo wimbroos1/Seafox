@@ -85,6 +85,12 @@ const PAGE = (ctx) => `
           <label for="name">${A.form.name}</label><input id="name" autocomplete="name" required>
           <label for="email">${A.form.email}</label><input id="email" type="email" autocomplete="email" required>
           <label for="phone">${A.form.phone}</label><input id="phone" type="tel" autocomplete="tel">
+          <label class="zakelijk"><input type="checkbox" id="business"> <span>${A.form.business}</span></label>
+          <div id="companyFields" hidden>
+            <label for="company">${A.form.company}</label><input id="company" autocomplete="organization">
+            <label for="vat">${A.form.vat}</label><input id="vat">
+            <label for="address">${A.form.address}</label><textarea id="address" autocomplete="street-address" rows="3"></textarea>
+          </div>
           <label for="msg">${A.form.msg}</label><textarea id="msg"></textarea>
           <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
           <button class="btn" type="submit">${A.form.send} <span data-icon="arrow"></span></button>
@@ -326,6 +332,8 @@ fetch(asset("api/status.php"), { cache: "no-store" })
   .then((r) => { hasServer = r.ok && (r.headers.get("content-type") ?? "").includes("application/json"); })
   .catch(() => {});
 const form = document.getElementById("form");
+const business = document.getElementById("business");
+business.onchange = () => { document.getElementById("companyFields").hidden = !business.checked; };
 const sendBtn = form.querySelector("button[type=submit]");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -337,6 +345,8 @@ form.addEventListener("submit", async (e) => {
   const guests = Number(v("adults")) + Number(v("kids"));
   if (guests > apt.guests) return setMsg(A.msg.tooMany(apt.name, apt.guests), true);
   if (!v("name") || !/^\S+@\S+\.\S+$/.test(v("email"))) return setMsg(A.msg.nameEmail, true);
+  if (business.checked && (!v("company") || !v("address"))) return setMsg(A.msg.company, true);
+  const firma = business.checked ? { company: v("company"), vat: v("vat"), address: v("address") } : {};
 
   if (hasServer) try {
     sendBtn.disabled = true;
@@ -347,31 +357,32 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify({
         apt: apt.id, arr, dep, adults: Number(v("adults")), kids: Number(v("kids")),
         dog: document.getElementById("dog").selectedIndex === 1,
-        name: v("name"), email: v("email"), phone: v("phone"), msg: v("msg"), lang, website: v("website"),
+        name: v("name"), email: v("email"), phone: v("phone"), msg: v("msg"), lang, website: v("website"), ...firma,
       }),
     });
     if ((res.headers.get("content-type") ?? "").includes("application/json")) {
       const j = await res.json();
       sendBtn.disabled = false;
       if (j.ok) {
-        if (j.status === "bevestigd") for (let d = arr; d < dep; d = addDays(d, 1)) busy.add(d);
+        if (j.status === "bevestigd" || j.status === "offerte") for (let d = arr; d < dep; d = addDays(d, 1)) busy.add(d);
         arr = dep = null; arrInput.value = depInput.value = "";
         render();
-        return setMsg(j.status === "bevestigd" ? A.msg.confirmed : A.msg.received);
+        return setMsg({ bevestigd: A.msg.confirmed, offerte: A.msg.offerSent }[j.status] ?? A.msg.received);
       }
-      const err = { bezet: A.msg.taken, gasten: A.msg.tooMany(apt.name, apt.guests), naam: A.msg.nameEmail, data: A.msg.invalidDates, teveel: A.msg.tooManyRequests }[j.fout];
+      const err = { bezet: A.msg.taken, gasten: A.msg.tooMany(apt.name, apt.guests), naam: A.msg.nameEmail, bedrijf: A.msg.company, data: A.msg.invalidDates, teveel: A.msg.tooManyRequests }[j.fout];
       if (err) return setMsg(err, true);
     }
   } catch {}
   sendBtn.disabled = false;
-  mailRequest(v);
+  mailRequest(v, firma);
 });
 
-function mailRequest(v) {
+function mailRequest(v, firma = {}) {
   const fmt = (s) => new Date(s + "T12:00:00").toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const body = A.mail.body({
     apt: `${apt.name} (${apt.subtitle})`, arr: fmt(arr), dep: fmt(dep), nights: nights(),
-    adults: v("adults"), kids: v("kids"), dog: v("dog"), name: v("name"), email: v("email"), phone: v("phone") || "-", msg: v("msg"),
+    adults: v("adults"), kids: v("kids"), dog: v("dog"), name: v("name"), email: v("email"), phone: v("phone") || "-",
+    msg: [v("msg"), firma.company ? `${A.form.company}: ${firma.company}\n${A.form.vat}: ${firma.vat || "-"}\n${A.form.address}: ${firma.address}` : ""].filter(Boolean).join("\n\n"),
   }).join("\n");
   const subject = A.mail.subject(apt.name, arr, dep);
   location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

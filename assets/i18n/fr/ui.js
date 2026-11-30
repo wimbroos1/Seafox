@@ -155,10 +155,11 @@ export const UI = {
     },
     form: {
       h3: "Demander un séjour",
-      hint: "Vous ne payez rien maintenant. Nous confirmons votre demande personnellement.",
+      hint: "Vous ne payez rien maintenant. Vous recevez d'abord une proposition de prix par e-mail.",
       adults: "Adultes", kids: "Enfants", dog: "Chien", no: "Non", yes: "Oui",
       name: "Nom", email: "E-mail", phone: "Téléphone", msg: "Message (facultatif)",
       send: "Envoyer la demande",
+      business: "Je réserve pour une entreprise et souhaite une facture", company: "Nom de l'entreprise", vat: "Numéro de TVA", address: "Adresse de facturation",
     },
     msg: {
       nightTaken: "Cette nuit est déjà occupée. Choisissez un autre jour d'arrivée.",
@@ -172,8 +173,10 @@ export const UI = {
       nameEmail: "Indiquez votre nom et une adresse e-mail valide.",
       sent: "Votre programme de messagerie s'ouvre avec votre demande. Envoyez cet e-mail pour terminer.",
       sending: "Envoi de votre demande…",
-      received: "Merci ! Votre demande a bien été reçue. Vous recevez tout de suite un accusé de réception par e-mail, puis notre confirmation.",
+      received: "Merci ! Votre demande a bien été reçue. Vous recevez tout de suite un accusé de réception par e-mail, puis notre proposition de prix.",
       confirmed: "Merci ! Votre séjour est confirmé. La confirmation vous attend dans votre boîte mail.",
+      offerSent: "Merci ! Votre proposition de prix vous attend dans votre boîte mail. Acceptez-la via le lien dans l'e-mail pour réserver.",
+      company: "Indiquez le nom et l'adresse de l'entreprise pour la facture.",
       tooManyRequests: "Vous avez déjà envoyé plusieurs demandes. Réessayez plus tard ou écrivez-nous directement.",
     },
     // De e-mail met de aanvraag: onderwerp en de regels van het bericht.
@@ -328,8 +331,8 @@ export const UI = {
         ["Où se trouve l'entrée ?", "L'adresse est Koning Leopold III-plein 15, 8370 Blankenberge. L'entrée de l'immeuble se trouve à côté du marchand de journaux. Les trois appartements sont dans le même immeuble et accessibles en ascenseur."],
       ] },
       { id: "boeken", icon: "calendar", title: "Réserver et payer", items: [
-        ["Comment réserver en direct ?", "Choisissez un appartement, indiquez votre arrivée et votre départ dans le calendrier et envoyez votre demande. Nous l'examinons personnellement et confirmons le plus vite possible. Votre séjour n'est réservé qu'après notre confirmation."],
-        ["Dois-je payer en ligne ?", "Non. Vous ne payez rien au moment de votre demande. Lors de la confirmation, nous convenons avec vous des modalités de paiement."],
+        ["Comment réserver en direct ?", "Choisissez un appartement, indiquez votre arrivée et votre départ dans le calendrier et envoyez votre demande. Nous l'examinons personnellement et vous envoyons au plus vite une proposition de prix. Dès que vous l'acceptez, votre séjour est réservé."],
+        ["Dois-je payer en ligne ?", "Non. Vous ne payez rien au moment de votre demande. Après avoir accepté notre proposition de prix, vous payez par virement : un acompte de 10 %, le solde au plus tard 2 jours avant votre arrivée. Si vous réservez pour une entreprise, vous recevez une facture."],
         ["Le calendrier du site est-il à jour ?", "Oui. Les disponibilités sont synchronisées plusieurs fois par heure avec nos autres canaux de réservation. Sous chaque calendrier, vous voyez quand il a été mis à jour pour la dernière fois."],
       ] },
       { id: "appartement", icon: "bed", title: "Dans l'appartement", items: [

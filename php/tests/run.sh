@@ -17,4 +17,5 @@ php -S 127.0.0.1:8099 -t dist/www php/tests/router.php >"$T/server.log" 2>&1 & S
 trap 'kill $F $S' EXIT
 sleep 1
 echo "TESTMAP=$T"
+php php/tests/eenheden.php
 php php/tests/test.php "$T"
