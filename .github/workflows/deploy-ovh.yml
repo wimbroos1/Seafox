@@ -87,7 +87,7 @@ jobs:
       - name: Controleren of de site op OVH werkt
         if: steps.klaar.outputs.ja == 'ja'
         env:
-          TEST_ADRES: ${{ vars.OVH_TEST_ADRES || 'http://slljnsj.cluster129.hosting.ovh.net' }}
+          TEST_ADRES: ${{ vars.OVH_TEST_ADRES || 'https://seafox.be' }}
         run: |
           sleep 5
           echo "== status"; curl -sS --max-time 60 "$TEST_ADRES/api/status.php"; echo
