@@ -23,5 +23,10 @@ $sleutels = fn($t) => array_keys($t);
 $OT = offerte_teksten();
 check('teksten van het prijsvoorstel in vier talen volledig', $sleutels($OT['nl']) === $sleutels($OT['fr']) && $sleutels($OT['nl']) === $sleutels($OT['en']) && $sleutels($OT['nl']) === $sleutels($OT['de']));
 
+$ad = splits_adres("Rue de la Loi 16 bte 2\n1000 Bruxelles");
+check('adres splitsen', $ad === ['straat' => 'Rue de la Loi', 'nummer' => '16 bte 2', 'postcode' => '1000', 'gemeente' => 'Bruxelles'], json_encode($ad));
+$ad = splits_adres('Hoofdstraat 5, 1234 AB Amsterdam');
+check('adres splitsen (Nederland)', $ad['straat'] === 'Hoofdstraat' && $ad['nummer'] === '5' && $ad['postcode'] === '1234 AB' && $ad['gemeente'] === 'Amsterdam', json_encode($ad));
+check('land uit btw-nummer', land_uit_btw('NL123') === 'NLD' && land_uit_btw('') === 'BEL');
 echo $fails ? "\n$fails test(s) mislukt\n" : "\nRekenhulpjes in orde\n";
 exit($fails ? 1 : 0);

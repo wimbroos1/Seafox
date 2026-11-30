@@ -12,6 +12,7 @@ $cfg = [
     ]),
     'beheer_wachtwoord_hash' => $ww === '' ? '' : password_hash($ww, PASSWORD_DEFAULT),
     'melding_email' => $env('SEAFOX_MELDING_EMAIL'),
+    'onfact' => ['sleutel' => $env('ONFACT_API_KEY'), 'uuid' => $env('ONFACT_COMPANY_UUID')],
     'db' => $env('OVH_DB_HOST') === '' ? ['dsn' => '', 'user' => '', 'pass' => ''] : [
         'dsn' => 'mysql:host=' . $env('OVH_DB_HOST') . ';dbname=' . $env('OVH_DB_NAME') . ';charset=utf8mb4',
         'user' => $env('OVH_DB_USER'),
@@ -19,4 +20,4 @@ $cfg = [
     ],
 ];
 echo "<?php\n// Automatisch gemaakt door de deploy uit de GitHub-secrets. Niet met de hand aanpassen.\nreturn " . var_export($cfg, true) . ";\n";
-fwrite(STDERR, 'config: ' . count($cfg['airbnb_ical']) . " Airbnb-links, wachtwoord " . ($ww === '' ? 'ONTBREEKT' : 'ingesteld') . ', database ' . ($cfg['db']['dsn'] ? 'MySQL' : 'SQLite') . "\n");
+fwrite(STDERR, 'config: ' . count($cfg['airbnb_ical']) . " Airbnb-links, wachtwoord " . ($ww === '' ? 'ONTBREEKT' : 'ingesteld') . ', OnFact ' . ($cfg['onfact']['sleutel'] !== '' && $cfg['onfact']['uuid'] !== '' ? 'ingesteld' : 'niet ingesteld') . ', database ' . ($cfg['db']['dsn'] ? 'MySQL' : 'SQLite') . "\n");
