@@ -9,6 +9,7 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteCond %{SERVER_PORT} 80
+RewriteCond %{HTTP_HOST} !\.hosting\.ovh\.net$ [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # www.seafox.be naar seafox.be.
