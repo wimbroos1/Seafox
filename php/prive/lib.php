@@ -11,6 +11,7 @@ const SEAFOX_PRIVE = __DIR__;
 date_default_timezone_set('Europe/Brussels');
 require __DIR__ . '/offerte.php';
 require __DIR__ . '/onfact.php';
+require __DIR__ . '/sleutel.php';
 
 // ---------------------------------------------------------------- instellingen
 
@@ -32,6 +33,7 @@ function cfg(?string $key = null, mixed $default = null): mixed
             'mail_test' => false,              // true: mails niet versturen maar in data/mail.log schrijven
             'smtp' => ['host' => 'ssl0.ovh.net', 'poort' => 465, 'gebruiker' => '', 'wachtwoord' => ''], // leeg wachtwoord: mail() van de webserver
             'onfact' => ['sleutel' => '', 'uuid' => '', 'url' => 'https://api5.onfact.be/v1'], // koppeling met OnFact
+            'robot_sleutel' => '',             // geheime sleutel waarmee de sleutelrobot zich meldt (leeg: de robot staat uit)
         ];
     }
     return $key === null ? $cfg : ($cfg[$key] ?? $default);
@@ -181,6 +183,8 @@ function maak_tabellen(PDO $pdo): void
         }
     }
 
+    maak_sleutel_tabellen($pdo, $id, $extra, $mysql);
+
     // Eenmalig: de rechtstreekse boekingen die nog in data/direct-bookings.json staan (uit de tijd
     // van GitHub Pages) overnemen, zodat ze in de agenda voor Airbnb blijven staan.
     if (instelling('json_overgenomen', null, $pdo) === null) {
@@ -327,6 +331,15 @@ function lees_ical(string $text): array
             $cur = null;
         } elseif ($cur !== null && preg_match('/^(DTSTART|DTEND)[^:]*:(\d{4})(\d{2})(\d{2})/', $line, $m)) {
             $cur[$m[1] === 'DTSTART' ? 'start' : 'end'] = "$m[2]-$m[3]-$m[4]";
+        } elseif ($cur !== null && str_starts_with($line, 'DESCRIPTION')) {
+            // Airbnb zet hier de link naar de reservatie (met de bevestigingscode) en de laatste 4 cijfers van het
+            // telefoonnummer van de gast. Daarmee herkent de pagina /sleutel/ een gast.
+            if (preg_match('~reservations/details/([A-Za-z0-9]{6,20})~', $line, $m)) {
+                $cur['code'] = strtoupper($m[1]);
+            }
+            if (preg_match('~Last 4 Digits\)\s*:\s*(\d{4})~i', $line, $m)) {
+                $cur['tel4'] = $m[1];
+            }
         }
     }
     return $events;
@@ -412,9 +425,9 @@ function synchroniseer(): array
             $pdo = db();
             $pdo->beginTransaction();
             $pdo->prepare('DELETE FROM airbnb WHERE appartement = ?')->execute([$apt]);
-            $ins = $pdo->prepare('INSERT INTO airbnb (appartement, aankomst, vertrek) VALUES (?, ?, ?)');
+            $ins = $pdo->prepare('INSERT INTO airbnb (appartement, aankomst, vertrek, code, tel4) VALUES (?, ?, ?, ?, ?)');
             foreach ($events as $e) {
-                $ins->execute([$apt, $e['start'], $e['end']]);
+                $ins->execute([$apt, $e['start'], $e['end'], $e['code'] ?? null, $e['tel4'] ?? null]);
             }
             $pdo->commit();
             $verslag[$apt] = count($events) . ' periodes van Airbnb';
@@ -433,6 +446,8 @@ function synchroniseer(): array
     zet_instelling('sync_verslag', json_encode($verslag, JSON_UNESCAPED_UNICODE));
     meld_sync_probleem($fouten > 0);
     verloop_offertes();
+    toegang_bewaken($verslag);
+    bewaak_robot();
     flock($lock, LOCK_UN);
     return $verslag;
 }
@@ -499,6 +514,7 @@ function bevestig(array $a): bool
     $pdo->prepare("UPDATE aanvragen SET status = 'bevestigd', behandeld = ? WHERE id = ?")->execute([nu(), $a['id']]);
     $a['status'] = 'bevestigd';
     stuur_mail($a['email'], gast_tekst($a, 'bevestigd_onderwerp'), gast_tekst($a, 'bevestigd'), melding_email());
+    toegang_voor_aanvraag($a);
     return true;
 }
 

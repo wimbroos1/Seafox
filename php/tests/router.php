@@ -6,4 +6,5 @@ if ($p === '/data/availability.json') { require __DIR__ . '/../../dist/www/api/b
 if (str_starts_with($p, '/api/_') || $p === '/data/direct-bookings.json') { http_response_code(403); return true; }
 if ($p === '/beheer/' ) { require __DIR__ . '/../../dist/www/beheer/index.php'; return true; }
 if ($p === '/aanbod/' ) { require __DIR__ . '/../../dist/www/aanbod/index.php'; return true; }
+if ($p === '/sleutel/' ) { require __DIR__ . '/../../dist/www/sleutel/index.php'; return true; }
 return false;

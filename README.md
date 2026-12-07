@@ -24,6 +24,16 @@ Opbouw op de server: `www/` is de website (de statische pagina's plus `php/www`)
 
 Lokaal testen: `bash php/tests/run.sh` (start twee PHP-testservers en test formulier, mails, bevestigen, agenda's en beheer).
 
+## Digitale sleutel (Master Lock kluisjes)
+
+Gasten (Airbnb en seafox.be) openen het sleutelkluisje met de Master Lock Vault Enterprise-app, zodat de audit trail de gast bij naam noemt. Master Lock heeft geen publieke API, dus een robot doet de twee handelingen in het portaal.
+
+- **Gastpagina** `/sleutel/` (4 talen): de gast geeft bevestigingscode + laatste 4 cijfers van het telefoonnummer (staan in de Airbnb-agenda) + naam + e-mail. Boekingen via seafox.be komen vanzelf in de wachtrij zodra ze bevestigd zijn.
+- **Goedkeuring**: standaard krijgt Wim een mail met een link om toegang te geven (instelling in /beheer/ > Sleutels; later uit te zetten voor volledig automatisch).
+- **Robot** `robot/sleutelrobot.mjs` (workflow `sleutelrobot.yml`, elk kwartier): haalt taken op via `/api/robot.php`, nodigt de gast uit in het portaal en zet op het kluisje een Individual Access voor het verblijf. Drie mislukte pogingen: mail aan Wim. Nooit verwijderen.
+- **Alles staat uit** tot "Digitale sleutel" in /beheer/ > Sleutels aan staat en de secrets bestaan: `SEAFOX_ROBOT_SLEUTEL` (ook in de OVH-config), `VAULT_ROBOT_EMAIL`, `VAULT_ROBOT_PASSWORD`.
+- Test: `bash php/tests/run.sh` (draait ook `php/tests/sleutel.php`). De portaalstappen van de robot zijn niet automatisch te testen; probeer eerst met `drooglop` en een testgast.
+
 ## Opbouw: Seafox centraal, vier seizoenen eronder
 
 - `index.html` is **Seafox**, de centrale pagina. Ze toont de kust van Blankenberge in vier seizoenen naast elkaar; de bezoeker kiest er een. Meer staat er niet op: alle verdere links horen bij het gekozen seizoen.

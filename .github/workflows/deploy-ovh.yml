@@ -11,6 +11,7 @@ name: Website naar OVH zetten
 #   SEAFOX_MELDING_EMAIL                           waar de aanvragen naartoe gaan (anders het adres uit data/site.json)
 #   SEAFOX_SMTP_WACHTWOORD                         wachtwoord van de mailbox info@seafox.be: mails gaan dan via die mailbox (minder spam)
 #   ONFACT_API_KEY, ONFACT_COMPANY_UUID            koppeling met OnFact (facturen voor zakelijke boekingen), uit OnFact > Persoonlijke instellingen
+#   SEAFOX_ROBOT_SLEUTEL                           lange willekeurige sleutel waarmee de sleutelrobot zich bij de site meldt (zie .github/workflows/sleutelrobot.yml)
 #   OVH_DB_HOST, OVH_DB_NAME, OVH_DB_USER, OVH_DB_PASSWORD  alleen als de OVH-database moet gebruikt worden in plaats van SQLite
 # Optionele variabele (Variables): OVH_ADRES, het adres om elk uur aan te tikken (standaard https://seafox.be).
 
@@ -67,6 +68,7 @@ jobs:
           SEAFOX_SMTP_WACHTWOORD: ${{ secrets.SEAFOX_SMTP_WACHTWOORD }}
           ONFACT_API_KEY: ${{ secrets.ONFACT_API_KEY }}
           ONFACT_COMPANY_UUID: ${{ secrets.ONFACT_COMPANY_UUID }}
+          SEAFOX_ROBOT_SLEUTEL: ${{ secrets.SEAFOX_ROBOT_SLEUTEL }}
           OVH_DB_HOST: ${{ secrets.OVH_DB_HOST }}
           OVH_DB_NAME: ${{ secrets.OVH_DB_NAME }}
           OVH_DB_USER: ${{ secrets.OVH_DB_USER }}

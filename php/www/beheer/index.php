@@ -155,6 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 db()->prepare('DELETE FROM boekingen WHERE id = ?')->execute([$b['id']]);
                 if ($b['aanvraag_id']) {
                     db()->prepare("UPDATE aanvragen SET status = 'geannuleerd', behandeld = ? WHERE id = ?")->execute([nu(), $b['aanvraag_id']]);
+                    toegang_geschrapt((int) $b['aanvraag_id']);
                 }
                 $melding = $ok('Geschrapt. De nachten zijn weer vrij op de site, en ten laatste na een paar uur ook op Airbnb. De gast krijgt hierover geen automatische mail.');
             }
@@ -223,6 +224,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             zet_instelling('prijzen', json_encode($p));
             $melding = $ok('Periode verwijderd.');
             break;
+        case 'sleutel_instellingen':
+            $s = sleutel_instellingen();
+            $s['actief'] = $post('actief') === 'ja' ? 'ja' : 'nee';
+            $s['goedkeuring'] = $post('goedkeuring') === 'nee' ? 'nee' : 'ja';
+            $s['start_uur'] = geldig_uur($post('start_uur'), '15:00');
+            $s['einde_uur'] = geldig_uur($post('einde_uur'), '11:30');
+            $s['dagen_vooraf'] = max(1, min(7, (int) $post('dagen_vooraf')));
+            $s['org'] = mb_substr($post('org'), 0, 60) ?: 'Seafox';
+            foreach (apt_ids() as $id) {
+                $s['sloten'][$id] = mb_substr($post("slot_$id"), 0, 80);
+            }
+            zet_instelling('sleutel', json_encode($s));
+            $melding = $ok('Instellingen van de sleutels opgeslagen.');
+            break;
+        case 'sleutel_goed':
+        case 'sleutel_weiger':
+        case 'sleutel_opnieuw':
+        case 'sleutel_gedaan':
+            $t = toegang((int) ($_POST['id'] ?? 0));
+            if (!$t) {
+                break;
+            }
+            if ($actie === 'sleutel_goed') {
+                $melding = keur_toegang_goed($t) ? $ok('Goedgekeurd. De robot neemt het over.') : $fout('Deze aanvraag kan niet meer goedgekeurd worden.');
+            } elseif ($actie === 'sleutel_weiger') {
+                weiger_toegang($t);
+                $melding = $ok('Geweigerd. De gast krijgt geen automatische mail.');
+            } elseif ($actie === 'sleutel_opnieuw' && $t['status'] === 'mislukt') {
+                db()->prepare("UPDATE toegang SET status = 'klaar', pogingen = 0, fout = NULL, behandeld = ? WHERE id = ?")->execute([nu(), $t['id']]);
+                $melding = $ok('De robot probeert het opnieuw.');
+            } elseif ($actie === 'sleutel_gedaan' && in_array($t['status'], ['wacht', 'klaar', 'mislukt'], true)) {
+                toegang_gedaan($t);
+                $melding = $ok('Aangeduid als gedaan. De gast krijgt de mail met de uitleg.');
+            }
+            break;
+        case 'sleutel_toevoegen':
+            $apt = $post('apt');
+            $arr = $post('arr');
+            $dep = $post('dep');
+            if (!isset($apts[$apt]) || !is_iso($arr) || !is_iso($dep) || $dep <= $arr || $post('voornaam') === '' || !filter_var($post('email'), FILTER_VALIDATE_EMAIL)) {
+                $melding = $fout('Kies een appartement, geldige data, een voornaam en een geldig e-mailadres.');
+            } else {
+                $t = maak_toegang([
+                    'appartement' => $apt, 'aankomst' => $arr, 'vertrek' => $dep, 'bron' => 'manueel', 'referentie' => 'M' . time(),
+                    'voornaam' => $post('voornaam'), 'achternaam' => $post('achternaam') ?: '-', 'email' => $post('email'), 'taal' => $post('taal'),
+                ]);
+                keur_toegang_goed($t); // Wim voegt zelf toe: dat is meteen zijn goedkeuring
+                $melding = $ok('Toegevoegd en goedgekeurd. De robot neemt het over zodra de aankomst dichtbij genoeg is.');
+            }
+            break;
     }
 }
 
@@ -235,7 +286,7 @@ $knop = fn(string $actie, string $tekst, int $id = 0, string $cls = '', array $e
 $aptNaam = fn($id) => h($apts[$id]['name'] ?? $id);
 $periode = fn(array $a) => h(datum_nl($a['aankomst'])) . ' tot ' . h(datum_nl($a['vertrek'])) . ' (' . nachten($a['aankomst'], $a['vertrek']) . ' n.)';
 $kort = fn(?string $iso) => $iso ? h(date('d-m-Y', strtotime(substr($iso, 0, 10)))) : '';
-$nav = '<nav class="tabs"><a href="./">Overzicht</a><a href="./?p=prijzen">Prijzen</a><a href="./?p=instellingen">Instellingen</a> '
+$nav = '<nav class="tabs"><a href="./">Overzicht</a><a href="./?p=prijzen">Prijzen</a><a href="./?p=sleutels">Sleutels</a><a href="./?p=instellingen">Instellingen</a> '
     . $knop('afmelden', 'Afmelden', 0, 'stil') . '</nav>';
 $html = '<h1>Seafox beheer</h1>' . $nav . $melding;
 
@@ -345,6 +396,97 @@ if ($scherm === 'prijzen') {
     pagina('Prijzen', $html);
 }
 
+// ---------- sleutels: toegang tot de sleutelkluisjes ----------
+if ($scherm === 'sleutels') {
+    $s = sleutel_instellingen();
+    $actief = $s['actief'] === 'ja';
+    $robotAan = (string) cfg('robot_sleutel') !== '';
+    $laatst = instelling('robot_laatst');
+    $robotFout = (string) instelling('robot_fout', '');
+    $html .= '<h2>Digitale sleutel</h2><div class="kaart"><p>' . ($actief
+            ? '<b class="ok">Aan.</b> Gasten van Airbnb vragen hun toegang aan op <a href="../sleutel/">' . h(basis_url()) . '/sleutel/</a>. Wie via de site boekt, komt hier vanzelf bij.'
+            : '<b>Uit.</b> Er verandert niets voor gasten tot je dit hieronder aanzet.') . '</p>'
+        . '<p>Robot: ' . (!$robotAan ? '<span class="fout">nog niet ingesteld</span> (GitHub-secret SEAFOX_ROBOT_SLEUTEL ontbreekt)'
+            : ($laatst ? 'laatst langsgekomen op ' . h(date('d-m-Y H:i', strtotime($laatst))) : '<span class="fout">nog nooit langsgekomen</span>'))
+        . ($robotFout !== '' ? '<br><span class="fout">Laatste probleem: ' . h($robotFout) . '</span>' : '') . '</p></div>';
+
+    $rij = function (array $t, string $knoppen) use ($aptNaam) {
+        $bron = ['airbnb' => 'Airbnb ' . $t['referentie'], 'site' => 'via de site', 'manueel' => 'zelf toegevoegd'][$t['bron']] ?? $t['bron'];
+        return '<div class="kaart"><div class="rij"><b>' . $aptNaam($t['appartement']) . '</b><span>' . h(venster_tekst($t['start'])) . ' tot ' . h(venster_tekst($t['einde'])) . '</span></div>'
+            . h($t['voornaam'] . ' ' . $t['achternaam']) . ' · <a href="mailto:' . h($t['email']) . '">' . h($t['email']) . '</a> <span class="dim">· ' . h($bron) . '</span>'
+            . ($t['fout'] ? '<br><span class="fout">' . h((string) $t['fout']) . '</span>' : '') . '<br>' . $knoppen . '</div>';
+    };
+    $lijst = function (string $status) {
+        $st = db()->prepare('SELECT * FROM toegang WHERE status = ? AND einde > ? ORDER BY start');
+        $st->execute([$status, nu_lokaal()]);
+        return $st->fetchAll();
+    };
+
+    $wacht = $lijst('wacht');
+    $html .= '<h2>Wacht op jouw goedkeuring</h2>' . ($wacht ? '' : '<p class="dim">Niets.</p>');
+    foreach ($wacht as $t) {
+        $html .= $rij($t, $knop('sleutel_goed', 'Toegang geven', (int) $t['id']) . $knop('sleutel_weiger', 'Weigeren', (int) $t['id'], 'neen') . $knop('sleutel_gedaan', 'Zelf gedaan', (int) $t['id'], 'stil'));
+    }
+    $mislukt = $lijst('mislukt');
+    if ($mislukt) {
+        $html .= '<h2>De robot kreeg het niet gedaan</h2><p class="dim">Doe het zelf in Vault Enterprise en klik op Zelf gedaan, of laat de robot opnieuw proberen.</p>';
+        foreach ($mislukt as $t) {
+            $html .= $rij($t, $knop('sleutel_opnieuw', 'Opnieuw proberen', (int) $t['id']) . $knop('sleutel_gedaan', 'Zelf gedaan', (int) $t['id'], 'stil') . $knop('sleutel_weiger', 'Weigeren', (int) $t['id'], 'neen'));
+        }
+    }
+    $klaar = $lijst('klaar');
+    if ($klaar) {
+        $html .= '<h2>Goedgekeurd, wacht op de robot</h2><p class="dim">De robot nodigt een gast ten vroegste ' . (int) $s['dagen_vooraf'] . ' dagen voor aankomst uit: het tijdelijke wachtwoord van Master Lock is maar een week geldig.</p>';
+        foreach ($klaar as $t) {
+            $html .= $rij($t, ((int) $t['pogingen'] ? '<span class="dim">al ' . (int) $t['pogingen'] . ' keer geprobeerd</span> ' : '') . $knop('sleutel_gedaan', 'Zelf gedaan', (int) $t['id'], 'stil') . $knop('sleutel_weiger', 'Weigeren', (int) $t['id'], 'neen'));
+        }
+    }
+    $gedaan = $lijst('gedaan');
+    $html .= '<h2>Toegang aangemaakt</h2>';
+    if (!$gedaan) {
+        $html .= '<p class="dim">Nog geen komende verblijven met een digitale sleutel.</p>';
+    } else {
+        $html .= '<table><tr><th>Appartement</th><th>Van</th><th>Tot</th><th>Gast</th></tr>';
+        foreach ($gedaan as $t) {
+            $html .= '<tr><td>' . $aptNaam($t['appartement']) . '</td><td>' . h(venster_tekst($t['start'])) . '</td><td>' . h(venster_tekst($t['einde'])) . '</td><td>' . h($t['voornaam'] . ' ' . $t['achternaam']) . '<br><span class="dim">' . h($t['email']) . '</span>'
+                . ($t['gemeld'] ? '<br><span class="fout">boeking gewijzigd of weg: kijk de toegang na in Vault Enterprise</span>' : '') . '</td></tr>';
+        }
+        $html .= '</table>';
+    }
+
+    // Controle: geeft Airbnb de bevestigingscode en de 4 cijfers mee? Zonder die twee kan een gast zich niet aanmelden.
+    $st = db()->prepare('SELECT COUNT(*) AS n, SUM(CASE WHEN code IS NOT NULL AND tel4 IS NOT NULL THEN 1 ELSE 0 END) AS met FROM airbnb WHERE vertrek >= ?');
+    $st->execute([vandaag()]);
+    $tel = $st->fetch();
+    $html .= '<h2>Wat Airbnb doorgeeft</h2><p class="dim">Van de ' . (int) $tel['n'] . ' komende periodes in de Airbnb-agenda hebben er ' . (int) $tel['met'] . ' een bevestigingscode en de laatste 4 cijfers van het telefoonnummer. '
+        . 'Periodes zonder zijn nachten die je zelf in Airbnb geblokkeerd hebt. Staat hier 0 terwijl er wel boekingen zijn, dan leest de site de agenda van Airbnb niet goed: laat het dan weten.</p>';
+
+    $html .= '<h2>Bericht voor je Airbnb-gasten</h2><div class="kaart"><p class="dim">Zet dit als gepland bericht in Airbnb (Berichten > Geplande berichten), bijvoorbeeld meteen na de boeking. Kies in Airbnb zelf de invulvelden voor de voornaam en de bevestigingscode.</p>'
+        . '<pre>Dag [voornaam gast],' . "\n\n" . 'Je opent het sleutelkluisje met je smartphone. Vraag je digitale sleutel aan op ' . h(basis_url()) . '/sleutel/' . "\n"
+        . 'Je hebt daarvoor je bevestigingscode nodig: [bevestigingscode]' . "\n" . 'en de laatste 4 cijfers van je telefoonnummer.' . "\n\n" . 'Tot binnenkort,' . "\n" . 'Seafox</pre></div>';
+
+    $opties = implode('', array_map(fn($id) => '<option value="' . h((string) $id) . '">' . $aptNaam($id) . '</option>', apt_ids()));
+    $html .= '<h2>Zelf een gast toevoegen</h2><form method="post" class="kaart">' . $csrf . '<input type="hidden" name="actie" value="sleutel_toevoegen">'
+        . 'Voor een gast die niet via Airbnb of de site boekte, of die het formulier niet invulde.<br>'
+        . '<select name="apt">' . $opties . '</select><label>Aankomst <input type="date" name="arr" required></label><label>Vertrek <input type="date" name="dep" required></label><br>'
+        . '<input name="voornaam" placeholder="Voornaam" maxlength="100" required><input name="achternaam" placeholder="Achternaam" maxlength="100">'
+        . '<input type="email" name="email" placeholder="E-mailadres" maxlength="160" size="30" required>'
+        . '<select name="taal"><option value="nl">Nederlands</option><option value="fr">Frans</option><option value="en">Engels</option><option value="de">Duits</option></select><button>Toevoegen</button></form>';
+
+    $keuze = fn(string $naam, string $nu, array $opt) => '<select name="' . $naam . '">' . implode('', array_map(fn($w, $t) => '<option value="' . $w . '"' . ($nu === $w ? ' selected' : '') . '>' . h($t) . '</option>', array_keys($opt), $opt)) . '</select>';
+    $html .= '<h2>Instellingen van de sleutels</h2><form method="post" class="kaart">' . $csrf . '<input type="hidden" name="actie" value="sleutel_instellingen">'
+        . '<label>Digitale sleutel<br>' . $keuze('actief', (string) $s['actief'], ['nee' => 'Uit', 'ja' => 'Aan']) . '</label><br>'
+        . '<label>Elke toegang eerst zelf goedkeuren<br>' . $keuze('goedkeuring', (string) $s['goedkeuring'], ['ja' => 'Ja, ik krijg een mail met een knop', 'nee' => 'Nee, de robot mag meteen']) . '</label><br>'
+        . '<label>Toegang begint op de dag van aankomst om<br><input type="time" name="start_uur" value="' . h((string) $s['start_uur']) . '" required></label><br>'
+        . '<label>Toegang stopt op de dag van vertrek om<br><input type="time" name="einde_uur" value="' . h((string) $s['einde_uur']) . '" required></label><br>'
+        . '<label>Uitnodigen ten vroegste zoveel dagen voor aankomst (1 tot 7)<br><input type="number" name="dagen_vooraf" min="1" max="7" value="' . (int) $s['dagen_vooraf'] . '"></label><br>'
+        . '<label>Naam van de organisatie in Vault Enterprise<br><input name="org" value="' . h((string) $s['org']) . '" maxlength="60"></label><br>'
+        . '<p class="dim">Naam van het kluisje in Vault Enterprise, per appartement. Precies zoals het daar bij Locks staat. Laat leeg als een appartement nog geen kluisje heeft.</p>'
+        . implode('', array_map(fn($id) => '<label>' . $aptNaam($id) . '<br><input name="slot_' . h((string) $id) . '" value="' . h((string) ($s['sloten'][$id] ?? '')) . '" maxlength="80"></label><br>', apt_ids()))
+        . '<button>Opslaan</button></form>';
+    pagina('Sleutels', $html);
+}
+
 // ---------- instellingen ----------
 if ($scherm === 'instellingen') {
     $b = betaal_instellingen();
@@ -374,6 +516,15 @@ if (!iban_ok($b['iban'])) {
 $p = prijs_instellingen();
 if (!array_filter(array_column($p['apts'], 'week'))) {
     $html .= '<div class="kaart"><b>Tip:</b> stel bij <a href="./?p=prijzen">Prijzen</a> je nachtprijzen in. Dan staat bij elke aanvraag meteen een berekende prijs klaar.</div>';
+}
+
+if (sleutel_actief()) {
+    $st = db()->prepare("SELECT status, COUNT(*) AS n FROM toegang WHERE status IN ('wacht', 'mislukt') AND einde > ? GROUP BY status");
+    $st->execute([nu_lokaal()]);
+    $open = array_column($st->fetchAll(), 'n', 'status');
+    if ($open) {
+        $html .= '<div class="kaart"><b class="fout">Sleutels:</b> ' . (int) ($open['wacht'] ?? 0) . ' wachten op je goedkeuring, ' . (int) ($open['mislukt'] ?? 0) . ' kreeg de robot niet gedaan. <a href="./?p=sleutels">Bekijken</a></div>';
+    }
 }
 
 $kaartje = fn(array $a, string $extra = '') => '<div class="kaart"><div class="rij"><b>' . $aptNaam($a['appartement']) . '</b><span>' . $periode($a) . '</span></div>'
