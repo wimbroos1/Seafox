@@ -281,6 +281,7 @@ function aanvaard_offerte(array $a): bool
     $soort = is_bedrijf($a) ? 'aanvaard_bedrijf' : 'aanvaard_prive';
     stuur_mail($a['email'], gast_tekst($a, 'aanvaard_onderwerp'), gast_tekst($a, $soort), melding_email());
     mail_wim_aanvaard($a);
+    toegang_voor_aanvraag($a);
     return true;
 }
 

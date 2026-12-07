@@ -1,0 +1,48 @@
+# Sleutelrobot: elk kwartier kijken of een gast toegang tot een kluisje moet krijgen, en dat in het Master Lock-portaal regelen.
+# Secrets (GitHub > Settings > Secrets and variables > Actions):
+#   SEAFOX_ROBOT_SLEUTEL, VAULT_ROBOT_EMAIL, VAULT_ROBOT_PASSWORD
+# Staat zolang uit tot de branch in main zit (geplande workflows draaien enkel vanaf de standaardbranch).
+name: Sleutelrobot
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      drooglop:
+        description: 'Alleen taken tonen, niets doen'
+        type: boolean
+        default: false
+concurrency: { group: sleutelrobot, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Controleren of er iets te doen is
+        id: taken
+        env: { SEAFOX_ROBOT_SLEUTEL: '${{ secrets.SEAFOX_ROBOT_SLEUTEL }}' }
+        run: |
+          if [ -z "$SEAFOX_ROBOT_SLEUTEL" ]; then echo "doen=nee" >> "$GITHUB_OUTPUT"; exit 0; fi
+          n=$(curl -fsS -H "X-Seafox-Robot: $SEAFOX_ROBOT_SLEUTEL" "https://seafox.be/api/robot.php?actie=taken" | python3 -c 'import sys,json; d=json.load(sys.stdin); print(len(d.get("taken",[])) if d.get("actief") else 0)') || n=0
+          if [ "$n" -gt 0 ]; then echo "doen=ja" >> "$GITHUB_OUTPUT"; else echo "doen=nee" >> "$GITHUB_OUTPUT"; fi
+      - name: Browser klaarzetten
+        if: steps.taken.outputs.doen == 'ja'
+        working-directory: robot
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Robot uitvoeren
+        if: steps.taken.outputs.doen == 'ja'
+        working-directory: robot
+        env:
+          SEAFOX_ROBOT_SLEUTEL: ${{ secrets.SEAFOX_ROBOT_SLEUTEL }}
+          VAULT_ROBOT_EMAIL: ${{ secrets.VAULT_ROBOT_EMAIL }}
+          VAULT_ROBOT_PASSWORD: ${{ secrets.VAULT_ROBOT_PASSWORD }}
+          DROOGLOOP: ${{ inputs.drooglop && '1' || '0' }}
+        run: node sleutelrobot.mjs
+      - name: Schermafdrukken bewaren bij een fout
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: robot-uitvoer, path: robot/robot-uitvoer, retention-days: 7, if-no-files-found: ignore }

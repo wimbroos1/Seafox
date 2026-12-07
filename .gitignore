@@ -1,1 +1,4 @@
 dist/
+robot/node_modules/
+robot/robot-uitvoer/
+robot/package-lock.json

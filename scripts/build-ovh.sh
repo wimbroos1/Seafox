@@ -10,7 +10,7 @@ rm -rf dist
 mkdir -p dist/www dist/prive
 tar -cf - \
   --exclude './.git' --exclude './.github' --exclude './dist' --exclude './php' --exclude './scripts' \
-  --exclude './kandidaten' --exclude './node_modules' --exclude './ical' \
+  --exclude './kandidaten' --exclude './node_modules' --exclude './ical' --exclude './robot' \
   --exclude './data/availability.json' --exclude '*.md' --exclude './CNAME' --exclude './.nojekyll' --exclude './.gitignore' \
   . | tar -xf - -C dist/www
 cp -R php/www/. dist/www/
